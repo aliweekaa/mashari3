@@ -231,7 +231,7 @@ function render(s) {
   const orderHref = bot || wa;
   const orderIc = bot ? ic('tg', 18) : ic('wa', 18);
   const orderLbl = bot ? 'ابدأ من البوت على تيليجرام' : 'اطلب على واتساب';
-  const orderNote = bot ? '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> ورقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها — مثال: <span dir="ltr">/start 01xxxxxxxxx برمجة 9</span> (حط رقمك مكان 01xxxxxxxxx).</p>' : '';
+  const orderNote = bot ? '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> ورقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها.<br>مثال: <span dir="ltr">/start 01xxxxxxxxx برمجة 9</span> — حط رقمك مكان 01xxxxxxxxx.</p>' : '';
   const schedStat = s.stats.find((x) => x.s.indexOf('موعد الرسالة') >= 0) || null;
   const schedLine = schedStat ? `<p class="sched-note">${ic('clock', 16)} موعد الرسالة: <b>${s.schedNote406 || schedStat.b + ' بتوقيت القاهرة'}</b></p>` : '';
   const stats = s.stats.filter((x) => !schedStat || x !== schedStat).map((x) => `<div class="stat"><b>${x.b === 'واتساب' ? 'تيليجرام' : x.b}</b><span>${x.b === 'واتساب' ? 'البوت بيبعتلك الرسالة' : x.s}</span></div>`).join('');
