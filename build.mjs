@@ -181,15 +181,23 @@ function render(s) {
     s = { ...s, lead: L, desc: L + ' ' + s.price + ' جنيه في الشهر.' };
   }
   if (s.n === '406') {
+    const SRC406 = H406.sources.length ? H406.sources : ['RemoteOK'];
     const fix = (x) => String(x || '')
-      .split('من عشرات المواقع').join('من مصدر عالمي واحد (RemoteOK)')
+      .split('من عشرات المواقع').join('من ' + SRC406.length + ' مصادر (' + SRC406.join(' · ') + ')')
       .replace(/\s*الفايدة:[^.]*\./g, '')
       .split('متوسط الراتب، ').join('').split('، متوسط الراتب').join('').trim();
-    const D406 = 'بنجمّع ١٠ إعلانات وظائف ريموت في رسالة صباحية على تيليجرام، وبنقدّم الإعلانات اللي مصدرها كاتب Worldwide، وبعدها الأقل قيوداً بحسب البيانات. مع كل إعلان رابطه وشرط البلد والراتب المعلن. لو البلد أو الراتب مش مذكورين، بنوضح ده بدل ما نخمن. ولو تخصصك ماله قليل، بنكمّل من باقي الإعلانات.';
-    s = { ...s, sample: [], desc: D406, lead: D406, problem: fix(s.problem), who: (s.who || []).map((w) => ({ ...w, d: fix(w.d) })) };
+    const SRC = SRC406;
+    const D406 = 'بنجمّع إعلانات وظائف ريموت في رسالة صباحية على تيليجرام من ' + SRC.length + ' مصادر (' + SRC.join(' · ') + ')، وبنرتّب الوطن العربي الأول، وبعده المفتوح لأي مكان، وبعده الأعلى راتباً. مع كل إعلان رابطه وشرط المكان والراتب المعلن. لو المكان أو الراتب مش مذكورين، بنقول ده بدل ما نخمن.';
+    const srcWho = 'من ' + SRC.length + ' مصادر عامة: ' + SRC.join(' · ') + '، ومن غير أي طلب دخول لحساب.';
+    const counts = 'الإعلانات: ' + H406.ads + ' · براتب مكتوب: ' + H406.paid + ' · من غير راتب: ' + H406.unpaid + ' · من الوطن العربي: ' + H406.arab;
+    s = {
+      ...s, sample: [], desc: D406, lead: D406, problem: fix(s.problem),
+      who: (s.who || []).map((w, i) => ({ ...w, d: i === 0 ? srcWho : fix(w.d) })),
+      features: (s.features || []).map((f, i) => (i === 1 ? { ...f, d: counts } : f)),
+    };
   }
   const sampleCaption = '';
-  const disclosure = s.n === '406' ? '<p class="sched-note">الإعلانات دي عالمية بالدولار من مصدر عالمي (RemoteOK)، ومش كلها متاحة لمقيم في مصر.</p>' : '';
+  const disclosure = s.n === '406' ? '<p class="sched-note">الإعلانات من مصادر عامة: ' + (H406.sources.join(' · ') || 'RemoteOK') + '. الراتب مكتوب بعملته زي ما الإعلان بيقول، واللي مش مكتوب بنقول «غير معلن». والمكان مكتوب في كل إعلان زي ما المصدر كاتبه.</p>' : '';
   const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent(s.wa);
   const schedStat = s.stats.find((x) => x.s.indexOf('موعد الرسالة') >= 0) || null;
   const schedLine = schedStat ? `<p class="sched-note">${ic('clock', 16)} موعد الرسالة: <b>${schedStat.b}</b> بتوقيت القاهرة</p>` : '';
@@ -389,6 +397,18 @@ try {
   if (res.ok) REAL406 = (await res.text()).trim();
 } catch { REAL406 = ''; }
 if (!REAL406) { try { REAL406 = readFileSync(join(ROOT, 'data/sample-406.txt'), 'utf8').trim(); } catch { REAL406 = ''; } }
+
+/* كل رقم ووصف على صفحة 406 بيتحسب من نص الرسالة اللي بتتعرض، مش مكتوب بالإيد في القالب. */
+const H406 = (() => {
+  const num = (label) => { const m = REAL406.match(new RegExp(label + ':\\s*([0-9]+)')); return m ? Number(m[1]) : null; };
+  const srcLine = (REAL406.match(/^المصادر:\s*(.+?)\s*—/m) || [, ''])[1];
+  return {
+    ads: num('الإعلانات'), paid: num('براتب مكتوب'), unpaid: num('من غير راتب'),
+    arab: num('من الوطن العربي'), anywhere: num('مفتوح لأي مكان'),
+    fields: num('التخصصات'), fresh: num('نزلت في آخر يومين'),
+    sources: srcLine ? srcLine.split('·').map((x) => x.trim()).filter(Boolean) : [],
+  };
+})();
 const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const main = JSON.parse(readFileSync(join(ROOT, 'data', 'projects.json'), 'utf8'));
