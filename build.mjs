@@ -420,12 +420,12 @@ function renderIndex(site, list, pkgs = []) {
     <div><b>عايز تبدأ؟</b><span>ابعت على واتساب وقلنا اسم شغلك، ونقولك الخدمة المناسبة وسعرها قبل أي دفع.</span></div>
     <a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>
   </section>
-  ${pkgs.length ? `<h2 class="sec">الباقات</h2><div class="grid">${pkgs.map((k) => `  <a class="pcard pk" href="s/${k.id}/">
+  ${pkgs.length ? `<div id="pkgs"><h2 class="sec">الباقات</h2><div class="grid">${pkgs.map((k) => `  <a class="pcard pk" href="s/${k.id}/">
     <span class="pn">باقة · ${k.count} خدمة</span>
     <b class="pt">${k.title}</b>
     <span class="pp">كل خدمات القطاع في رسالة طلب واحدة. لو اشتريتها لوحدها: ${k.sum.toLocaleString('en-US')} جنيه في الشهر.</span>
     <span class="prow"><span class="pprice">${k.price.toLocaleString('en-US')} جنيه شهرياً</span><span class="pgo">وفّرت ${k.saving.toLocaleString('en-US')} ←</span></span>
-  </a>`).join('\n')}</div><h2 class="sec">الخدمات منفردة</h2>` : ''}
+  </a>`).join('\n')}</div></div><h2 class="sec">الخدمات منفردة</h2>` : ''}
   <div class="grid">
 ${cards}
   </div>
@@ -440,7 +440,8 @@ ${cards}
   var root=document.documentElement; root.className=(root.className+' js').trim();
   var q=document.getElementById('q'), cnt=document.getElementById('cnt'), clr=document.getElementById('clr'), empty=document.getElementById('empty');
   if(!q||!cnt) return;
-  var cards=[].slice.call(document.querySelectorAll('.pcard'));
+  var cards=[].slice.call(document.querySelectorAll('.pcard:not(.pk)'));
+  var pkgs=document.getElementById('pkgs');
   var total=cards.length;
   function norm(t){
     return String(t||'')
@@ -460,7 +461,8 @@ ${cards}
       c.style.display = ok ? '' : 'none';
       if(ok) n++;
     });
-    cnt.textContent = v ? ('ظهر '+n+' من '+total) : (total+' خدمة');
+    cnt.textContent = v ? ('ظهر '+n+' من '+total+' خدمة') : (total+' خدمة');
+    if(pkgs) pkgs.style.display = v ? 'none' : '';
     empty.className = 'empty' + (n ? '' : ' on');
     clr.style.display = v ? 'block' : 'none';
   }
