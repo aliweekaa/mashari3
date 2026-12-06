@@ -178,7 +178,8 @@ function render(s) {
       .split('من عشرات المواقع').join('من مصدر عالمي واحد (RemoteOK)')
       .replace(/\s*الفايدة:[^.]*\./g, '')
       .split('متوسط الراتب، ').join('').split('، متوسط الراتب').join('').trim();
-    s = { ...s, sample: [], lead: fix(s.lead), desc: fix(s.desc), problem: fix(s.problem), who: (s.who || []).map((w) => ({ ...w, d: fix(w.d) })) };
+    const D406 = 'بنجمّع ١٠ إعلانات وظائف ريموت في رسالة صباحية على تيليجرام، وبنقدّم الإعلانات اللي مصدرها كاتب Worldwide، وبعدها الأقل قيوداً بحسب البيانات. مع كل إعلان رابطه وشرط البلد والراتب المعلن. لو البلد أو الراتب مش مذكورين، بنوضح ده بدل ما نخمن. ولو تخصصك ماله قليل، بنكمّل من باقي الإعلانات.';
+    s = { ...s, sample: [], desc: D406, lead: D406, problem: fix(s.problem), who: (s.who || []).map((w) => ({ ...w, d: fix(w.d) })) };
   }
   const sampleCaption = '';
   const disclosure = s.n === '406' ? '<p class="sched-note">الإعلانات دي عالمية بالدولار من مصدر عالمي (RemoteOK)، ومش كلها متاحة لمقيم في مصر.</p>' : '';
@@ -201,6 +202,9 @@ function render(s) {
 <meta name="theme-color" content="#0B1B3A">
 <title>${s.title}</title>
 <meta name="description" content="${s.desc}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${s.title}">
+<meta property="og:description" content="${s.desc}">
 <style>${CSS}</style>
 </head>
 <body>
