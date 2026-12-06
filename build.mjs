@@ -166,14 +166,14 @@ function render(s) {
   s = { ...s, priceWhy: null };
   const verified = VERIFIED.has(s.n);
   if (!verified) {
-    s = { ...s, noteT: 'الخدمة دي لسه تحت التحقق', noteD: 'السعر معروض للمراجعة. الدفع هيفتح بعد ما نتأكد إن الرسالة بتوصل زي ما مكتوب.' };
+    s = { ...s, noteT: 'الاشتراك بالطلب على واتساب', noteD: 'الدفع الأونلاين لسه مش مفتوح. للاشتراك الآن اطلب على واتساب ونقولك هتستلم إيه قبل أي دفع.' };
   }
   if (s.n === '154') {
     const L = 'الفرص الجديدة اللي نزلت في التصدير، وأعلى مرتب معلن، وأسماء جهات المنح، عشان تبعت النشرة وهي عارفة إيه اللي الناس لازم تقدم عليه النهاردة.';
     s = { ...s, lead: L, desc: L + ' ' + s.price + ' جنيه في الشهر.' };
   }
   if (s.n === '406') {
-    s = { ...s, sample: (s.sample || []).filter((m) => (m.t || '').indexOf('متوسط الراتب') < 0 && (m.d || '').indexOf('متوسط الراتب') < 0), lead: (s.lead || '').split('متوسط الراتب، ').join('').split('، متوسط الراتب').join(''), desc: (s.desc || '').split('متوسط الراتب، ').join('').split('، متوسط الراتب').join('') };
+    s = { ...s, sample: [], lead: (s.lead || '').split('متوسط الراتب، ').join('').split('، متوسط الراتب').join(''), desc: (s.desc || '').split('متوسط الراتب، ').join('').split('، متوسط الراتب').join('') };
   }
   const sampleCaption = '';
   const disclosure = s.n === '406' ? '<p class="sched-note">الإعلانات دي عالمية بالدولار من مصدر عالمي (RemoteOK)، ومش كلها متاحة لمقيم في مصر.</p>' : '';
@@ -184,7 +184,7 @@ function render(s) {
   const feats = s.features.map((f) => `<div class="feat"><span class="tile">${ic(f.i)}</span><div><b>${f.t}</b><span>${f.d.replace('رسالة واحدة على واتساب', 'رسالة واحدة على تيليجرام')}</span></div></div>`).join('');
   const who = s.who.map((w) => `<div><b>${w.t}</b>${w.d}</div>`).join('');
   const steps = s.steps.map((x) => `<li><b>${x.t.split('واتساب').join('تيليجرام')}</b> — ${x.d.replace('إنستاباي أو كاش', 'فودافون كاش').split('واتساب').join('تيليجرام')}</li>`).join('');
-  const fees = s.fees.map((f) => { const v = f.l === 'الدفع' ? 'فودافون كاش' : f.v; return `<div class="fee"><span class="lbl">${f.l}${f.s ? `<small>${f.s}</small>` : ''}</span><span class="val">${v}</span></div>`; }).join('');
+  const fees = s.fees.map((f) => { const v = f.l === 'الدفع' ? (verified ? 'فودافون كاش' : 'بالطلب على واتساب') : f.v; return `<div class="fee"><span class="lbl">${f.l}${f.s ? `<small>${f.s}</small>` : ''}</span><span class="val">${v}</span></div>`; }).join('');
   const msgs = s.sample.map((m) => `<div class="line"><span class="dot"></span><span><b>${m.t}</b>${m.d ? `<small>${m.d}</small>` : ''}</span></div>`).join('');
   const foot = s.foot.map((f) => `<div class="row">${ic(f.i)}<span>${f.t}</span></div>`).join('');
 
@@ -212,6 +212,7 @@ function render(s) {
     <h1>${s.h1}</h1>
     <p>${s.lead}</p>
     <div class="stats">${stats}</div>
+    <div class="cta-row" style="margin-top:14px"><a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a></div>
   </section>
   ${schedLine}
   ${disclosure}
@@ -222,24 +223,25 @@ function render(s) {
   <div class="card">${feats}</div>
   <h2 class="h2">لمين <span class="rule"></span></h2>
   <div class="who">${who}</div>
-  <h2 class="h2">هيوصلك إيه <span class="rule"></span> <small>${s.sampleChip}</small></h2>
+  ${(s.sample || []).length ? `<h2 class="h2">هيوصلك إيه <span class="rule"></span> <small>${s.sampleChip}</small></h2>
   <div class="card">
     <div class="msg"><div class="mh">${ic('wa', 15)}<b>${s.sampleHead}</b><span>· ${s.sampleWhen}</span></div>${msgs}</div>
     <p class="src">${s.sampleNote}</p>
     ${sampleCaption}
-  </div>
+  </div>` : ''}
   <h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
   <div class="card">${fees}<div class="total"><span>${s.totalL}</span><b>${s.price} جنيه</b></div></div>
   ${s.priceWhy ? `<p class="why">${s.priceWhy}</p>` : ''}
-  <h2 class="h2" id="pay">الدفع <span class="rule"></span> <small>${verified ? 'فودافون كاش' : 'تحت التحقق'}</small></h2>
+  <h2 class="h2" id="pay">الدفع <span class="rule"></span> <small>${verified ? 'فودافون كاش' : 'الطلب على واتساب'}</small></h2>
   <div class="card">
     <div class="fee"><span class="lbl">المبلغ<small>اشتراك شهري</small></span><span class="val">${s.price} جنيه</span></div>
     ${verified ? `<div class="fee"><span class="lbl">فودافون كاش<small>محفظة باسم علي محمد حسن</small></span><span class="val" dir="ltr">01023329497</span></div>
     <p class="src">اكتب كودك في ملاحظات التحويل، والتفعيل بعد المراجعة مش تلقائي.</p>
     <p class="src">السعر شهري وبيتجدد كل شهر. تلغي في أي وقت من غير رسوم بأمر /pause من البوت.</p>
     <p class="src">للاشتراك كلّمنا على واتساب — الزرار اللي تحت.</p>
-    <a class="btn btn-gold" style="margin-top:10px" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>` : `<p class="src">الخدمة دي لسه تحت التحقق — الاشتراك هيفتح قريباً.</p>
-    <p class="src">السعر معروض للمراجعة. الدفع هيفتح بعد ما نتأكد إن الرسالة بتوصل زي ما مكتوب.</p>`}
+    <a class="btn btn-gold" style="margin-top:10px" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>` : `<p class="src">الدفع الأونلاين لسه مش مفتوح. للاشتراك الآن اطلب على واتساب.</p>
+    <a class="btn btn-gold" style="margin-top:10px" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>
+    <p class="src">السعر شهري وبيتجدد كل شهر. تلغي في أي وقت من غير رسوم بأمر /pause من البوت.</p>`}
   </div>
   <h2 class="h2">${s.problemTitle} <span class="rule"></span></h2>
   <div class="card"><p>${s.problem}</p></div>
