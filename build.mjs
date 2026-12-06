@@ -159,8 +159,11 @@ const ART = {
 
 /* ---------------- render ---------------- */
 
-const VERIFIED = new Set();
+/* خدمات موثّقة بس هي اللي بتفتح الدفع. المصدر: data/content-manifest.json (allowPaidCta). */
+let VERIFIED = new Set();
 function render(s) {
+  /* مفيش تبرير للسعر بحساب ساعات أو نسبة: السعر بيتعرض لوحده. */
+  s = { ...s, priceWhy: null };
   const verified = VERIFIED.has(s.n);
   if (!verified) {
     s = { ...s, noteT: 'الخدمة دي لسه تحت التحقق', noteD: 'السعر معروض للمراجعة. الدفع هيفتح بعد ما نتأكد إن الرسالة بتوصل زي ما مكتوب.' };
@@ -349,6 +352,10 @@ ${cards}
 /* ---------------- build: data/projects.json -> p/<n>/index.html ---------------- */
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
+try {
+  const M = JSON.parse(readFileSync(join(ROOT, 'data/content-manifest.json'), 'utf8'));
+  VERIFIED = new Set((M.services || []).filter((x) => x.allowPaidCta === true).map((x) => String(x.serviceId)));
+} catch { VERIFIED = new Set(); }
 const main = JSON.parse(readFileSync(join(ROOT, 'data', 'projects.json'), 'utf8'));
 const site = main.site || {};
 const packages = main.packages || [];
@@ -432,7 +439,7 @@ for (const k of pkgs) {
 <div class="card">${rows}</div>
 <h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
 <div class="card"><div class="fee"><span class="lbl">مجموع الخدمات لوحدها</span><span class="val">${k.sum.toLocaleString('en-US')} جنيه</span></div><div class="fee"><span class="lbl">خصم الباقة<small>إعداد واحد وفاتورة واحدة ومحادثة واحدة</small></span><span class="val">${Math.round(DISC * 100)}%</span></div><div class="fee"><span class="lbl">وفّرت</span><span class="val">${k.saving.toLocaleString('en-US')} جنيه</span></div><div class="total"><span>الباقة شهرياً</span><b>${k.price.toLocaleString('en-US')} جنيه</b></div></div>
-<p class="why">سعر كل خدمة محسوب من الوقت اللي بتوفره: ساعات التوفير في الشهر x 100 جنيه للساعة (تكلفتها الكاملة: مرتب وتأمين وإشراف وأدوات) x 30%. الباقة هي المجموع ناقص ${Math.round(DISC * 100)}%.</p>
+<p class="why">السعر شهري، والدفع بيتفتح بعد التحقق. الباقة هي مجموع الخدمات ناقص خصم الإعداد الواحد.</p>
 <div class="warn">${ic('shield', 18)}<span>الخدمات بتقرا بياناتك أو مصادر علنية وتحضّر لك الخلاصة. مفيش حاجة بتتبعت أو بتتكتب عند حد من غير موافقتك.</span></div>
 <section class="cta-card"><h2>ابدأ الباقة</h2><p>ابعت على واتساب وقلنا اسم شغلك. نرد في نفس اليوم ونقولك هتستلم إيه قبل أي دفع.</p><div class="cta-row"><a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a></div></section>
 </main>
