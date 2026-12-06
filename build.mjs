@@ -161,10 +161,12 @@ const ART = {
 
 function render(s) {
   const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent(s.wa);
-  const stats = s.stats.map((x) => `<div class="stat"><b>${x.b}</b><span>${x.s}</span></div>`).join('');
-  const feats = s.features.map((f) => `<div class="feat"><span class="tile">${ic(f.i)}</span><div><b>${f.t}</b><span>${f.d}</span></div></div>`).join('');
+  const schedStat = s.stats.find((x) => x.s.indexOf('موعد الرسالة') >= 0) || null;
+  const schedLine = schedStat ? `<p class="sched-note">${ic('clock', 16)} موعد الرسالة: <b>${schedStat.b}</b> بتوقيت القاهرة</p>` : '';
+  const stats = s.stats.filter((x) => !schedStat || x !== schedStat).map((x) => `<div class="stat"><b>${x.b === 'واتساب' ? 'تيليجرام' : x.b}</b><span>${x.b === 'واتساب' ? 'البوت بيبعتلك الرسالة' : x.s}</span></div>`).join('');
+  const feats = s.features.map((f) => `<div class="feat"><span class="tile">${ic(f.i)}</span><div><b>${f.t}</b><span>${f.d.replace('رسالة واحدة على واتساب', 'رسالة واحدة على تيليجرام')}</span></div></div>`).join('');
   const who = s.who.map((w) => `<div><b>${w.t}</b>${w.d}</div>`).join('');
-  const steps = s.steps.map((x) => `<li><b>${x.t}</b> — ${x.d.replace('إنستاباي أو كاش', 'فودافون كاش')}</li>`).join('');
+  const steps = s.steps.map((x) => `<li><b>${x.t.split('واتساب').join('تيليجرام')}</b> — ${x.d.replace('إنستاباي أو كاش', 'فودافون كاش').split('واتساب').join('تيليجرام')}</li>`).join('');
   const fees = s.fees.map((f) => { const v = f.l === 'الدفع' ? 'فودافون كاش' : f.v; return `<div class="fee"><span class="lbl">${f.l}${f.s ? `<small>${f.s}</small>` : ''}</span><span class="val">${v}</span></div>`; }).join('');
   const msgs = s.sample.map((m) => `<div class="line"><span class="dot"></span><span><b>${m.t}</b>${m.d ? `<small>${m.d}</small>` : ''}</span></div>`).join('');
   const foot = s.foot.map((f) => `<div class="row">${ic(f.i)}<span>${f.t}</span></div>`).join('');
@@ -182,7 +184,7 @@ function render(s) {
 <body>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="#top"><span class="seal">${ic(s.icon, 20)}</span><span><span class="brand-t">${s.brand}</span><span class="brand-s">${s.sub}</span></span></a>
+    <a class="brand" href="#top"><span class="seal">${ic(s.icon, 20)}</span><span><span class="brand-t">${s.brand}</span><span class="brand-s">${s.sub.replace('على واتساب', 'على تيليجرام')}</span></span></a>
     <a class="pill" href="#price">${s.price} جنيه شهرياً</a>
   </div>
 </header>
@@ -206,6 +208,7 @@ function render(s) {
     <div class="msg"><div class="mh">${ic('wa', 15)}<b>${s.sampleHead}</b><span>· ${s.sampleWhen}</span></div>${msgs}</div>
     <p class="src">${s.sampleNote}</p>
   </div>
+  ${schedLine}
   <h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
   <div class="card">${fees}<div class="total"><span>${s.totalL}</span><b>${s.price} جنيه</b></div></div>
   ${s.priceWhy ? `<p class="why">${s.priceWhy}</p>` : ''}
@@ -214,6 +217,7 @@ function render(s) {
     <div class="fee"><span class="lbl">فودافون كاش<small>محفظة باسم علي محمد حسن</small></span><span class="val" dir="ltr">01023329497</span></div>
     <div class="fee"><span class="lbl">المبلغ<small>اشتراك شهري</small></span><span class="val">${s.price} جنيه</span></div>
     <p class="src">اكتب كودك في ملاحظات التحويل، والتفعيل بعد المراجعة مش تلقائي.</p>
+    <p class="src">السعر شهري وبيتجدد كل شهر. تلغي في أي وقت من غير رسوم بأمر /pause من البوت.</p>
     <p class="src">للاشتراك كلّمنا على واتساب — الزرار اللي تحت.</p>
     <a class="btn btn-gold" style="margin-top:10px" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>
   </div>
@@ -226,7 +230,7 @@ function render(s) {
     <h2>${s.ctaH}</h2><p>${s.ctaP}</p>
     <div class="cta-row"><a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a><a class="btn btn-ghost" href="#price">${ic('wallet', 18)} السعر والدفع</a></div>
   </section>
-  <footer class="foot">${foot}<div class="disc">${s.disc.replace('إنستاباي أو كاش', 'فودافون كاش').replace('مفيش دفع جوه الصفحة.', 'الدفع بتحويل على المحفظة، والتفعيل بعد المراجعة.')}</div></footer>
+  <footer class="foot">${foot.replace('الطلب والدفع على واتساب، ومفيش تطبيق ينزل.', 'الطلب على واتساب، والتسليم على تيليجرام.')}<div class="disc">${s.disc.replace('إنستاباي أو كاش', 'فودافون كاش').replace('مفيش دفع جوه الصفحة.', 'الدفع بتحويل على المحفظة، والتفعيل بعد المراجعة.')}</div></footer>
 </main>
 <div class="sticky"><div class="sticky-in"><span class="p"><small>الاشتراك الشهري</small><b>${s.price} جنيه</b></span><a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a></div></div>
 </body>
