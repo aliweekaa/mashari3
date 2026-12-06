@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const CSS = `
 .why{margin:10px 4px 0;font-size:.8rem;color:#5B6478;line-height:1.9}
 .realmail{font-family:inherit;font-size:.82rem;line-height:1.95;background:#F7F9FC;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0 0;direction:rtl;text-align:right}
-.realmail .ln{direction:rtl;unicode-bidi:isolate;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.95em}
+.realmail .ln{direction:rtl;unicode-bidi:plaintext;text-align:start;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.95em}
 .realmail .ln:empty{min-height:.75em}
 .realmail .lk{direction:ltr;unicode-bidi:isolate;color:#1D4ED8;text-decoration:none;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.94em}
 .geo-count{margin:8px 2px 10px;font-size:.85rem;color:var(--mut);line-height:1.9}
