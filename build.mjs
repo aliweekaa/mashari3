@@ -1,12 +1,20 @@
 import { writeFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { polish406 } from './lib/polish406.mjs';
 
 /* ---------------- shared look: waraak tokens ---------------- */
 
 const CSS = `
 .why{margin:10px 4px 0;font-size:.8rem;color:#5B6478;line-height:1.9}
 .realmail{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font-family:inherit;font-size:.8rem;line-height:1.95;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0 0;direction:rtl;text-align:right}
+.geo-count{margin:8px 2px 10px;font-size:.85rem;color:var(--mut);line-height:1.9}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--mut)}
+.filters select{font-family:inherit;font-size:.85rem;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.jobs{list-style:none;margin:0;padding:0;counter-reset:none}
+.jobs .job{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font-size:.8rem;line-height:1.95;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;direction:rtl;text-align:right}
+.jobs .job b{color:var(--gold2)}
 :root{--navy:#0B1B3A;--navy2:#17325F;--navy3:#1B3B6E;--gold:#C8A24A;--gold2:#B08C33;--paper:#F6F4EE;--ink:#14213D;--mut:#5B6478;--line:#E4DCC9;--soft:#F3EFE3;--ok:#1E6B4B;--warn-bg:#FFF7E3;--warn-line:#E9D28C}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:17px;-webkit-text-size-adjust:100%}
@@ -235,7 +243,7 @@ function render(s) {
   ${s.n === '406' && REAL406 ? `<h2 class="h2">هيوصلك إيه <span class="rule"></span> <small>رسالة حقيقية</small></h2>
   <div class="card">
     <p class="src">دي رسالة حقيقية من تشغيل النهاردة — بتتغير كل يوم.</p>
-    <pre class="realmail">${esc(REAL406)}</pre>
+    ${real406Block()}
   </div>` : ''}
   ${(s.sample || []).length ? `<h2 class="h2">هيوصلك إيه <span class="rule"></span> <small>${s.sampleChip}</small></h2>
   <div class="card">
@@ -376,6 +384,84 @@ try {
 let REAL406 = '';
 try { REAL406 = readFileSync(join(ROOT, 'data/sample-406.txt'), 'utf8').trim(); } catch { REAL406 = ''; }
 const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/* ---------- وسم جغرافي لكل إعلان (406) ----------
+   بيتقرا من data/geo-406.json لو موجود: {"tags": {"<رابط الإعلان>": "<الوسم>"}}.
+   الوسوم المسموحة: دول الوطن العربي + أونلاين + برة المنطقة + مش مذكور.
+   مفيش ملف = مفيش فلتر خالص، والرسالة بتتعرض زي ما هي. */
+let GEO406 = {};
+try { GEO406 = JSON.parse(readFileSync(join(ROOT, 'data/geo-406.json'), 'utf8')).tags || {}; } catch { GEO406 = {}; }
+let POLISH = { dropped: [], kept: 0, total: 0 };
+if (REAL406) { const pol = polish406(REAL406, { geo: GEO406 }); REAL406 = pol.text; POLISH = pol; }
+const ARAB = ['مصر', 'السعودية', 'الإمارات', 'قطر', 'الكويت', 'البحرين', 'عمان', 'الأردن', 'لبنان', 'العراق', 'المغرب', 'الجزائر', 'تونس', 'السودان', 'اليمن', 'فلسطين', 'ليبيا'];
+const GEOS = [...ARAB, 'أونلاين', 'برة المنطقة', 'مش مذكور'];
+const geoRank = (g) => (g === 'مصر' ? 0 : ARAB.indexOf(g) > -1 ? 1 : g === 'أونلاين' ? 2 : g === 'برة المنطقة' ? 3 : 4);
+
+function parse406(text) {
+  const lines = text.split('\n');
+  const start = lines.findIndex((l) => /^\d+\)/.test(l));
+  if (start < 0) return null;
+  let end = lines.findIndex((l, i) => i > start && /^من \d+/.test(l));
+  if (end < 0) end = lines.length;
+  const jobs = [];
+  let cur = null;
+  for (const l of lines.slice(start, end)) {
+    if (/^\d+\)/.test(l)) { if (cur) jobs.push(cur); cur = { lines: [l.replace(/^\d+\)\s*/, '')] }; }
+    else if (cur) cur.lines.push(l);
+  }
+  if (cur) jobs.push(cur);
+  for (const j of jobs) {
+    j.url = (j.lines.join('\n').match(/https?:\/\/\S+/) || [''])[0];
+    j.geo = GEO406[j.url] || 'مش مذكور';
+  }
+  return { head: lines.slice(0, start), jobs, foot: lines.slice(end) };
+}
+
+function real406Block() {
+  const p = parse406(REAL406);
+  if (!p || !Object.keys(GEO406).length) return `<pre class="realmail">${esc(REAL406)}</pre>`;
+  const ordered = [...p.jobs].sort((a, b) => geoRank(a.geo) - geoRank(b.geo));
+  const arab = p.jobs.filter((j) => ARAB.indexOf(j.geo) > -1).length;
+  const opts = ['كل الإعلانات', ...ARAB, 'أونلاين', 'برة المنطقة', 'مش مذكور'].map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join('');
+  const items = ordered.map((j, i) => {
+    const rest = j.lines.slice(1).map((x) => esc(x.trim())).filter(Boolean).join('\n');
+    return `<li class="job" data-geo="${esc(j.geo)}"><b>${i + 1})</b> ${esc(j.lines[0])}\n${rest}</li>`;
+  }).join('\n');
+  const arabLabel = arab === 1 ? 'وظيفة عربية واحدة' : arab === 2 ? 'وظيفتين عربيتين' : arab <= 10 ? arab + ' وظائف عربية' : arab + ' وظيفة عربية';
+  return `<p class="geo-count"><b>${arabLabel} من أصل ${p.jobs.length}</b> — المرتّبة: مصر الأول، وبعدها باقي الوطن العربي، وبعدها أونلاين، وبعدها برة المنطقة، والإعلان اللي مكانه مش مذكور مبيتحسبش عربي.</p>
+  <div class="filters" id="f406">
+    <label>أونلاين / في مكان محدد
+      <select id="f406-mode">
+        <option value="all">الكل</option>
+        <option value="online">أونلاين بس</option>
+        <option value="place">في مكان محدد</option>
+      </select>
+    </label>
+    <label>البلد
+      <select id="f406-geo">${opts}</select>
+    </label>
+  </div>
+  <ol class="jobs">${items}</ol>
+  <p class="src" id="f406-empty" hidden>مفيش إعلان مطابق للفلتر ده في رسالة النهاردة.</p>
+  <script>
+  (function(){
+    var mode=document.getElementById('f406-mode'), geo=document.getElementById('f406-geo'),
+        list=[].slice.call(document.querySelectorAll('.jobs .job')), empty=document.getElementById('f406-empty');
+    function apply(){
+      var m=mode.value, g=geo.value, shown=0;
+      list.forEach(function(li){
+        var tag=li.getAttribute('data-geo')||'مش مذكور', ok=true;
+        if(m==='online' && tag!=='أونلاين') ok=false;
+        if(m==='place' && (tag==='أونلاين'||tag==='مش مذكور')) ok=false;
+        if(g!=='كل الإعلانات' && tag!==g) ok=false;
+        li.hidden=!ok; if(ok) shown++;
+      });
+      empty.hidden = shown>0;
+    }
+    mode.addEventListener('change',apply); geo.addEventListener('change',apply);
+  })();
+  </script>`;
+}
 const main = JSON.parse(readFileSync(join(ROOT, 'data', 'projects.json'), 'utf8'));
 const site = main.site || {};
 const packages = main.packages || [];
