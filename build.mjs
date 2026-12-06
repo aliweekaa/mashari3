@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const CSS = `
 .why{margin:10px 4px 0;font-size:.8rem;color:#5B6478;line-height:1.9}
+.realmail{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font-family:inherit;font-size:.8rem;line-height:1.95;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0 0;direction:rtl;text-align:right}
 :root{--navy:#0B1B3A;--navy2:#17325F;--navy3:#1B3B6E;--gold:#C8A24A;--gold2:#B08C33;--paper:#F6F4EE;--ink:#14213D;--mut:#5B6478;--line:#E4DCC9;--soft:#F3EFE3;--ok:#1E6B4B;--warn-bg:#FFF7E3;--warn-line:#E9D28C}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:17px;-webkit-text-size-adjust:100%}
@@ -173,7 +174,11 @@ function render(s) {
     s = { ...s, lead: L, desc: L + ' ' + s.price + ' جنيه في الشهر.' };
   }
   if (s.n === '406') {
-    s = { ...s, sample: [], lead: (s.lead || '').split('متوسط الراتب، ').join('').split('، متوسط الراتب').join(''), desc: (s.desc || '').split('متوسط الراتب، ').join('').split('، متوسط الراتب').join('') };
+    const fix = (x) => String(x || '')
+      .split('من عشرات المواقع').join('من مصدر عالمي واحد (RemoteOK)')
+      .replace(/\s*الفايدة:[^.]*\./g, '')
+      .split('متوسط الراتب، ').join('').split('، متوسط الراتب').join('').trim();
+    s = { ...s, sample: [], lead: fix(s.lead), desc: fix(s.desc), problem: fix(s.problem), who: (s.who || []).map((w) => ({ ...w, d: fix(w.d) })) };
   }
   const sampleCaption = '';
   const disclosure = s.n === '406' ? '<p class="sched-note">الإعلانات دي عالمية بالدولار من مصدر عالمي (RemoteOK)، ومش كلها متاحة لمقيم في مصر.</p>' : '';
@@ -223,6 +228,11 @@ function render(s) {
   <div class="card">${feats}</div>
   <h2 class="h2">لمين <span class="rule"></span></h2>
   <div class="who">${who}</div>
+  ${s.n === '406' && REAL406 ? `<h2 class="h2">هيوصلك إيه <span class="rule"></span> <small>رسالة حقيقية</small></h2>
+  <div class="card">
+    <p class="src">دي رسالة حقيقية من تشغيل النهاردة — بتتغير كل يوم.</p>
+    <pre class="realmail">${esc(REAL406)}</pre>
+  </div>` : ''}
   ${(s.sample || []).length ? `<h2 class="h2">هيوصلك إيه <span class="rule"></span> <small>${s.sampleChip}</small></h2>
   <div class="card">
     <div class="msg"><div class="mh">${ic('wa', 15)}<b>${s.sampleHead}</b><span>· ${s.sampleWhen}</span></div>${msgs}</div>
@@ -358,6 +368,10 @@ try {
   const M = JSON.parse(readFileSync(join(ROOT, 'data/content-manifest.json'), 'utf8'));
   VERIFIED = new Set((M.services || []).filter((x) => x.allowPaidCta === true).map((x) => String(x.serviceId)));
 } catch { VERIFIED = new Set(); }
+/* رسالة 406 الحقيقية من تشغيل فعلي — بتتحدّث من data/sample-406.txt وما بتتعدّلش في الكود. */
+let REAL406 = '';
+try { REAL406 = readFileSync(join(ROOT, 'data/sample-406.txt'), 'utf8').trim(); } catch { REAL406 = ''; }
+const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const main = JSON.parse(readFileSync(join(ROOT, 'data', 'projects.json'), 'utf8'));
 const site = main.site || {};
 const packages = main.packages || [];
