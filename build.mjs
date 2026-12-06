@@ -164,7 +164,11 @@ function render(s) {
     const L = 'الفرص الجديدة اللي نزلت في التصدير، وأعلى مرتب معلن، وأسماء جهات المنح، عشان تبعت النشرة وهي عارفة إيه اللي الناس لازم تقدم عليه النهاردة.';
     s = { ...s, lead: L, desc: L + ' ' + s.price + ' جنيه في الشهر.' };
   }
-  const disclosure = s.n === '406' ? '<p class="sched-note">الإعلانات دي عالمية بالدولار من مصدر عالمي، مش وظايف مصرية.</p>' : '';
+  if (s.n === '406') {
+    s = { ...s, sample: (s.sample || []).filter((m) => (m.t || '').indexOf('متوسط الراتب') < 0 && (m.d || '').indexOf('متوسط الراتب') < 0), lead: (s.lead || '').split('متوسط الراتب، ').join('').split('، متوسط الراتب').join(''), desc: (s.desc || '').split('متوسط الراتب، ').join('').split('، متوسط الراتب').join('') };
+  }
+  const sampleCaption = s.n === '406' ? '<p class="src">دي عيّنة من رسالة فعلية، والأرقام بتتغير كل يوم. الرسالة بتعرض 10 وظائف من التصدير الكامل.</p>' : '';
+  const disclosure = s.n === '406' ? '<p class="sched-note">الإعلانات دي عالمية بالدولار من مصدر عالمي (RemoteOK)، ومش كلها متاحة لمقيم في مصر.</p>' : '';
   const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent(s.wa);
   const schedStat = s.stats.find((x) => x.s.indexOf('موعد الرسالة') >= 0) || null;
   const schedLine = schedStat ? `<p class="sched-note">${ic('clock', 16)} موعد الرسالة: <b>${schedStat.b}</b> بتوقيت القاهرة</p>` : '';
@@ -214,6 +218,7 @@ function render(s) {
   <div class="card">
     <div class="msg"><div class="mh">${ic('wa', 15)}<b>${s.sampleHead}</b><span>· ${s.sampleWhen}</span></div>${msgs}</div>
     <p class="src">${s.sampleNote}</p>
+    ${sampleCaption}
   </div>
   <h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
   <div class="card">${fees}<div class="total"><span>${s.totalL}</span><b>${s.price} جنيه</b></div></div>
