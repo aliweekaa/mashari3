@@ -470,8 +470,18 @@ for (const k of pkgs) {
   console.log('package', k.id, k.count, 'services', k.sum, '->', k.price);
 }
 
-/* root catalog + robots.txt (unlisted while the number is still his personal one) */
+/* Crawl files are rebuilt from the current catalog, never a hand-maintained URL list.
+   GitHub project-site robots.txt is informational only: Google reads /robots.txt
+   at the host root. Submit sitemap.xml directly in Search Console. */
 const indexHtml = renderIndex(site, projects, pkgs);
 writeFileSync(join(ROOT, 'index.html'), indexHtml, 'utf8');
-writeFileSync(join(ROOT, 'robots.txt'), 'User-agent: *\nDisallow: /\n', 'utf8');
-console.log('index.html', Buffer.byteLength(indexHtml), 'bytes · robots.txt disallow-all');
+const SITE_URL = 'https://aliweekaa.github.io/mashari3/';
+const crawlUrls = [SITE_URL, ...projects.filter(p => p.n).map(p => `${SITE_URL}p/${p.n}/`)];
+if (new Set(crawlUrls).size !== crawlUrls.length) throw new Error('Duplicate sitemap URL');
+const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
+  + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  + crawlUrls.map(url => `  <url><loc>${esc(url)}</loc></url>`).join('\n')
+  + '\n</urlset>\n';
+writeFileSync(join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
+writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`, 'utf8');
+console.log('index.html', Buffer.byteLength(indexHtml), 'bytes; sitemap URLs:', crawlUrls.length);
