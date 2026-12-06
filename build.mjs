@@ -159,7 +159,12 @@ const ART = {
 
 /* ---------------- render ---------------- */
 
+const VERIFIED = new Set();
 function render(s) {
+  const verified = VERIFIED.has(s.n);
+  if (!verified) {
+    s = { ...s, noteT: 'الخدمة دي لسه تحت التحقق', noteD: 'السعر معروض للمراجعة. الدفع هيفتح بعد ما نتأكد إن الرسالة بتوصل زي ما مكتوب.' };
+  }
   if (s.n === '154') {
     const L = 'الفرص الجديدة اللي نزلت في التصدير، وأعلى مرتب معلن، وأسماء جهات المنح، عشان تبعت النشرة وهي عارفة إيه اللي الناس لازم تقدم عليه النهاردة.';
     s = { ...s, lead: L, desc: L + ' ' + s.price + ' جنيه في الشهر.' };
@@ -167,7 +172,7 @@ function render(s) {
   if (s.n === '406') {
     s = { ...s, sample: (s.sample || []).filter((m) => (m.t || '').indexOf('متوسط الراتب') < 0 && (m.d || '').indexOf('متوسط الراتب') < 0), lead: (s.lead || '').split('متوسط الراتب، ').join('').split('، متوسط الراتب').join(''), desc: (s.desc || '').split('متوسط الراتب، ').join('').split('، متوسط الراتب').join('') };
   }
-  const sampleCaption = s.n === '406' ? '<p class="src">دي عيّنة من رسالة فعلية، والأرقام بتتغير كل يوم. الرسالة بتعرض 10 وظائف من التصدير الكامل.</p>' : '';
+  const sampleCaption = '';
   const disclosure = s.n === '406' ? '<p class="sched-note">الإعلانات دي عالمية بالدولار من مصدر عالمي (RemoteOK)، ومش كلها متاحة لمقيم في مصر.</p>' : '';
   const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent(s.wa);
   const schedStat = s.stats.find((x) => x.s.indexOf('موعد الرسالة') >= 0) || null;
@@ -223,14 +228,15 @@ function render(s) {
   <h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
   <div class="card">${fees}<div class="total"><span>${s.totalL}</span><b>${s.price} جنيه</b></div></div>
   ${s.priceWhy ? `<p class="why">${s.priceWhy}</p>` : ''}
-  <h2 class="h2" id="pay">الدفع <span class="rule"></span> <small>فودافون كاش</small></h2>
+  <h2 class="h2" id="pay">الدفع <span class="rule"></span> <small>${verified ? 'فودافون كاش' : 'تحت التحقق'}</small></h2>
   <div class="card">
-    <div class="fee"><span class="lbl">فودافون كاش<small>محفظة باسم علي محمد حسن</small></span><span class="val" dir="ltr">01023329497</span></div>
     <div class="fee"><span class="lbl">المبلغ<small>اشتراك شهري</small></span><span class="val">${s.price} جنيه</span></div>
+    ${verified ? `<div class="fee"><span class="lbl">فودافون كاش<small>محفظة باسم علي محمد حسن</small></span><span class="val" dir="ltr">01023329497</span></div>
     <p class="src">اكتب كودك في ملاحظات التحويل، والتفعيل بعد المراجعة مش تلقائي.</p>
     <p class="src">السعر شهري وبيتجدد كل شهر. تلغي في أي وقت من غير رسوم بأمر /pause من البوت.</p>
     <p class="src">للاشتراك كلّمنا على واتساب — الزرار اللي تحت.</p>
-    <a class="btn btn-gold" style="margin-top:10px" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>
+    <a class="btn btn-gold" style="margin-top:10px" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>` : `<p class="src">الخدمة دي لسه تحت التحقق — الاشتراك هيفتح قريباً.</p>
+    <p class="src">السعر معروض للمراجعة. الدفع هيفتح بعد ما نتأكد إن الرسالة بتوصل زي ما مكتوب.</p>`}
   </div>
   <h2 class="h2">${s.problemTitle} <span class="rule"></span></h2>
   <div class="card"><p>${s.problem}</p></div>
