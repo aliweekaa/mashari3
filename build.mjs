@@ -187,20 +187,27 @@ function render(s) {
       .replace(/\s*الفايدة:[^.]*\./g, '')
       .split('متوسط الراتب، ').join('').split('، متوسط الراتب').join('').trim();
     const SRC = SRC406;
-    const D406 = 'بنجمّع إعلانات وظائف ريموت في رسالة صباحية على تيليجرام من ' + SRC.length + ' مصادر (' + SRC.join(' · ') + ')، وبنرتّب الوطن العربي الأول، وبعده المفتوح لأي مكان، وبعده الأعلى راتباً. مع كل إعلان رابطه وشرط المكان والراتب المعلن. لو المكان أو الراتب مش مذكورين، بنقول ده بدل ما نخمن.';
+    const schedB = ((s.stats || []).find((x) => x.s.indexOf('موعد الرسالة') >= 0) || {}).b || '';
+    const mT = schedB.match(/\d{1,2}:\d{2}(\s*(صباحاً|مساءً))?/);
+    const T406 = mT ? mT[0] : '7:00 صباحاً';
+    const schedNote406 = 'الساعة ' + T406 + ' بتوقيت القاهرة افتراضيًا، وتقدر تغيّرها لساعتك — وبتوصل في أول دورة تشغيل بعد الساعة اللي تختارها.';
+    const D406 = 'بنجمّع إعلانات وظائف ريموت في رسالة صباحية على تيليجرام من ' + SRC.length + ' مصادر (' + SRC.join(' · ') + ')، وبنرتّب الوطن العربي الأول، وبعده المفتوح لأي مكان، وبعده الأعلى راتباً. مع كل إعلان رابطه وشرط المكان والراتب المعلن. لو المكان أو الراتب مش مذكورين، بنقول ده بدل ما نخمن. الرسالة بتوصل الساعة ' + T406 + ' بتوقيت القاهرة افتراضيًا، وتقدر تغيّرها لساعتك، وبتوصل في أول دورة تشغيل بعد الساعة اللي تختارها.';
     const srcWho = 'من ' + SRC.length + ' مصادر عامة: ' + SRC.join(' · ') + '، ومن غير أي طلب دخول لحساب.';
     const counts = 'الإعلانات: ' + H406.ads + ' · براتب مكتوب: ' + H406.paid + ' · من غير راتب: ' + H406.unpaid + ' · من الوطن العربي: ' + H406.arab;
     s = {
       ...s, sample: [], desc: D406, lead: D406, problem: fix(s.problem),
       who: (s.who || []).map((w, i) => ({ ...w, d: i === 0 ? srcWho : fix(w.d) })),
-      features: (s.features || []).map((f, i) => (i === 1 ? { ...f, d: counts } : f)),
+      schedNote406,
+      features: (s.features || []).map((f, i) => (i === 1 ? { ...f, d: counts } : i === 2 ? { ...f, t: 'بيوصلك على ساعتك', d: T406 + ' بتوقيت القاهرة افتراضيًا، وتقدر تغيّرها لساعتك. رسالة واحدة على تيليجرام، وبعدها مفيش حاجة تفتحها.' } : f)),
+      steps: (s.steps || []).map((x, i) => (i === 2 ? { ...x, d: T406 + ' افتراضيًا، وتقدر تغيّرها لساعتك.' } : x)),
+      foot: (s.foot || []).map((f) => (f.i === 'clock' ? { ...f, t: 'رسالة كل يوم على ساعتك — ' + T406 + ' بتوقيت القاهرة افتراضيًا.' } : f)),
     };
   }
   const sampleCaption = '';
   const disclosure = s.n === '406' ? '<p class="sched-note">الإعلانات من مصادر عامة: ' + (H406.sources.join(' · ') || 'RemoteOK') + '. الراتب مكتوب بعملته زي ما الإعلان بيقول، واللي مش مكتوب بنقول «غير معلن». والمكان مكتوب في كل إعلان زي ما المصدر كاتبه.</p>' : '';
   const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent(s.wa);
   const schedStat = s.stats.find((x) => x.s.indexOf('موعد الرسالة') >= 0) || null;
-  const schedLine = schedStat ? `<p class="sched-note">${ic('clock', 16)} موعد الرسالة: <b>${schedStat.b}</b> بتوقيت القاهرة</p>` : '';
+  const schedLine = schedStat ? `<p class="sched-note">${ic('clock', 16)} موعد الرسالة: <b>${s.schedNote406 || schedStat.b + ' بتوقيت القاهرة'}</b></p>` : '';
   const stats = s.stats.filter((x) => !schedStat || x !== schedStat).map((x) => `<div class="stat"><b>${x.b === 'واتساب' ? 'تيليجرام' : x.b}</b><span>${x.b === 'واتساب' ? 'البوت بيبعتلك الرسالة' : x.s}</span></div>`).join('');
   const feats = s.features.map((f) => `<div class="feat"><span class="tile">${ic(f.i)}</span><div><b>${f.t}</b><span>${f.d.replace('رسالة واحدة على واتساب', 'رسالة واحدة على تيليجرام')}</span></div></div>`).join('');
   const who = s.who.map((w) => `<div><b>${w.t}</b>${w.d}</div>`).join('');
