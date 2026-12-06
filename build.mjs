@@ -530,3 +530,4 @@ const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
 writeFileSync(join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
 writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`, 'utf8');
 console.log('index.html', Buffer.byteLength(indexHtml), 'bytes; sitemap URLs:', crawlUrls.length);
+// rebuild trigger: 2026-12-06 10:45 EET — Jooble مصر وصل للحمولة (254 إعلان مصري)، والصفحة بتتبع /r/406 فبتتحدّث مع البناء.
