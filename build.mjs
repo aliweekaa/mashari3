@@ -1,10 +1,11 @@
-import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /* ---------------- shared look: waraak tokens ---------------- */
 
 const CSS = `
+.why{margin:10px 4px 0;font-size:.8rem;color:#5B6478;line-height:1.9}
 :root{--navy:#0B1B3A;--navy2:#17325F;--navy3:#1B3B6E;--gold:#C8A24A;--gold2:#B08C33;--paper:#F6F4EE;--ink:#14213D;--mut:#5B6478;--line:#E4DCC9;--soft:#F3EFE3;--ok:#1E6B4B;--warn-bg:#FFF7E3;--warn-line:#E9D28C}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:17px;-webkit-text-size-adjust:100%}
@@ -207,6 +208,7 @@ function render(s) {
   <div class="card"><ol class="steps">${steps}</ol></div>
   <h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
   <div class="card">${fees}<div class="total"><span>${s.totalL}</span><b>${s.price} جنيه</b></div></div>
+  ${s.priceWhy ? `<p class="why">${s.priceWhy}</p>` : ''}
   <div class="warn">${ic('shield', 18)}<span>${s.warn}</span></div>
   <section class="cta-card">
     <h2>${s.ctaH}</h2><p>${s.ctaP}</p>
@@ -223,6 +225,7 @@ function render(s) {
 /* ---------------- catalog: root index.html + robots.txt ---------------- */
 
 const IDXCSS = `
+.why{margin:10px 4px 0;font-size:.8rem;color:var(--mut);line-height:1.9}
 .cat-head{background:var(--navy);color:#fff;padding:30px 0 26px}
 .cat-head .wrap2{max-width:880px;margin:0 auto;padding:0 16px}
 .cat-seal{width:46px;height:46px;border-radius:14px;background:var(--gold);color:var(--navy);display:grid;place-items:center;box-shadow:0 6px 18px rgba(200,162,74,.35);margin-bottom:14px}
@@ -231,6 +234,8 @@ const IDXCSS = `
 .cat-count{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:6px 14px;font-size:.78rem;font-weight:700}
 main.cat{max-width:880px;margin:0 auto;padding:22px 16px 64px}
 .grid{display:grid;gap:14px}
+.sec{font-size:1.05rem;font-weight:800;margin:6px 2px 12px;color:var(--navy)}
+.pk{border-color:var(--gold);background:linear-gradient(180deg,#fff,#FBF6E8)}
 @media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
 .pcard{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;text-decoration:none;color:inherit;box-shadow:0 6px 20px rgba(11,27,58,.07)}
 .pcard:active{transform:translateY(1px)}
@@ -248,7 +253,7 @@ function promiseOf(p) {
   return d.replace(/\s*[\d,.]+\s*جنيه[^.]*\.?\s*$/, '').trim();
 }
 
-function renderIndex(site, list) {
+function renderIndex(site, list, pkgs = []) {
   const items = list.filter((p) => p && p.n).slice().sort((a, b) => String(a.n).localeCompare(String(b.n)));
   const cards = items.map((p) => `  <a class="pcard" href="p/${p.n}/">
     <span class="pn">مشروع ${p.n}</span>
@@ -276,6 +281,12 @@ function renderIndex(site, list) {
   </div>
 </header>
 <main class="cat">
+  ${pkgs.length ? `<h2 class="sec">الباقات</h2><div class="grid">${pkgs.map((k) => `  <a class="pcard pk" href="s/${k.id}/">
+    <span class="pn">باقة · ${k.count} خدمة</span>
+    <b class="pt">${k.title}</b>
+    <span class="pp">كل خدمات القطاع في رسالة طلب واحدة. لو اشتريتها لوحدها: ${k.sum.toLocaleString('en-US')} جنيه في الشهر.</span>
+    <span class="prow"><span class="pprice">${k.price.toLocaleString('en-US')} جنيه شهرياً</span><span class="pgo">وفّرت ${k.saving.toLocaleString('en-US')} ←</span></span>
+  </a>`).join('\n')}</div><h2 class="sec">الخدمات منفردة</h2>` : ''}
   <div class="grid">
 ${cards}
   </div>
@@ -289,7 +300,14 @@ ${cards}
 /* ---------------- build: data/projects.json -> p/<n>/index.html ---------------- */
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const { projects = [], site = {} } = JSON.parse(readFileSync(join(ROOT, 'data', 'projects.json'), 'utf8'));
+const main = JSON.parse(readFileSync(join(ROOT, 'data', 'projects.json'), 'utf8'));
+const site = main.site || {};
+const packages = main.packages || [];
+const projects = [...(main.projects || [])];
+for (const f of readdirSync(join(ROOT, 'data')).filter((x) => /^p-.*\.json$/.test(x)).sort()) {
+  projects.push(...(JSON.parse(readFileSync(join(ROOT, 'data', f), 'utf8')).projects || []));
+}
+projects.sort((a, b) => String(a.n).localeCompare(String(b.n)));
 
 const fill = (p) => ({
   problemTitle: 'المشكلة',
@@ -317,8 +335,47 @@ for (const raw of projects) {
 }
 console.log('pages written:', written);
 
+
+/* ---------------- sector packages ---------------- */
+const DISC = (main.packageDiscount ?? 0.3);
+const doneN = new Set(projects.map((p) => p.n));
+const pkgs = [];
+for (const k of packages) {
+  const members = projects.filter((p) => +p.n >= k.from && +p.n <= k.to);
+  if (members.length !== k.to - k.from + 1) continue; // only complete sectors are sold as a package
+  const sum = members.reduce((t, p) => t + (+p.price || 0), 0);
+  const price = Math.round((sum * (1 - DISC)) / 50) * 50;
+  pkgs.push({ ...k, members, count: members.length, sum, price, saving: sum - price });
+}
+for (const k of pkgs) {
+  const dir = join(ROOT, 's', k.id);
+  mkdirSync(dir, { recursive: true });
+  const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent(`عايز أشترك في ${k.title} — ${k.price} جنيه في الشهر.\nاسم الشغل:`);
+  const rows = k.members.map((p) => `<a class="fee" href="../../p/${p.n}/" style="text-decoration:none;color:inherit"><span class="lbl">${p.n} · ${p.brand || p.name}</span><span class="val">${p.price} جنيه</span></a>`).join('');
+  const html = `<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B1B3A">
+<title>${k.title} | باقة ${k.count} خدمة</title><meta name="description" content="${k.count} خدمة في باقة واحدة بسعر ${k.price} جنيه في الشهر."><style>${CSS}</style></head>
+<body><header class="top"><div class="top-in"><a class="brand" href="../../"><span class="seal">${ic(k.icon || 'spark', 20)}</span><span><span class="brand-t">${k.title}</span><span class="brand-s">باقة ${k.count} خدمة على واتساب</span></span></a><a class="pill" href="#price">${k.price.toLocaleString('en-US')} جنيه شهرياً</a></div></header>
+<main class="wrap" id="top">
+<div class="trial">${ic('info', 16)}<div><b>صفحة عرض للخدمة، مش متجر</b><span>مفيش دفع بيتم من هنا. الاشتراك بيتفق عليه على واتساب.</span></div></div>
+<section class="hero"><span class="kicker">${ic('spark', 13)} ${k.count} خدمة في طلب واحد</span><h1>${k.title}، <em>بسعر واحد</em></h1><p>كل خدمات القطاع بتشتغل عليك مع بعض: إعداد واحد، فاتورة واحدة، ومحادثة واحدة على واتساب. لو اشتريت الخدمات لوحدها هتدفع ${k.sum.toLocaleString('en-US')} جنيه، والباقة ${k.price.toLocaleString('en-US')}.</p></section>
+<h2 class="h2">اللي جوه الباقة <span class="rule"></span> <small>${k.count} خدمة</small></h2>
+<div class="card">${rows}</div>
+<h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
+<div class="card"><div class="fee"><span class="lbl">مجموع الخدمات لوحدها</span><span class="val">${k.sum.toLocaleString('en-US')} جنيه</span></div><div class="fee"><span class="lbl">خصم الباقة<small>إعداد واحد وفاتورة واحدة ومحادثة واحدة</small></span><span class="val">${Math.round(DISC * 100)}%</span></div><div class="fee"><span class="lbl">وفّرت</span><span class="val">${k.saving.toLocaleString('en-US')} جنيه</span></div><div class="total"><span>الباقة شهرياً</span><b>${k.price.toLocaleString('en-US')} جنيه</b></div></div>
+<p class="why">سعر كل خدمة محسوب من الوقت اللي بتوفره: ساعات التوفير في الشهر x 100 جنيه للساعة (تكلفتها الكاملة: مرتب وتأمين وإشراف وأدوات) x 30%. الباقة هي المجموع ناقص ${Math.round(DISC * 100)}%.</p>
+<div class="warn">${ic('shield', 18)}<span>الخدمات بتقرا بياناتك أو مصادر علنية وتحضّر لك الخلاصة. مفيش حاجة بتتبعت أو بتتكتب عند حد من غير موافقتك.</span></div>
+<section class="cta-card"><h2>ابدأ الباقة</h2><p>ابعت على واتساب وقلنا اسم شغلك. نرد في نفس اليوم ونقولك هتستلم إيه قبل أي دفع.</p><div class="cta-row"><a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a></div></section>
+</main>
+<div class="sticky"><div class="sticky-in"><span class="p"><small>الباقة شهرياً</small><b>${k.price.toLocaleString('en-US')} جنيه</b></span><a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a></div></div>
+</body></html>
+`;
+  writeFileSync(join(dir, 'index.html'), html, 'utf8');
+  console.log('package', k.id, k.count, 'services', k.sum, '->', k.price);
+}
+
 /* root catalog + robots.txt (unlisted while the number is still his personal one) */
-const indexHtml = renderIndex(site, projects);
+const indexHtml = renderIndex(site, projects, pkgs);
 writeFileSync(join(ROOT, 'index.html'), indexHtml, 'utf8');
 writeFileSync(join(ROOT, 'robots.txt'), 'User-agent: *\nDisallow: /\n', 'utf8');
 console.log('index.html', Buffer.byteLength(indexHtml), 'bytes · robots.txt disallow-all');
