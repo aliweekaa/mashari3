@@ -164,8 +164,8 @@ function render(s) {
   const stats = s.stats.map((x) => `<div class="stat"><b>${x.b}</b><span>${x.s}</span></div>`).join('');
   const feats = s.features.map((f) => `<div class="feat"><span class="tile">${ic(f.i)}</span><div><b>${f.t}</b><span>${f.d}</span></div></div>`).join('');
   const who = s.who.map((w) => `<div><b>${w.t}</b>${w.d}</div>`).join('');
-  const steps = s.steps.map((x) => `<li><b>${x.t}</b> — ${x.d}</li>`).join('');
-  const fees = s.fees.map((f) => `<div class="fee"><span class="lbl">${f.l}${f.s ? `<small>${f.s}</small>` : ''}</span><span class="val">${f.v}</span></div>`).join('');
+  const steps = s.steps.map((x) => `<li><b>${x.t}</b> — ${x.d.replace('إنستاباي أو كاش', 'فودافون كاش')}</li>`).join('');
+  const fees = s.fees.map((f) => { const v = f.l === 'الدفع' ? 'فودافون كاش' : f.v; return `<div class="fee"><span class="lbl">${f.l}${f.s ? `<small>${f.s}</small>` : ''}</span><span class="val">${v}</span></div>`; }).join('');
   const msgs = s.sample.map((m) => `<div class="line"><span class="dot"></span><span><b>${m.t}</b>${m.d ? `<small>${m.d}</small>` : ''}</span></div>`).join('');
   const foot = s.foot.map((f) => `<div class="row">${ic(f.i)}<span>${f.t}</span></div>`).join('');
 
@@ -226,7 +226,7 @@ function render(s) {
     <h2>${s.ctaH}</h2><p>${s.ctaP}</p>
     <div class="cta-row"><a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a><a class="btn btn-ghost" href="#price">${ic('wallet', 18)} السعر والدفع</a></div>
   </section>
-  <footer class="foot">${foot}<div class="disc">${s.disc}</div></footer>
+  <footer class="foot">${foot}<div class="disc">${s.disc.replace('إنستاباي أو كاش', 'فودافون كاش').replace('مفيش دفع جوه الصفحة.', 'الدفع بتحويل على المحفظة، والتفعيل بعد المراجعة.')}</div></footer>
 </main>
 <div class="sticky"><div class="sticky-in"><span class="p"><small>الاشتراك الشهري</small><b>${s.price} جنيه</b></span><a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a></div></div>
 </body>
