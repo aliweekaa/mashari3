@@ -183,7 +183,7 @@ function render(s) {
   s = { ...s, priceWhy: null };
   const verified = VERIFIED.has(s.n);
   if (!verified) {
-    s = { ...s, noteT: 'الاشتراك بالطلب على واتساب', noteD: 'الدفع الأونلاين لسه مش مفتوح. للاشتراك الآن اطلب على واتساب ونقولك هتستلم إيه قبل أي دفع.' };
+    s = { ...s, noteT: 'الاشتراك من البوت على تيليجرام', noteD: 'الدفع الأونلاين لسه مش مفتوح. ابدأ من البوت على تيليجرام وابعت /start ورقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها. البوت هو اللي بيسجّل طلبك.' };
   }
   if (s.n === '154') {
     const L = 'الفرص الجديدة اللي نزلت في التصدير، وأعلى مرتب معلن، وأسماء جهات المنح، عشان تبعت النشرة وهي عارفة إيه اللي الناس لازم تقدم عليه النهاردة.';
@@ -227,7 +227,7 @@ function render(s) {
   const disclosure = s.n === '406' ? '<p class="sched-note">الإعلانات من مصادر عامة: <bdi dir="ltr">' + (H406.sources.join(' · ') || 'RemoteOK') + '</bdi>. الراتب مكتوب بعملته زي ما الإعلان بيقول، واللي مش مكتوب بنقول «غير معلن». والمكان مكتوب في كل إعلان زي ما المصدر كاتبه.</p>' : '';
   const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent(s.wa);
   /* 406 بيتطلب من البوت على تيليجرام: الزرار بيفتح البوت، والبوت هو اللي بيسجّل الطلب. */
-  const bot = s.n === '406' ? 'https://t.me/mashari3na_bot' : null;
+  const bot = 'https://t.me/mashari3na_bot';
   const orderHref = bot || wa;
   const orderIc = bot ? ic('tg', 18) : ic('wa', 18);
   const orderLbl = bot ? 'ابدأ من البوت على تيليجرام' : 'اطلب على واتساب';
@@ -238,9 +238,10 @@ function render(s) {
   const feats = s.features.map((f) => `<div class="feat"><span class="tile">${ic(f.i)}</span><div><b>${f.t}</b><span>${f.d.replace('رسالة واحدة على واتساب', 'رسالة واحدة على تيليجرام')}</span></div></div>`).join('');
   const who = s.who.map((w) => `<div><b>${w.t}</b>${w.d}</div>`).join('');
   const steps = s.steps.map((x) => `<li><b>${x.t.split('واتساب').join('تيليجرام')}</b> — ${x.d.replace('إنستاباي أو كاش', 'فودافون كاش').split('واتساب').join('تيليجرام')}</li>`).join('');
-  const fees = s.fees.map((f) => { const v = f.l === 'الدفع' ? (verified ? 'فودافون كاش' : 'بالطلب على واتساب') : f.v; return `<div class="fee"><span class="lbl">${f.l}${f.s ? `<small>${f.s}</small>` : ''}</span><span class="val">${v}</span></div>`; }).join('');
+  const fees = s.fees.map((f) => { const v = f.l === 'الدفع' ? (verified ? 'فودافون كاش' : 'بالطلب من البوت على تيليجرام') : f.v; return `<div class="fee"><span class="lbl">${f.l}${f.s ? `<small>${f.s}</small>` : ''}</span><span class="val">${v}</span></div>`; }).join('');
   const msgs = s.sample.map((m) => `<div class="line"><span class="dot"></span><span><b>${m.t}</b>${m.d ? `<small>${m.d}</small>` : ''}</span></div>`).join('');
-  const foot = s.foot.map((f) => `<div class="row">${ic(f.i)}<span>${f.t}</span></div>`).join('');
+  const ctaP = String(s.ctaP || '').replace(/^ابعت على واتساب/, 'افتح البوت على تيليجرام');
+  const foot = s.foot.map((f) => `<div class="row">${ic(f.i)}<span>${f.t.replace('الطلب والدفع بيتفق عليهم على واتساب', 'الطلب من البوت على تيليجرام، والدفع بيتفق عليه بعد الطلب')}</span></div>`).join('');
 
   return `<!doctype html>
 <html lang="ar" dir="rtl">
@@ -300,7 +301,7 @@ ${ldFor(s, T, D)}
   <h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
   <div class="card">${fees}<div class="total"><span>${s.totalL}</span><b>${s.price} جنيه</b></div></div>
   ${s.priceWhy ? `<p class="why">${s.priceWhy}</p>` : ''}
-  <h2 class="h2" id="pay">الدفع <span class="rule"></span> <small>${verified || s.n === '406' ? 'فودافون كاش' : 'الطلب على واتساب'}</small></h2>
+  <h2 class="h2" id="pay">الدفع <span class="rule"></span> <small>${verified || s.n === '406' ? 'فودافون كاش' : 'الطلب من البوت على تيليجرام'}</small></h2>
   <div class="card">
     <div class="fee"><span class="lbl">المبلغ<small>اشتراك شهري</small></span><span class="val">${s.price} جنيه</span></div>
     ${s.n === '406' ? `<p>الدفع بتحويل فودافون كاش على <span dir="ltr">01023329497</span>.</p>
@@ -313,8 +314,8 @@ ${ldFor(s, T, D)}
     <p class="src" style="margin-top:10px">لو حصلت مشكلة في التحويل وعايز تكلم حد: <a href="https://wa.me/201023329497">واتساب</a> — المحادثة بتفتح فاضية، وانت اللي بتكتب رسالتك وتدوس إرسال.</p>` : verified ? `<div class="fee"><span class="lbl">فودافون كاش<small>محفظة باسم علي محمد حسن</small></span><span class="val" dir="ltr">01023329497</span></div>
     <p class="src">اكتب كودك في ملاحظات التحويل، والتفعيل بعد المراجعة مش تلقائي.</p>
     <p class="src">السعر شهري وبيتجدد كل شهر. تلغي في أي وقت من غير رسوم بأمر /pause من البوت.</p>
-    <p class="src">للاشتراك كلّمنا على واتساب — الزرار اللي تحت.</p>
-    <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}">${orderIc} ${orderLbl}</a>` : `<p class="src">الدفع الأونلاين لسه مش مفتوح. للاشتراك الآن اطلب على واتساب.</p>
+    <p class="src">للاشتراك افتح البوت على تيليجرام — الزرار اللي تحت.</p>
+    <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}">${orderIc} ${orderLbl}</a>` : `<p class="src">الدفع الأونلاين لسه مش مفتوح. ابدأ من البوت على تيليجرام وابعت <span dir="ltr">/start</span> ورقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها.</p>
     <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}">${orderIc} ${orderLbl}</a>
     <p class="src">السعر شهري وبيتجدد كل شهر. تلغي في أي وقت من غير رسوم بأمر /pause من البوت.</p>`}
   </div>
@@ -325,7 +326,7 @@ ${ldFor(s, T, D)}
   <div class="warn">${ic('shield', 18)}<span>${s.warn}</span></div>
   ${relBlock(s)}
   <section class="cta-card">
-    <h2>${s.ctaH}</h2><p>${s.ctaP}</p>
+    <h2>${s.ctaH}</h2><p>${ctaP}</p>
     <div class="cta-row"><a class="btn btn-gold" href="${orderHref}">${orderIc} ${orderLbl}</a><a class="btn btn-ghost" href="#price">${ic('wallet', 18)} السعر والدفع</a></div>
   </section>
   <footer class="foot">${foot.replace('الطلب والدفع على واتساب، ومفيش تطبيق ينزل.', bot ? 'الطلب والتسليم على تيليجرام.' : 'الطلب على واتساب، والتسليم على تيليجرام.')}<div class="disc">${s.disc.replace('إنستاباي أو كاش', 'فودافون كاش').replace('مفيش دفع جوه الصفحة.', 'الدفع بتحويل على المحفظة، والتفعيل بعد المراجعة.')}</div></footer>
@@ -384,7 +385,7 @@ function promiseOf(p) {
 }
 
 function renderIndex(site, list, pkgs = []) {
-  const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent('عايز أشترك في خدمة — قولولي الخدمات والأسعار المتاحة. اسم الشغل:');
+  const wa = 'https://t.me/mashari3na_bot';
   const items = list.filter((p) => p && p.n).slice().sort((a, b) => String(a.n).localeCompare(String(b.n)));
   const cards = items.map((p) => `  <a class="pcard" href="p/${p.n}/">
     <span class="pn">مشروع ${p.n}</span>
@@ -399,7 +400,7 @@ function renderIndex(site, list, pkgs = []) {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1B3A">
 <title>${site.title || 'mashari3'} — ${site.tagline || 'صفحات المشاريع'}</title>
-<meta name="description" content="فهرس المشاريع: صفحة لكل مشروع بسعره وطريقة طلبه على واتساب.">
+<meta name="description" content="فهرس المشاريع: صفحة لكل مشروع بسعره وطريقة طلبه على تيليجرام.">
 <style>${CSS}${IDXCSS}</style>
 </head>
 <body>
@@ -407,18 +408,18 @@ function renderIndex(site, list, pkgs = []) {
   <div class="wrap2">
     <span class="cat-seal">${ic('spark', 22)}</span>
     <h1>${site.tagline || 'صفحات المشاريع'}</h1>
-    <p>كل مشروع له صفحة واحدة: المشكلة، اللي بيوصل عليك، السعر بالجنيه، والطلب على واتساب.</p>
+    <p>كل مشروع له صفحة واحدة: المشكلة، اللي بيوصل عليك، السعر بالجنيه، والطلب من البوت على تيليجرام.</p>
     <span class="cat-count">${items.length} مشروع منشور</span>
-  <a class="pill" style="margin-top:12px;display:inline-block" href="${wa}">${ic('wa', 16)} اطلب على واتساب</a>
+  <a class="pill" style="margin-top:12px;display:inline-block" href="${wa}">${ic('tg', 16)} ابدأ من البوت على تيليجرام</a>
   </div>
 </header>
 <main class="cat">
   <div class="searchbar"><div class="in"><input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث باسم الخدمة أو اللي بتعمله…" aria-label="ابحث في الخدمات"><button class="clr" id="clr" type="button">مسح</button></div></div>
   <p class="search-count" id="cnt">${items.length} خدمة</p>
-  <p class="empty" id="empty">مفيش خدمة بالاسم ده. جرّب كلمة أقصر، أو ابعتلنا على واتساب وقلنا شغلك وإحنا نرشّح لك.</p>
+  <p class="empty" id="empty">مفيش خدمة بالاسم ده. جرّب كلمة أقصر، أو افتح البوت على تيليجرام وقلنا شغلك وإحنا نرشّح لك.</p>
   <section class="catcta">
-    <div><b>عايز تبدأ؟</b><span>ابعت على واتساب وقلنا اسم شغلك، ونقولك الخدمة المناسبة وسعرها قبل أي دفع.</span></div>
-    <a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>
+    <div><b>عايز تبدأ؟</b><span>افتح البوت على تيليجرام، ابعت <span dir="ltr">/start</span> ورقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها — وهناك تلاقي الخدمة المناسبة وسعرها قبل أي دفع.</span></div>
+    <a class="btn btn-gold" href="${wa}">${ic('tg', 18)} ابدأ من البوت على تيليجرام</a>
   </section>
   ${pkgs.length ? `<div id="pkgs"><h2 class="sec">الباقات</h2><div class="grid">${pkgs.map((k) => `  <a class="pcard pk" href="s/${k.id}/">
     <span class="pn">باقة · ${k.count} خدمة</span>
@@ -430,10 +431,10 @@ function renderIndex(site, list, pkgs = []) {
 ${cards}
   </div>
   <section class="catcta end">
-    <div><b>مش لاقي اللي بتدور عليه؟</b><span>ابعتلنا على واتساب ووصف شغلك، ونقولك لو فيه خدمة مناسبة.</span></div>
-    <a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>
+    <div><b>مش لاقي اللي بتدور عليه؟</b><span>افتح البوت على تيليجرام ووصف شغلك، ونقولك لو فيه خدمة مناسبة.</span></div>
+    <a class="btn btn-gold" href="${wa}">${ic('tg', 18)} ابدأ من البوت على تيليجرام</a>
   </section>
-  <p class="cat-foot">الأسعار شهرية بالجنيه المصري. الطلب على واتساب، والدفع بتحويل على فودافون كاش بعد الاتفاق.</p>
+  <p class="cat-foot">الأسعار شهرية بالجنيه المصري. الطلب من البوت على تيليجرام، والدفع بتحويل على فودافون كاش بعد الاتفاق.</p>
 </main>
 <script>
 (function(){
@@ -623,24 +624,24 @@ for (const k of packages) {
 for (const k of pkgs) {
   const dir = join(ROOT, 's', k.id);
   mkdirSync(dir, { recursive: true });
-  const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent(`عايز أشترك في ${k.title} — ${k.price} جنيه في الشهر.\nاسم الشغل:`);
+  const wa = 'https://t.me/mashari3na_bot';
   const rows = k.members.map((p) => `<a class="fee" href="../../p/${p.n}/" style="text-decoration:none;color:inherit"><span class="lbl">${p.n} · ${p.brand || p.name}</span><span class="val">${p.price} جنيه</span></a>`).join('');
   const html = `<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B1B3A">
 <title>${k.title} | باقة ${k.count} خدمة</title><meta name="description" content="${k.count} خدمة في باقة واحدة بسعر ${k.price} جنيه في الشهر."><style>${CSS}</style></head>
-<body><header class="top"><div class="top-in"><a class="brand" href="../../"><span class="seal">${ic(k.icon || 'spark', 20)}</span><span><span class="brand-t">${k.title}</span><span class="brand-s">باقة ${k.count} خدمة على واتساب</span></span></a><a class="pill" href="#price">${k.price.toLocaleString('en-US')} جنيه شهرياً</a></div></header>
+<body><header class="top"><div class="top-in"><a class="brand" href="../../"><span class="seal">${ic(k.icon || 'spark', 20)}</span><span><span class="brand-t">${k.title}</span><span class="brand-s">باقة ${k.count} خدمة على تيليجرام</span></span></a><a class="pill" href="#price">${k.price.toLocaleString('en-US')} جنيه شهرياً</a></div></header>
 <main class="wrap" id="top">
 <div class="trial">${ic('info', 16)}<div><b>الدفع بتحويل على فودافون كاش</b><span>مفيش دفع أونلاين بكارت. بتحوّل، وبتكتب كودك في ملاحظات التحويل، والتفعيل بعد المراجعة مش تلقائي.</span></div></div>
-<section class="hero"><span class="kicker">${ic('spark', 13)} ${k.count} خدمة في طلب واحد</span><h1>${k.title}، <em>بسعر واحد</em></h1><p>كل خدمات القطاع بتشتغل عليك مع بعض: إعداد واحد، فاتورة واحدة، ومحادثة واحدة على واتساب. لو اشتريت الخدمات لوحدها هتدفع ${k.sum.toLocaleString('en-US')} جنيه، والباقة ${k.price.toLocaleString('en-US')}.</p></section>
+<section class="hero"><span class="kicker">${ic('spark', 13)} ${k.count} خدمة في طلب واحد</span><h1>${k.title}، <em>بسعر واحد</em></h1><p>كل خدمات القطاع بتشتغل عليك مع بعض: إعداد واحد، فاتورة واحدة، ومحادثة واحدة على تيليجرام. لو اشتريت الخدمات لوحدها هتدفع ${k.sum.toLocaleString('en-US')} جنيه، والباقة ${k.price.toLocaleString('en-US')}.</p></section>
 <h2 class="h2">اللي جوه الباقة <span class="rule"></span> <small>${k.count} خدمة</small></h2>
 <div class="card">${rows}</div>
 <h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
 <div class="card"><div class="fee"><span class="lbl">مجموع الخدمات لوحدها</span><span class="val">${k.sum.toLocaleString('en-US')} جنيه</span></div><div class="fee"><span class="lbl">خصم الباقة<small>إعداد واحد وفاتورة واحدة ومحادثة واحدة</small></span><span class="val">${Math.round(DISC * 100)}%</span></div><div class="fee"><span class="lbl">وفّرت</span><span class="val">${k.saving.toLocaleString('en-US')} جنيه</span></div><div class="total"><span>الباقة شهرياً</span><b>${k.price.toLocaleString('en-US')} جنيه</b></div></div>
 <p class="why">السعر شهري، والدفع بيتفتح بعد التحقق. الباقة هي مجموع الخدمات ناقص خصم الإعداد الواحد.</p>
 <div class="warn">${ic('shield', 18)}<span>الخدمات بتقرا بياناتك أو مصادر علنية وتحضّر لك الخلاصة. مفيش حاجة بتتبعت أو بتتكتب عند حد من غير موافقتك.</span></div>
-<section class="cta-card"><h2>ابدأ الباقة</h2><p>ابعت على واتساب وقلنا اسم شغلك. نرد في نفس اليوم ونقولك هتستلم إيه قبل أي دفع.</p><div class="cta-row"><a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a></div></section>
+<section class="cta-card"><h2>ابدأ الباقة</h2><p>افتح البوت على تيليجرام وابعت <span dir="ltr">/start</span> ورقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها — وهناك تلاقي الخطوات قبل أي دفع.</p><div class="cta-row"><a class="btn btn-gold" href="${wa}">${ic('tg', 18)} ابدأ من البوت على تيليجرام</a></div></section>
 </main>
-<div class="sticky"><div class="sticky-in"><span class="p"><small>الباقة شهرياً</small><b>${k.price.toLocaleString('en-US')} جنيه</b></span><a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a></div></div>
+<div class="sticky"><div class="sticky-in"><span class="p"><small>الباقة شهرياً</small><b>${k.price.toLocaleString('en-US')} جنيه</b></span><a class="btn btn-gold" href="${wa}">${ic('tg', 18)} ابدأ من البوت على تيليجرام</a></div></div>
 </body></html>
 `;
   writeFileSync(join(dir, 'index.html'), html, 'utf8');
