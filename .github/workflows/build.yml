@@ -2,6 +2,9 @@ name: build
 on:
   push:
     branches: [ main ]
+  # بناء يومي 07:00 بتوقيت القاهرة (05:00 UTC في الشتاء) عشان صفحة 406 تفضل مطابقة لرسالة الصبح
+  schedule:
+    - cron: '0 5 * * *'
   workflow_dispatch:
 permissions:
   contents: write
