@@ -121,6 +121,7 @@ const P = {
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.4V12l3 1.9"/>',
   check: '<path d="M5.5 12.6l4.3 4.3L18.7 7.6"/>',
   wa: '<path d="M20.4 11.8a8.4 8.4 0 0 1-12.9 7.4L3.6 20.4l1.2-3.8A8.4 8.4 0 1 1 20.4 11.8z"/><path d="M9.3 8.8c.1-.4.4-.4.6-.4h.4c.1 0 .3 0 .4.3l.6 1.4c0 .2 0 .3-.1.4l-.4.5c-.1.2-.2.3 0 .5.4.7 1.1 1.4 1.9 1.7.2.1.3.1.5-.1l.5-.5c.2-.2.3-.1.4-.1l1.4.6c.2.1.2.2.2.4 0 .5-.2 1-.5 1.3-.4.3-.9.4-1.5.3-1.4-.2-2.9-1-4-2.1-.9-.9-1.6-2-1.7-3.1-.1-.5 0-1 .3-1.3z"/>',
+  tg: '<path d="M21 4.3L2.9 11.2l5 1.8 1.8 5.2 2.6-3.1 3.9 2.8z"/><path d="M7.9 13l9.6-6.6"/>',
   shield: '<path d="M12 3.2l7 2.9v5.4c0 4.2-2.9 7.4-7 9.1-4.1-1.7-7-4.9-7-9.1V6.1z"/><path d="M9 11.9l2.1 2.1 4-4"/>',
   wallet: '<path d="M5.5 4.5h13v15l-3.2-2-3.3 2-3.3-2-3.2 2z"/><path d="M9 9h6M9 12.8h6"/>',
   doc: '<path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18"/><path d="M9.8 12.5h5.4M9.8 16h3.4"/>',
@@ -203,17 +204,30 @@ function render(s) {
       .concat(['من الوطن العربي: ' + H406.arab]).join(' · ');
     s = {
       ...s, sample: [], desc: D406, lead: D406, problem: fix(s.problem), srcNames,
-      noteD: 'للاشتراك الآن اطلب على واتساب.',
+      noteT: 'الاشتراك من البوت على تيليجرام',
+      noteD: 'افتح البوت على تيليجرام وابعت /start ورقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها. البوت هو اللي بيسجّل طلبك.',
+      ctaP: 'افتح البوت على تيليجرام وابعت /start ورقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها. هناك تلاقي الخطوات ورقم المحفظة، وتقدر تشوف نموذج الرسالة قبل أي دفع.',
       who: (s.who || []).map((w, i) => ({ ...w, d: i === 0 ? srcWho : fix(w.d) })),
       schedNote406,
       features: (s.features || []).map((f, i) => (i === 1 ? { ...f, d: counts } : i === 2 ? { ...f, t: 'بيوصلك على ساعتك', d: T406 + ' بتوقيت القاهرة افتراضيًا، وتقدر تغيّرها لساعتك. رسالة واحدة على تيليجرام، وبعدها مفيش حاجة تفتحها.' } : f)),
-      steps: (s.steps || []).map((x, i) => (i === 2 ? { ...x, d: T406 + ' افتراضيًا، وتقدر تغيّرها لساعتك.' } : x)),
+      steps: [
+        { t: 'تفتح البوت على تيليجرام', d: 'من اللينك اللي فوق، وتبعت /start ورقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها.' },
+        { t: 'البوت يسجّل طلبك', d: 'بيوصلك رقم مرجعي، وتشوف حالة طلبك بأمر /status.' },
+        { t: 'تحوّل ' + s.price + ' جنيه فودافون كاش', d: 'على 01023329497، وبعد التحويل تبعت /paid على نفس البوت.' },
+        { t: 'تستلم أول رسالة', d: T406 + ' افتراضيًا، وتقدر تغيّرها لساعتك.' },
+      ],
       foot: (s.foot || []).map((f) => (f.i === 'clock' ? { ...f, t: 'رسالة كل يوم على ساعتك — ' + T406 + ' بتوقيت القاهرة افتراضيًا.' } : f)),
     };
   }
   const sampleCaption = '';
   const disclosure = s.n === '406' ? '<p class="sched-note">الإعلانات من مصادر عامة: <bdi dir="ltr">' + (H406.sources.join(' · ') || 'RemoteOK') + '</bdi>. الراتب مكتوب بعملته زي ما الإعلان بيقول، واللي مش مكتوب بنقول «غير معلن». والمكان مكتوب في كل إعلان زي ما المصدر كاتبه.</p>' : '';
   const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent(s.wa);
+  /* 406 بيتطلب من البوت على تيليجرام: الزرار بيفتح البوت، والبوت هو اللي بيسجّل الطلب. */
+  const bot = s.n === '406' ? 'https://t.me/mashari3na_bot' : null;
+  const orderHref = bot || wa;
+  const orderIc = bot ? ic('tg', 18) : ic('wa', 18);
+  const orderLbl = bot ? 'ابدأ من البوت على تيليجرام' : 'اطلب على واتساب';
+  const orderNote = bot ? '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> ورقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها — مثال: <span dir="ltr">/start 01xxxxxxxxx برمجة 9</span> (حط رقمك مكان 01xxxxxxxxx).</p>' : '';
   const schedStat = s.stats.find((x) => x.s.indexOf('موعد الرسالة') >= 0) || null;
   const schedLine = schedStat ? `<p class="sched-note">${ic('clock', 16)} موعد الرسالة: <b>${s.schedNote406 || schedStat.b + ' بتوقيت القاهرة'}</b></p>` : '';
   const stats = s.stats.filter((x) => !schedStat || x !== schedStat).map((x) => `<div class="stat"><b>${x.b === 'واتساب' ? 'تيليجرام' : x.b}</b><span>${x.b === 'واتساب' ? 'البوت بيبعتلك الرسالة' : x.s}</span></div>`).join('');
@@ -252,7 +266,7 @@ function render(s) {
     <p>${s.lead}</p>
     ${s.srcNames ? `<p class="src-names" dir="ltr">${s.srcNames}</p>` : ''}
     <div class="stats">${stats}</div>
-    <div class="cta-row" style="margin-top:14px"><a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a></div>
+    <div class="cta-row" style="margin-top:14px"><a class="btn btn-gold" href="${orderHref}">${orderIc} ${orderLbl}</a></div>${orderNote}
   </section>
   ${schedLine}
   ${disclosure}
@@ -282,15 +296,17 @@ function render(s) {
     <div class="fee"><span class="lbl">المبلغ<small>اشتراك شهري</small></span><span class="val">${s.price} جنيه</span></div>
     ${s.n === '406' ? `<p>الدفع بتحويل فودافون كاش على <span dir="ltr">01023329497</span>.</p>
     <p>هيوصلك تأكيد باستلام طلبك فورًا برقم مرجعي، وتقدر تشوف حالة طلبك في أي وقت بأمر <span dir="ltr">/status</span>.</p>
+    <p>بعد التحويل ابعت <span dir="ltr">/paid</span> على نفس البوت عشان طلبك يتراجع ويتفعّل.</p>
     <p>التفعيل بيحصل بمراجعة بشرية — بنستهدفه خلال ساعتين في أوقات العمل (٩ صباحًا – ١٢ منتصف الليل)، ولو حوّلت برّه الأوقات دي التفعيل بيتم أول حاجة الصبح.</p>
     <p>تلغي في أي وقت، من غير أي رسوم.</p>
-    <p class="src">للاشتراك كلّمنا على واتساب — الزرار اللي تحت.</p>
-    <a class="btn btn-gold" style="margin-top:10px" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>` : verified ? `<div class="fee"><span class="lbl">فودافون كاش<small>محفظة باسم علي محمد حسن</small></span><span class="val" dir="ltr">01023329497</span></div>
+    <p class="src">للاشتراك: افتح البوت على تيليجرام وابعت <span dir="ltr">/start</span> ورقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها.</p>
+    <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}">${orderIc} ${orderLbl}</a>
+    <p class="src" style="margin-top:10px">لو حصلت مشكلة في التحويل وعايز تكلم حد: <a href="https://wa.me/201023329497">واتساب</a> — المحادثة بتفتح فاضية، وانت اللي بتكتب رسالتك وتدوس إرسال.</p>` : verified ? `<div class="fee"><span class="lbl">فودافون كاش<small>محفظة باسم علي محمد حسن</small></span><span class="val" dir="ltr">01023329497</span></div>
     <p class="src">اكتب كودك في ملاحظات التحويل، والتفعيل بعد المراجعة مش تلقائي.</p>
     <p class="src">السعر شهري وبيتجدد كل شهر. تلغي في أي وقت من غير رسوم بأمر /pause من البوت.</p>
     <p class="src">للاشتراك كلّمنا على واتساب — الزرار اللي تحت.</p>
-    <a class="btn btn-gold" style="margin-top:10px" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>` : `<p class="src">الدفع الأونلاين لسه مش مفتوح. للاشتراك الآن اطلب على واتساب.</p>
-    <a class="btn btn-gold" style="margin-top:10px" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>
+    <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}">${orderIc} ${orderLbl}</a>` : `<p class="src">الدفع الأونلاين لسه مش مفتوح. للاشتراك الآن اطلب على واتساب.</p>
+    <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}">${orderIc} ${orderLbl}</a>
     <p class="src">السعر شهري وبيتجدد كل شهر. تلغي في أي وقت من غير رسوم بأمر /pause من البوت.</p>`}
   </div>
   <h2 class="h2">${s.problemTitle} <span class="rule"></span></h2>
@@ -300,11 +316,11 @@ function render(s) {
   <div class="warn">${ic('shield', 18)}<span>${s.warn}</span></div>
   <section class="cta-card">
     <h2>${s.ctaH}</h2><p>${s.ctaP}</p>
-    <div class="cta-row"><a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a><a class="btn btn-ghost" href="#price">${ic('wallet', 18)} السعر والدفع</a></div>
+    <div class="cta-row"><a class="btn btn-gold" href="${orderHref}">${orderIc} ${orderLbl}</a><a class="btn btn-ghost" href="#price">${ic('wallet', 18)} السعر والدفع</a></div>
   </section>
-  <footer class="foot">${foot.replace('الطلب والدفع على واتساب، ومفيش تطبيق ينزل.', 'الطلب على واتساب، والتسليم على تيليجرام.')}<div class="disc">${s.disc.replace('إنستاباي أو كاش', 'فودافون كاش').replace('مفيش دفع جوه الصفحة.', 'الدفع بتحويل على المحفظة، والتفعيل بعد المراجعة.')}</div></footer>
+  <footer class="foot">${foot.replace('الطلب والدفع على واتساب، ومفيش تطبيق ينزل.', bot ? 'الطلب والتسليم على تيليجرام.' : 'الطلب على واتساب، والتسليم على تيليجرام.')}<div class="disc">${s.disc.replace('إنستاباي أو كاش', 'فودافون كاش').replace('مفيش دفع جوه الصفحة.', 'الدفع بتحويل على المحفظة، والتفعيل بعد المراجعة.')}</div></footer>
 </main>
-<div class="sticky"><div class="sticky-in"><span class="p"><small>الاشتراك الشهري</small><b>${s.price} جنيه</b></span><a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a></div></div>
+<div class="sticky"><div class="sticky-in"><span class="p"><small>الاشتراك الشهري</small><b>${s.price} جنيه</b></span><a class="btn btn-gold" href="${orderHref}">${orderIc} ${orderLbl}</a></div></div>
 </body>
 </html>
 `;
