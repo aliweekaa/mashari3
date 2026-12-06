@@ -203,6 +203,7 @@ function render(s) {
       .concat(['من الوطن العربي: ' + H406.arab]).join(' · ');
     s = {
       ...s, sample: [], desc: D406, lead: D406, problem: fix(s.problem), srcNames,
+      noteD: 'للاشتراك الآن اطلب على واتساب.',
       who: (s.who || []).map((w, i) => ({ ...w, d: i === 0 ? srcWho : fix(w.d) })),
       schedNote406,
       features: (s.features || []).map((f, i) => (i === 1 ? { ...f, d: counts } : i === 2 ? { ...f, t: 'بيوصلك على ساعتك', d: T406 + ' بتوقيت القاهرة افتراضيًا، وتقدر تغيّرها لساعتك. رسالة واحدة على تيليجرام، وبعدها مفيش حاجة تفتحها.' } : f)),
