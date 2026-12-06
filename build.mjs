@@ -196,6 +196,7 @@ function render(s) {
     <p>${s.lead}</p>
     <div class="stats">${stats}</div>
   </section>
+  ${schedLine}
   ${s.scheduleNote ? `<p class="sched-note">${s.scheduleNote}</p>` : ''}
   ${s.runProof ? `<p class="sched-note run-proof">التشغيل الآلي مجرَّب وشغال.</p>` : ''}
   <div class="art">${ART[s.art]}</div>
@@ -208,7 +209,6 @@ function render(s) {
     <div class="msg"><div class="mh">${ic('wa', 15)}<b>${s.sampleHead}</b><span>· ${s.sampleWhen}</span></div>${msgs}</div>
     <p class="src">${s.sampleNote}</p>
   </div>
-  ${schedLine}
   <h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
   <div class="card">${fees}<div class="total"><span>${s.totalL}</span><b>${s.price} جنيه</b></div></div>
   ${s.priceWhy ? `<p class="why">${s.priceWhy}</p>` : ''}
