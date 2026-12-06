@@ -213,6 +213,14 @@ function render(s) {
   <h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
   <div class="card">${fees}<div class="total"><span>${s.totalL}</span><b>${s.price} جنيه</b></div></div>
   ${s.priceWhy ? `<p class="why">${s.priceWhy}</p>` : ''}
+  <h2 class="h2" id="pay">الدفع <span class="rule"></span> <small>فودافون كاش</small></h2>
+  <div class="card">
+    <div class="fee"><span class="lbl">فودافون كاش<small>محفظة باسم علي محمد حسن</small></span><span class="val" dir="ltr">01023329497</span></div>
+    <div class="fee"><span class="lbl">المبلغ<small>اشتراك شهري</small></span><span class="val">${s.price} جنيه</span></div>
+    <p class="src">اكتب كودك في ملاحظات التحويل، والتفعيل بعد المراجعة مش تلقائي.</p>
+    <p class="src">للاشتراك كلّمنا على واتساب — الزرار اللي تحت.</p>
+    <a class="btn btn-gold" style="margin-top:10px" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>
+  </div>
   <div class="warn">${ic('shield', 18)}<span>${s.warn}</span></div>
   <section class="cta-card">
     <h2>${s.ctaH}</h2><p>${s.ctaP}</p>
