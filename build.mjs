@@ -220,10 +220,76 @@ function render(s) {
 `;
 }
 
+/* ---------------- catalog: root index.html + robots.txt ---------------- */
+
+const IDXCSS = `
+.cat-head{background:var(--navy);color:#fff;padding:30px 0 26px}
+.cat-head .wrap2{max-width:880px;margin:0 auto;padding:0 16px}
+.cat-seal{width:46px;height:46px;border-radius:14px;background:var(--gold);color:var(--navy);display:grid;place-items:center;box-shadow:0 6px 18px rgba(200,162,74,.35);margin-bottom:14px}
+.cat-head h1{font-size:1.45rem;margin:0 0 8px;font-weight:800;line-height:1.4}
+.cat-head p{margin:0;color:#CBD3E4;font-size:.92rem;line-height:1.75;max-width:34rem}
+.cat-count{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:6px 14px;font-size:.78rem;font-weight:700}
+main.cat{max-width:880px;margin:0 auto;padding:22px 16px 64px}
+.grid{display:grid;gap:14px}
+@media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
+.pcard{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;text-decoration:none;color:inherit;box-shadow:0 6px 20px rgba(11,27,58,.07)}
+.pcard:active{transform:translateY(1px)}
+.pn{font-size:.72rem;font-weight:800;color:var(--gold2);letter-spacing:.04em}
+.pt{font-size:1.02rem;font-weight:800;line-height:1.45}
+.pp{font-size:.86rem;color:var(--mut);line-height:1.75}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
+.pprice{background:var(--soft);color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:800}
+.pgo{color:var(--gold2);font-weight:800;font-size:.8rem;white-space:nowrap}
+.cat-foot{margin:26px 0 0;font-size:.76rem;color:var(--mut);line-height:1.9;text-align:center}
+`;
+
+function promiseOf(p) {
+  const d = String(p.desc || p.lead || '').trim();
+  return d.replace(/\s*[\d,.]+\s*جنيه[^.]*\.?\s*$/, '').trim();
+}
+
+function renderIndex(site, list) {
+  const items = list.filter((p) => p && p.n).slice().sort((a, b) => String(a.n).localeCompare(String(b.n)));
+  const cards = items.map((p) => `  <a class="pcard" href="p/${p.n}/">
+    <span class="pn">مشروع ${p.n}</span>
+    <b class="pt">${p.brand || p.name || p.title || p.n}</b>
+    <span class="pp">${promiseOf(p)}</span>
+    <span class="prow"><span class="pprice">${p.price || '—'} جنيه شهرياً</span><span class="pgo">افتح الصفحة ←</span></span>
+  </a>`).join('\n');
+  return `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1B3A">
+<title>${site.title || 'mashari3'} — ${site.tagline || 'صفحات المشاريع'}</title>
+<meta name="description" content="فهرس المشاريع: صفحة لكل مشروع بسعره وطريقة طلبه على واتساب.">
+<style>${CSS}${IDXCSS}</style>
+</head>
+<body>
+<header class="cat-head">
+  <div class="wrap2">
+    <span class="cat-seal">${ic('spark', 22)}</span>
+    <h1>${site.tagline || 'صفحات المشاريع'}</h1>
+    <p>كل مشروع له صفحة واحدة: المشكلة، اللي بيوصل عليك، السعر بالجنيه، والطلب على واتساب.</p>
+    <span class="cat-count">${items.length} مشروع منشور</span>
+  </div>
+</header>
+<main class="cat">
+  <div class="grid">
+${cards}
+  </div>
+  <p class="cat-foot">الأسعار شهرية بالجنيه المصري. الطلب والاتفاق على واتساب، ومفيش دفع بيتم من الصفحة.</p>
+</main>
+</body>
+</html>
+`;
+}
+
 /* ---------------- build: data/projects.json -> p/<n>/index.html ---------------- */
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const { projects = [] } = JSON.parse(readFileSync(join(ROOT, 'data', 'projects.json'), 'utf8'));
+const { projects = [], site = {} } = JSON.parse(readFileSync(join(ROOT, 'data', 'projects.json'), 'utf8'));
 
 const fill = (p) => ({
   problemTitle: 'المشكلة',
@@ -250,3 +316,9 @@ for (const raw of projects) {
   console.log(p.n, Buffer.byteLength(html), 'bytes');
 }
 console.log('pages written:', written);
+
+/* root catalog + robots.txt (unlisted while the number is still his personal one) */
+const indexHtml = renderIndex(site, projects);
+writeFileSync(join(ROOT, 'index.html'), indexHtml, 'utf8');
+writeFileSync(join(ROOT, 'robots.txt'), 'User-agent: *\nDisallow: /\n', 'utf8');
+console.log('index.html', Buffer.byteLength(indexHtml), 'bytes · robots.txt disallow-all');
