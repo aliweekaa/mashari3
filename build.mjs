@@ -276,10 +276,15 @@ function render(s) {
   <h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
   <div class="card">${fees}<div class="total"><span>${s.totalL}</span><b>${s.price} جنيه</b></div></div>
   ${s.priceWhy ? `<p class="why">${s.priceWhy}</p>` : ''}
-  <h2 class="h2" id="pay">الدفع <span class="rule"></span> <small>${verified ? 'فودافون كاش' : 'الطلب على واتساب'}</small></h2>
+  <h2 class="h2" id="pay">الدفع <span class="rule"></span> <small>${verified || s.n === '406' ? 'فودافون كاش' : 'الطلب على واتساب'}</small></h2>
   <div class="card">
     <div class="fee"><span class="lbl">المبلغ<small>اشتراك شهري</small></span><span class="val">${s.price} جنيه</span></div>
-    ${verified ? `<div class="fee"><span class="lbl">فودافون كاش<small>محفظة باسم علي محمد حسن</small></span><span class="val" dir="ltr">01023329497</span></div>
+    ${s.n === '406' ? `<p>الدفع بتحويل فودافون كاش على <span dir="ltr">01023329497</span>.</p>
+    <p>هيوصلك تأكيد باستلام طلبك فورًا برقم مرجعي، وتقدر تشوف حالة طلبك في أي وقت بأمر <span dir="ltr">/status</span>.</p>
+    <p>التفعيل بيحصل بمراجعة بشرية — بنستهدفه خلال ساعتين في أوقات العمل (٩ صباحًا – ١٢ منتصف الليل)، ولو حوّلت برّه الأوقات دي التفعيل بيتم أول حاجة الصبح.</p>
+    <p>تلغي في أي وقت، من غير أي رسوم.</p>
+    <p class="src">للاشتراك كلّمنا على واتساب — الزرار اللي تحت.</p>
+    <a class="btn btn-gold" style="margin-top:10px" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>` : verified ? `<div class="fee"><span class="lbl">فودافون كاش<small>محفظة باسم علي محمد حسن</small></span><span class="val" dir="ltr">01023329497</span></div>
     <p class="src">اكتب كودك في ملاحظات التحويل، والتفعيل بعد المراجعة مش تلقائي.</p>
     <p class="src">السعر شهري وبيتجدد كل شهر. تلغي في أي وقت من غير رسوم بأمر /pause من البوت.</p>
     <p class="src">للاشتراك كلّمنا على واتساب — الزرار اللي تحت.</p>
