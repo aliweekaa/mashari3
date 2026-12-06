@@ -250,6 +250,12 @@ main.cat{max-width:880px;margin:0 auto;padding:22px 16px 64px}
 .pprice{background:var(--soft);color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:800}
 .pgo{color:var(--gold2);font-weight:800;font-size:.8rem;white-space:nowrap}
 .cat-foot{margin:26px 0 0;font-size:.76rem;color:var(--mut);line-height:1.9;text-align:center}
+.catcta{display:flex;flex-direction:column;gap:10px;background:linear-gradient(150deg,#0B1B3A,#17325F);color:#fff;border-radius:18px;padding:16px 18px;margin:0 0 20px;box-shadow:0 10px 26px rgba(11,27,58,.18)}
+.catcta b{display:block;font-size:1rem;color:var(--gold);margin-bottom:4px}
+.catcta span{display:block;font-size:.84rem;color:#D6DCEA;line-height:1.75}
+.catcta .btn{align-self:flex-start}
+.catcta.end{margin:24px 0 0}
+@media(min-width:560px){.catcta{flex-direction:row;align-items:center;justify-content:space-between}.catcta .btn{align-self:auto;flex:none}}
 `;
 
 function promiseOf(p) {
@@ -258,6 +264,7 @@ function promiseOf(p) {
 }
 
 function renderIndex(site, list, pkgs = []) {
+  const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent('عايز أشترك في خدمة — قولولي الخدمات والأسعار المتاحة. اسم الشغل:');
   const items = list.filter((p) => p && p.n).slice().sort((a, b) => String(a.n).localeCompare(String(b.n)));
   const cards = items.map((p) => `  <a class="pcard" href="p/${p.n}/">
     <span class="pn">مشروع ${p.n}</span>
@@ -282,9 +289,14 @@ function renderIndex(site, list, pkgs = []) {
     <h1>${site.tagline || 'صفحات المشاريع'}</h1>
     <p>كل مشروع له صفحة واحدة: المشكلة، اللي بيوصل عليك، السعر بالجنيه، والطلب على واتساب.</p>
     <span class="cat-count">${items.length} مشروع منشور</span>
+  <a class="pill" style="margin-top:12px;display:inline-block" href="${wa}">${ic('wa', 16)} اطلب على واتساب</a>
   </div>
 </header>
 <main class="cat">
+  <section class="catcta">
+    <div><b>عايز تبدأ؟</b><span>ابعت على واتساب وقلنا اسم شغلك، ونقولك الخدمة المناسبة وسعرها قبل أي دفع.</span></div>
+    <a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>
+  </section>
   ${pkgs.length ? `<h2 class="sec">الباقات</h2><div class="grid">${pkgs.map((k) => `  <a class="pcard pk" href="s/${k.id}/">
     <span class="pn">باقة · ${k.count} خدمة</span>
     <b class="pt">${k.title}</b>
@@ -294,6 +306,10 @@ function renderIndex(site, list, pkgs = []) {
   <div class="grid">
 ${cards}
   </div>
+  <section class="catcta end">
+    <div><b>مش لاقي اللي بتدور عليه؟</b><span>ابعتلنا على واتساب ووصف شغلك، ونقولك لو فيه خدمة مناسبة.</span></div>
+    <a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>
+  </section>
   <p class="cat-foot">الأسعار شهرية بالجنيه المصري. الطلب والاتفاق على واتساب، ومفيش دفع بيتم من الصفحة.</p>
 </main>
 </body>
