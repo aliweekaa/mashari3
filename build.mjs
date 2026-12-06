@@ -27,6 +27,8 @@ a{color:inherit}
 .hero p{margin:0;font-size:.9rem;line-height:1.75;color:#D6DCEA;position:relative;z-index:1}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;position:relative;z-index:1}
 .sched-note{margin:10px 2px 0;font-size:.78rem;color:#5B6478;line-height:1.85}
+.run-proof{color:#1E6B4B;font-weight:600}
+.run-proof a{color:#1E6B4B;text-decoration:underline}
 .stat{background:rgba(255,255,255,.07);border:1px solid rgba(200,162,74,.28);border-radius:12px;padding:9px 6px;text-align:center}
 .stat b{display:block;color:var(--gold);font-size:.86rem;font-weight:700;line-height:1.35}
 .stat span{display:block;color:#C3CCDF;font-size:.66rem;margin-top:3px;line-height:1.3}
@@ -194,6 +196,7 @@ function render(s) {
     <div class="stats">${stats}</div>
   </section>
   ${s.scheduleNote ? `<p class="sched-note">${s.scheduleNote}</p>` : ''}
+  ${s.runProof ? `<p class="sched-note run-proof">التشغيل الآلي مجرَّب وشغال — <a href="${s.runProof}" rel="nofollow">شوف سجل التشغيل</a>.</p>` : ''}
   <div class="art">${ART[s.art]}</div>
   <h2 class="h2">${s.problemTitle} <span class="rule"></span></h2>
   <div class="card"><p>${s.problem}</p></div>
@@ -326,9 +329,16 @@ const fill = (p) => ({
 
 /* Rows that actually run on the schedule today: ops-runner registry (018, 021, 048, 050) and row 366's own worker.
    Every other page states its cadence as the agreed time after activation, not as a promise that is already running. */
-const ON_SCHEDULE = new Set(['018', '021', '048', '050', '366']);
+/* No customer has paid on any page yet, so no message reaches anyone: every page states its cadence
+   as the time after activation. Only rows whose automation is actually running carry a run-log link. */
+const RUN_LOG = {
+  '018': 'https://ops-runner.resttime-pilot.workers.dev/log',
+  '021': 'https://ops-runner.resttime-pilot.workers.dev/log',
+  '048': 'https://ops-runner.resttime-pilot.workers.dev/log',
+  '050': 'https://ops-runner.resttime-pilot.workers.dev/log',
+  '366': 'https://ops-row-366.resttime-pilot.workers.dev/runs',
+};
 function honest(p) {
-  if (ON_SCHEDULE.has(String(p.n))) return p;
   const sched = (p.stats && p.stats[0] && p.stats[0].b) || '';
   const after = (t) => (t && sched && t.includes(sched) && !t.includes('بعد التفعيل') ? t.replace(sched, sched + ' بعد التفعيل') : t);
   return {
@@ -338,6 +348,7 @@ function honest(p) {
     steps: (p.steps || []).map((x) => ({ ...x, d: after(x.d) })),
     foot: (p.foot || []).map((f) => ({ ...f, t: after(f.t) })),
     scheduleNote: 'الموعد المكتوب فوق هو موعد الرسالة بعد التفعيل، والتشغيل الآلي بيتفعّل مع أول اشتراك. مفيش رسالة بتتبعت قبل كده.',
+    runProof: RUN_LOG[String(p.n)] || null,
   };
 }
 
