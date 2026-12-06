@@ -2,6 +2,8 @@ import { writeFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const SITE_URL = 'https://aliweekaa.github.io/mashari3/';
+
 /* ---------------- shared look: waraak tokens ---------------- */
 
 const CSS = `
@@ -175,6 +177,8 @@ const ART = {
 /* خدمات موثّقة بس هي اللي بتفتح الدفع. المصدر: data/content-manifest.json (allowPaidCta). */
 let VERIFIED = new Set();
 function render(s) {
+  const T = seoTitle(s);
+  const D = seoDesc(s);
   /* مفيش تبرير للسعر بحساب ساعات أو نسبة: السعر بيتعرض لوحده. */
   s = { ...s, priceWhy: null };
   const verified = VERIFIED.has(s.n);
@@ -244,11 +248,16 @@ function render(s) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1B3A">
-<title>${s.title}</title>
-<meta name="description" content="${s.desc}">
+<title>${esc(T)}</title>
+<meta name="description" content="${esc(D)}">
+<link rel="canonical" href="${SITE_URL}p/${s.n}/">
+<meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="${s.title}">
-<meta property="og:description" content="${s.desc}">
+<meta property="og:title" content="${esc(T)}">
+<meta property="og:description" content="${esc(D)}">
+<meta property="og:url" content="${SITE_URL}p/${s.n}/">
+<meta property="og:site_name" content="mashari3">
+${ldFor(s, T, D)}
 <style>${CSS}</style>
 </head>
 <body>
@@ -314,6 +323,7 @@ function render(s) {
   <h2 class="h2">إزاي تبدأ <span class="rule"></span></h2>
   <div class="card"><ol class="steps">${steps}</ol></div>
   <div class="warn">${ic('shield', 18)}<span>${s.warn}</span></div>
+  ${relBlock(s)}
   <section class="cta-card">
     <h2>${s.ctaH}</h2><p>${s.ctaP}</p>
     <div class="cta-row"><a class="btn btn-gold" href="${orderHref}">${orderIc} ${orderLbl}</a><a class="btn btn-ghost" href="#price">${ic('wallet', 18)} السعر والدفع</a></div>
@@ -462,6 +472,46 @@ for (const f of readdirSync(join(ROOT, 'data')).filter((x) => /^p-.*\.json$/.tes
 }
 projects.sort((a, b) => String(a.n).localeCompare(String(b.n)));
 
+/* ---------------- SEO layer ----------------
+   data/seo.json  : id -> {t,d}  written per service (title + meta description)
+   data/related.json : id -> [ids] related services for internal links
+   Both are content files; the generator only renders them. Missing id = fallback. */
+const SEO = (() => { try { return JSON.parse(readFileSync(join(ROOT, 'data', 'seo.json'), 'utf8')); } catch { return {}; } })();
+const REL = (() => { try { return JSON.parse(readFileSync(join(ROOT, 'data', 'related.json'), 'utf8')); } catch { return {}; } })();
+const byId = Object.fromEntries(projects.map((p) => [String(p.n), p]));
+const seoTitle = (s) => (SEO[s.n] && SEO[s.n].t) || s.title;
+const seoDesc = (s) => (SEO[s.n] && SEO[s.n].d) || s.desc;
+const jesc = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
+const relBlock = (s) => {
+  const ids = (REL[s.n] || []).filter((id) => byId[id]).slice(0, 6);
+  if (!ids.length) return '';
+  const rows = ids.map((id) => `<a class="fee" href="../${id}/"><span class="lbl">${esc(byId[id].name)}</span><span class="val">${esc(byId[id].price)} جنيه</span></a>`).join('');
+  return `<h2 class="h2">خدمات قريبة <span class="rule"></span> <small>من نفس الشغل</small></h2>\n  <div class="card">${rows}</div>`;
+};
+const ldFor = (s, T, D) => {
+  const url = `${SITE_URL}p/${s.n}/`;
+  const price = String(s.price || '').replace(/[^0-9.]/g, '');
+  const graph = [{
+    '@type': 'Service',
+    '@id': url + '#service',
+    name: s.name,
+    description: D,
+    serviceType: s.name,
+    url,
+    inLanguage: 'ar',
+    provider: { '@type': 'Organization', name: 'mashari3', url: SITE_URL },
+    areaServed: { '@type': 'Country', name: 'مصر' },
+    ...(price ? { offers: { '@type': 'Offer', price, priceCurrency: 'EGP', availability: 'https://schema.org/InStock', url } } : {}),
+  }, {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'كل الخدمات', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: s.name, item: url },
+    ],
+  }];
+  return `<script type="application/ld+json">${jesc({ '@context': 'https://schema.org', '@graph': graph })}</script>`;
+};
+
 const fill = (p) => ({
   problemTitle: 'المشكلة',
   featuresTitle: 'إيه اللي بتعمله',
@@ -552,7 +602,6 @@ for (const k of pkgs) {
    at the host root. Submit sitemap.xml directly in Search Console. */
 const indexHtml = renderIndex(site, projects, pkgs);
 writeFileSync(join(ROOT, 'index.html'), indexHtml, 'utf8');
-const SITE_URL = 'https://aliweekaa.github.io/mashari3/';
 const crawlUrls = [SITE_URL, ...projects.filter(p => p.n).map(p => `${SITE_URL}p/${p.n}/`)];
 if (new Set(crawlUrls).size !== crawlUrls.length) throw new Error('Duplicate sitemap URL');
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
