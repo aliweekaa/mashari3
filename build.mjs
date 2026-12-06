@@ -318,7 +318,7 @@ ${cards}
     <div><b>مش لاقي اللي بتدور عليه؟</b><span>ابعتلنا على واتساب ووصف شغلك، ونقولك لو فيه خدمة مناسبة.</span></div>
     <a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>
   </section>
-  <p class="cat-foot">الأسعار شهرية بالجنيه المصري. الطلب والاتفاق على واتساب، ومفيش دفع بيتم من الصفحة.</p>
+  <p class="cat-foot">الأسعار شهرية بالجنيه المصري. الطلب على واتساب، والدفع بتحويل على فودافون كاش بعد الاتفاق.</p>
 </main>
 </body>
 </html>
@@ -342,8 +342,8 @@ const fill = (p) => ({
   featuresTitle: 'إيه اللي بتعمله',
   sampleTitle: 'نموذج من الرسالة',
   sampleChip: 'مثال',
-  noteT: 'صفحة عرض للخدمة، مش متجر',
-  noteD: 'مفيش دفع بيتم من هنا. الاشتراك بيتفق عليه على واتساب.',
+  noteT: 'الدفع بتحويل على فودافون كاش',
+  noteD: 'مفيش دفع أونلاين بكارت. بتحوّل، وبتكتب كودك في ملاحظات التحويل، والتفعيل بعد المراجعة مش تلقائي.',
   totalL: 'الشهر الأول',
   art: null,
   ...p,
@@ -405,7 +405,7 @@ for (const k of pkgs) {
 <title>${k.title} | باقة ${k.count} خدمة</title><meta name="description" content="${k.count} خدمة في باقة واحدة بسعر ${k.price} جنيه في الشهر."><style>${CSS}</style></head>
 <body><header class="top"><div class="top-in"><a class="brand" href="../../"><span class="seal">${ic(k.icon || 'spark', 20)}</span><span><span class="brand-t">${k.title}</span><span class="brand-s">باقة ${k.count} خدمة على واتساب</span></span></a><a class="pill" href="#price">${k.price.toLocaleString('en-US')} جنيه شهرياً</a></div></header>
 <main class="wrap" id="top">
-<div class="trial">${ic('info', 16)}<div><b>صفحة عرض للخدمة، مش متجر</b><span>مفيش دفع بيتم من هنا. الاشتراك بيتفق عليه على واتساب.</span></div></div>
+<div class="trial">${ic('info', 16)}<div><b>الدفع بتحويل على فودافون كاش</b><span>مفيش دفع أونلاين بكارت. بتحوّل، وبتكتب كودك في ملاحظات التحويل، والتفعيل بعد المراجعة مش تلقائي.</span></div></div>
 <section class="hero"><span class="kicker">${ic('spark', 13)} ${k.count} خدمة في طلب واحد</span><h1>${k.title}، <em>بسعر واحد</em></h1><p>كل خدمات القطاع بتشتغل عليك مع بعض: إعداد واحد، فاتورة واحدة، ومحادثة واحدة على واتساب. لو اشتريت الخدمات لوحدها هتدفع ${k.sum.toLocaleString('en-US')} جنيه، والباقة ${k.price.toLocaleString('en-US')}.</p></section>
 <h2 class="h2">اللي جوه الباقة <span class="rule"></span> <small>${k.count} خدمة</small></h2>
 <div class="card">${rows}</div>
