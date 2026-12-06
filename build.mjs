@@ -197,19 +197,15 @@ function render(s) {
   ${s.scheduleNote ? `<p class="sched-note">${s.scheduleNote}</p>` : ''}
   ${s.runProof ? `<p class="sched-note run-proof">التشغيل الآلي مجرَّب وشغال.</p>` : ''}
   <div class="art">${ART[s.art]}</div>
-  <h2 class="h2">${s.problemTitle} <span class="rule"></span></h2>
-  <div class="card"><p>${s.problem}</p></div>
-  <h2 class="h2">${s.sampleTitle} <span class="rule"></span> <small>${s.sampleChip}</small></h2>
-  <div class="card">
-    <div class="msg"><div class="mh">${ic('wa', 15)}<b>${s.sampleHead}</b><span>· ${s.sampleWhen}</span></div>${msgs}</div>
-    <p class="src">${s.sampleNote}</p>
-  </div>
   <h2 class="h2">${s.featuresTitle} <span class="rule"></span></h2>
   <div class="card">${feats}</div>
   <h2 class="h2">لمين <span class="rule"></span></h2>
   <div class="who">${who}</div>
-  <h2 class="h2">إزاي تبدأ <span class="rule"></span></h2>
-  <div class="card"><ol class="steps">${steps}</ol></div>
+  <h2 class="h2">هيوصلك إيه <span class="rule"></span> <small>${s.sampleChip}</small></h2>
+  <div class="card">
+    <div class="msg"><div class="mh">${ic('wa', 15)}<b>${s.sampleHead}</b><span>· ${s.sampleWhen}</span></div>${msgs}</div>
+    <p class="src">${s.sampleNote}</p>
+  </div>
   <h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
   <div class="card">${fees}<div class="total"><span>${s.totalL}</span><b>${s.price} جنيه</b></div></div>
   ${s.priceWhy ? `<p class="why">${s.priceWhy}</p>` : ''}
@@ -221,6 +217,10 @@ function render(s) {
     <p class="src">للاشتراك كلّمنا على واتساب — الزرار اللي تحت.</p>
     <a class="btn btn-gold" style="margin-top:10px" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>
   </div>
+  <h2 class="h2">${s.problemTitle} <span class="rule"></span></h2>
+  <div class="card"><p>${s.problem}</p></div>
+  <h2 class="h2">إزاي تبدأ <span class="rule"></span></h2>
+  <div class="card"><ol class="steps">${steps}</ol></div>
   <div class="warn">${ic('shield', 18)}<span>${s.warn}</span></div>
   <section class="cta-card">
     <h2>${s.ctaH}</h2><p>${s.ctaP}</p>
