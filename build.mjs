@@ -365,6 +365,16 @@ main.cat{max-width:880px;margin:0 auto;padding:22px 16px 64px}
 .catcta span{display:block;font-size:.84rem;color:#D6DCEA;line-height:1.75}
 .catcta .btn{align-self:flex-start}
 .catcta.end{margin:24px 0 0}
+.searchbar{display:none;position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(11,27,58,.06);padding:10px 0;margin:0 0 14px}
+html.js .searchbar{display:block}
+.searchbar .in{max-width:880px;margin:0 auto;padding:0 16px;display:flex;gap:8px;align-items:center}
+.searchbar input{flex:1;font:inherit;font-size:.95rem;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy)}
+.searchbar input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.searchbar .clr{display:none;font:inherit;font-size:.8rem;font-weight:700;border:1px solid var(--line);background:var(--soft);color:var(--navy);border-radius:12px;padding:11px 12px;cursor:pointer}
+.search-count{display:none;max-width:880px;margin:0 auto;padding:0 16px 4px;font-size:.78rem;font-weight:700;color:var(--mut)}
+html.js .search-count{display:block}
+.empty{display:none;margin:6px 2px 12px;font-size:.9rem;color:var(--mut);line-height:1.9}
+.empty.on{display:block}
 @media(min-width:560px){.catcta{flex-direction:row;align-items:center;justify-content:space-between}.catcta .btn{align-self:auto;flex:none}}
 `;
 
@@ -403,6 +413,9 @@ function renderIndex(site, list, pkgs = []) {
   </div>
 </header>
 <main class="cat">
+  <div class="searchbar"><div class="in"><input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث باسم الخدمة أو اللي بتعمله…" aria-label="ابحث في الخدمات"><button class="clr" id="clr" type="button">مسح</button></div></div>
+  <p class="search-count" id="cnt">${items.length} خدمة</p>
+  <p class="empty" id="empty">مفيش خدمة بالاسم ده. جرّب كلمة أقصر، أو ابعتلنا على واتساب وقلنا شغلك وإحنا نرشّح لك.</p>
   <section class="catcta">
     <div><b>عايز تبدأ؟</b><span>ابعت على واتساب وقلنا اسم شغلك، ونقولك الخدمة المناسبة وسعرها قبل أي دفع.</span></div>
     <a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a>
@@ -422,6 +435,41 @@ ${cards}
   </section>
   <p class="cat-foot">الأسعار شهرية بالجنيه المصري. الطلب على واتساب، والدفع بتحويل على فودافون كاش بعد الاتفاق.</p>
 </main>
+<script>
+(function(){
+  var root=document.documentElement; root.className=(root.className+' js').trim();
+  var q=document.getElementById('q'), cnt=document.getElementById('cnt'), clr=document.getElementById('clr'), empty=document.getElementById('empty');
+  if(!q||!cnt) return;
+  var cards=[].slice.call(document.querySelectorAll('.pcard'));
+  var total=cards.length;
+  function norm(t){
+    return String(t||'')
+      .replace(/[\u064B-\u0652\u0640]/g,'')
+      .replace(/[\u0623\u0625\u0622]/g,'\u0627')
+      .replace(/\u0649/g,'\u064A')
+      .replace(/\u0629/g,'\u0647')
+      .replace(/[\u0660-\u0669]/g,function(c){return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(c));})
+      .replace(/\s+/g,' ')
+      .toLowerCase();
+  }
+  cards.forEach(function(c){ c.setAttribute('data-t', norm(c.textContent)); });
+  function run(){
+    var v=norm(q.value.trim()), n=0;
+    cards.forEach(function(c){
+      var ok = !v || c.getAttribute('data-t').indexOf(v)>=0;
+      c.style.display = ok ? '' : 'none';
+      if(ok) n++;
+    });
+    cnt.textContent = v ? ('ظهر '+n+' من '+total) : (total+' خدمة');
+    empty.className = 'empty' + (n ? '' : ' on');
+    clr.style.display = v ? 'block' : 'none';
+  }
+  q.addEventListener('input', run);
+  q.addEventListener('search', run);
+  clr.addEventListener('click', function(){ q.value=''; run(); q.focus(); });
+  run();
+})();
+</script>
 </body>
 </html>
 `;
