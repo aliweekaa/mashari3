@@ -35,6 +35,7 @@ a{color:inherit}
 .hero p{margin:0;font-size:.9rem;line-height:1.75;color:#D6DCEA;position:relative;z-index:1}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;position:relative;z-index:1}
 .sched-note{margin:10px 2px 0;font-size:.78rem;color:#5B6478;line-height:1.85}
+.src-names{direction:ltr;text-align:center;unicode-bidi:isolate;margin:12px 0 2px;font-size:.76rem;letter-spacing:.02em;color:#8FA0C4;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 .run-proof{color:#1E6B4B;font-weight:600}
 .stat{background:rgba(255,255,255,.07);border:1px solid rgba(200,162,74,.28);border-radius:12px;padding:9px 6px;text-align:center}
 .stat b{display:block;color:var(--gold);font-size:.86rem;font-weight:700;line-height:1.35}
@@ -183,7 +184,7 @@ function render(s) {
   if (s.n === '406') {
     const SRC406 = H406.sources.length ? H406.sources : ['RemoteOK'];
     const fix = (x) => String(x || '')
-      .split('من عشرات المواقع').join('من ' + SRC406.length + ' مصادر (' + SRC406.join(' · ') + ')')
+      .split('من عشرات المواقع').join('من ' + SRC406.length + ' مصادر عالمية وعربية')
       .replace(/\s*الفايدة:[^.]*\./g, '')
       .split('متوسط الراتب، ').join('').split('، متوسط الراتب').join('').trim();
     const SRC = SRC406;
@@ -191,11 +192,12 @@ function render(s) {
     const mT = schedB.match(/\d{1,2}:\d{2}(\s*(صباحاً|مساءً))?/);
     const T406 = mT ? mT[0] : '7:00 صباحاً';
     const schedNote406 = 'الساعة ' + T406 + ' بتوقيت القاهرة افتراضيًا، وتقدر تغيّرها لساعتك — وبتوصل في أول دورة تشغيل بعد الساعة اللي تختارها.';
-    const D406 = 'بنجمّع إعلانات وظائف ريموت في رسالة صباحية على تيليجرام من ' + SRC.length + ' مصادر (' + SRC.join(' · ') + ')، وبنرتّب الوطن العربي الأول، وبعده المفتوح لأي مكان، وبعده الأعلى راتباً. مع كل إعلان رابطه وشرط المكان والراتب المعلن. لو المكان أو الراتب مش مذكورين، بنقول ده بدل ما نخمن. الرسالة بتوصل الساعة ' + T406 + ' بتوقيت القاهرة افتراضيًا، وتقدر تغيّرها لساعتك، وبتوصل في أول دورة تشغيل بعد الساعة اللي تختارها.';
-    const srcWho = 'من ' + SRC.length + ' مصادر عامة: ' + SRC.join(' · ') + '، ومن غير أي طلب دخول لحساب.';
+    const srcNames = SRC.join(' · ');
+    const D406 = 'بنجمّع إعلانات وظائف ريموت في رسالة صباحية على تيليجرام من ' + SRC.length + ' مصادر عالمية وعربية، وبنرتّب الوطن العربي الأول، وبعده المفتوح لأي مكان، وبعده الأعلى راتباً. مع كل إعلان رابطه وشرط المكان والراتب المعلن. لو المكان أو الراتب مش مذكورين، بنقول ده بدل ما نخمن. الرسالة بتوصل الساعة ' + T406 + ' بتوقيت القاهرة افتراضيًا، وتقدر تغيّرها لساعتك، وبتوصل في أول دورة تشغيل بعد الساعة اللي تختارها.';
+    const srcWho = 'من ' + SRC.length + ' مصادر عامة (أسماءها تحت وصف الخدمة)، ومن غير أي طلب دخول لحساب.';
     const counts = 'الإعلانات: ' + H406.ads + ' · براتب مكتوب: ' + H406.paid + ' · من غير راتب: ' + H406.unpaid + ' · من الوطن العربي: ' + H406.arab;
     s = {
-      ...s, sample: [], desc: D406, lead: D406, problem: fix(s.problem),
+      ...s, sample: [], desc: D406, lead: D406, problem: fix(s.problem), srcNames,
       who: (s.who || []).map((w, i) => ({ ...w, d: i === 0 ? srcWho : fix(w.d) })),
       schedNote406,
       features: (s.features || []).map((f, i) => (i === 1 ? { ...f, d: counts } : i === 2 ? { ...f, t: 'بيوصلك على ساعتك', d: T406 + ' بتوقيت القاهرة افتراضيًا، وتقدر تغيّرها لساعتك. رسالة واحدة على تيليجرام، وبعدها مفيش حاجة تفتحها.' } : f)),
@@ -204,7 +206,7 @@ function render(s) {
     };
   }
   const sampleCaption = '';
-  const disclosure = s.n === '406' ? '<p class="sched-note">الإعلانات من مصادر عامة: ' + (H406.sources.join(' · ') || 'RemoteOK') + '. الراتب مكتوب بعملته زي ما الإعلان بيقول، واللي مش مكتوب بنقول «غير معلن». والمكان مكتوب في كل إعلان زي ما المصدر كاتبه.</p>' : '';
+  const disclosure = s.n === '406' ? '<p class="sched-note">الإعلانات من مصادر عامة: <bdi dir="ltr">' + (H406.sources.join(' · ') || 'RemoteOK') + '</bdi>. الراتب مكتوب بعملته زي ما الإعلان بيقول، واللي مش مكتوب بنقول «غير معلن». والمكان مكتوب في كل إعلان زي ما المصدر كاتبه.</p>' : '';
   const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent(s.wa);
   const schedStat = s.stats.find((x) => x.s.indexOf('موعد الرسالة') >= 0) || null;
   const schedLine = schedStat ? `<p class="sched-note">${ic('clock', 16)} موعد الرسالة: <b>${s.schedNote406 || schedStat.b + ' بتوقيت القاهرة'}</b></p>` : '';
@@ -242,6 +244,7 @@ function render(s) {
     <span class="kicker">${ic('spark', 13)} ${s.kicker}</span>
     <h1>${s.h1}</h1>
     <p>${s.lead}</p>
+    ${s.srcNames ? `<p class="src-names" dir="ltr">${s.srcNames}</p>` : ''}
     <div class="stats">${stats}</div>
     <div class="cta-row" style="margin-top:14px"><a class="btn btn-gold" href="${wa}">${ic('wa', 18)} اطلب على واتساب</a></div>
   </section>
