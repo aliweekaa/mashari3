@@ -6,7 +6,10 @@ import { fileURLToPath } from 'node:url';
 
 const CSS = `
 .why{margin:10px 4px 0;font-size:.8rem;color:#5B6478;line-height:1.9}
-.realmail{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font-family:inherit;font-size:.8rem;line-height:1.95;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0 0;direction:rtl;text-align:right}
+.realmail{font-family:inherit;font-size:.82rem;line-height:1.95;background:#F7F9FC;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0 0;direction:rtl;text-align:right}
+.realmail .ln{direction:rtl;unicode-bidi:isolate;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.95em}
+.realmail .ln:empty{min-height:.75em}
+.realmail .lk{direction:ltr;unicode-bidi:isolate;color:#1D4ED8;text-decoration:none;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.94em}
 .geo-count{margin:8px 2px 10px;font-size:.85rem;color:var(--mut);line-height:1.9}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px}
 .filters label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--mut)}
@@ -262,7 +265,7 @@ function render(s) {
   ${s.n === '406' && REAL406 ? `<h2 class="h2">هيوصلك إيه <span class="rule"></span> <small>رسالة حقيقية</small></h2>
   <div class="card">
     <p class="src">دي رسالة حقيقية من تشغيل النهاردة — بتتغير كل يوم.</p>
-    <pre class="realmail">${esc(REAL406)}</pre>
+    <div class="realmail">${mail406(REAL406)}</div>
   </div>` : ''}
   ${(s.sample || []).length ? `<h2 class="h2">هيوصلك إيه <span class="rule"></span> <small>${s.sampleChip}</small></h2>
   <div class="card">
@@ -422,6 +425,11 @@ const H406 = (() => {
   };
 })();
 const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// يرسم نص الرسالة كما هو حرفياً: كل سطر في عنصر مستقل باتجاهه، والروابط معزولة LTR بلون مميز. مفيش أي تغيير في النص نفسه.
+const mail406 = (txt) => String(txt).split('\n').map((line) => {
+  const h = esc(line).replace(/(https?:\/\/[^\s<]+)/g, (u) => `<a class="lk" href="${u}">${u}</a>`);
+  return `<div class="ln">${h}</div>`;
+}).join('');
 
 const main = JSON.parse(readFileSync(join(ROOT, 'data', 'projects.json'), 'utf8'));
 const site = main.site || {};
