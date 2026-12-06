@@ -160,6 +160,11 @@ const ART = {
 /* ---------------- render ---------------- */
 
 function render(s) {
+  if (s.n === '154') {
+    const L = 'الفرص الجديدة اللي نزلت في التصدير، وأعلى مرتب معلن، وأسماء جهات المنح، عشان تبعت النشرة وهي عارفة إيه اللي الناس لازم تقدم عليه النهاردة.';
+    s = { ...s, lead: L, desc: L + ' ' + s.price + ' جنيه في الشهر.' };
+  }
+  const disclosure = s.n === '406' ? '<p class="sched-note">الإعلانات دي عالمية بالدولار من مصدر عالمي، مش وظايف مصرية.</p>' : '';
   const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent(s.wa);
   const schedStat = s.stats.find((x) => x.s.indexOf('موعد الرسالة') >= 0) || null;
   const schedLine = schedStat ? `<p class="sched-note">${ic('clock', 16)} موعد الرسالة: <b>${schedStat.b}</b> بتوقيت القاهرة</p>` : '';
@@ -197,6 +202,7 @@ function render(s) {
     <div class="stats">${stats}</div>
   </section>
   ${schedLine}
+  ${disclosure}
   ${s.scheduleNote ? `<p class="sched-note">${s.scheduleNote}</p>` : ''}
   ${s.runProof ? `<p class="sched-note run-proof">التشغيل الآلي مجرَّب وشغال.</p>` : ''}
   <div class="art">${ART[s.art]}</div>
