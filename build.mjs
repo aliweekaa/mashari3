@@ -228,10 +228,12 @@ function render(s) {
   const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent(s.wa);
   /* 406 بيتطلب من البوت على تيليجرام: الزرار بيفتح البوت، والبوت هو اللي بيسجّل الطلب. */
   const bot = 'https://t.me/mashari3na_bot';
-  const orderHref = bot || wa;
-  const orderIc = bot ? ic('tg', 18) : ic('wa', 18);
-  const orderLbl = bot ? 'ابدأ من البوت على تيليجرام' : 'اطلب على واتساب';
-  const orderNote = !bot ? '' : s.n === '406' ? '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> لوحده — البوت هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>' : '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> لوحده — البوت هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>';
+  const sellable = feedLive(s.n);
+  const orderHref = sellable ? (bot || wa) : '#price';
+  const orderIc = sellable ? (bot ? ic('tg', 18) : ic('wa', 18)) : ic('clock', 18);
+  const orderLbl = sellable ? (bot ? 'ابدأ من البوت على تيليجرام' : 'اطلب على واتساب') : 'الاشتراك لسه مش مفتوح';
+  const closedNote = '<p class="src" style="margin-top:8px">الخدمة دي لسه مش مفتوحة للاشتراك: المصدر مارجّعش نتيجة حقيقية لسه. الصفحة دي وصف للخدمة والسعر، والاشتراك بيفتح لوحده مع أول نتيجة، ومفيش أي دفع بيتم دلوقتي.</p>';
+  const orderNote = !sellable ? closedNote : (!bot ? '' : s.n === '406' ? '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> لوحده — البوت هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>' : '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> لوحده — البوت هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>');
   const schedStat = s.stats.find((x) => x.s.indexOf('موعد الرسالة') >= 0) || null;
   const schedLine = schedStat ? `<p class="sched-note">${ic('clock', 16)} موعد الرسالة: <b>${s.schedNote406 || schedStat.b + ' بتوقيت القاهرة'}</b></p>` : '';
   const stats = s.stats.filter((x) => !schedStat || x !== schedStat).map((x) => `<div class="stat"><b>${x.b === 'واتساب' ? 'تيليجرام' : x.b}</b><span>${x.b === 'واتساب' ? 'البوت بيبعتلك الرسالة' : x.s}</span></div>`).join('');
@@ -304,10 +306,11 @@ ${ldFor(s, T, D)}
   <h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
   <div class="card">${fees}<div class="total"><span>${s.totalL}</span><b>${s.price} جنيه</b></div></div>
   ${s.priceWhy ? `<p class="why">${s.priceWhy}</p>` : ''}
-  <h2 class="h2" id="pay">الدفع <span class="rule"></span> <small>${verified || s.n === '406' ? 'فودافون كاش' : 'الطلب من البوت على تيليجرام'}</small></h2>
+  <h2 class="h2" id="pay">الدفع <span class="rule"></span> <small>${!sellable ? 'لسه مش مفتوح' : verified || s.n === '406' ? 'فودافون كاش' : 'الطلب من البوت على تيليجرام'}</small></h2>
   <div class="card">
     <div class="fee"><span class="lbl">المبلغ<small>اشتراك شهري</small></span><span class="val">${s.price} جنيه</span></div>
-    ${s.n === '406' ? `<p>الدفع بتحويل فودافون كاش على <span dir="ltr">01023329497</span>.</p>
+    ${!sellable ? `<p>الاشتراك في الخدمة دي لسه مش مفتوح — المصدر مارجّعش نتيجة حقيقية لسه. بنفتحه مع أول نتيجة، ووقتها بيوصلك نفس شكل الرسالة اللي فوق.</p>
+    <p class="src">مفيش أي دفع بيتم على الخدمة دي دلوقتي، والسعر المكتوب هو سعر الاشتراك لما يفتح.</p>` : s.n === '406' ? `<p>الدفع بتحويل فودافون كاش على <span dir="ltr">01023329497</span>.</p>
     <p>هيوصلك تأكيد باستلام طلبك فورًا برقم مرجعي، وتقدر تشوف حالة طلبك في أي وقت بأمر <span dir="ltr">/status</span>.</p>
     <p>بعد التحويل ابعت <span dir="ltr">/paid</span> على نفس البوت عشان طلبك يتراجع ويتفعّل.</p>
     <p>التفعيل بيحصل بمراجعة بشرية — بنستهدفه خلال ساعتين في أوقات العمل (٩ صباحًا – ١٢ منتصف الليل)، ولو حوّلت برّه الأوقات دي التفعيل بيتم أول حاجة الصبح.</p>
@@ -332,7 +335,7 @@ ${s.n === '406' ? problemHtml + '\n' : ''}  <h2 class="h2">إزاي تبدأ <sp
   </section>
   <footer class="foot">${foot.replace('الطلب والدفع على واتساب، ومفيش تطبيق ينزل.', bot ? 'الطلب والتسليم على تيليجرام.' : 'الطلب على واتساب، والتسليم على تيليجرام.')}<div class="disc">${s.disc.replace('إنستاباي أو كاش', 'فودافون كاش').replace('مفيش دفع جوه الصفحة.', 'الدفع بتحويل على المحفظة، والتفعيل بعد المراجعة.')}</div></footer>
 </main>
-<div class="sticky"><div class="sticky-in"><span class="p"><small>الاشتراك الشهري</small><b>${s.price} جنيه</b></span><a class="btn btn-gold" href="${orderHref}">${orderIc} ${orderLbl}</a></div></div>
+${sellable ? `<div class="sticky"><div class="sticky-in"><span class="p"><small>الاشتراك الشهري</small><b>${s.price} جنيه</b></span><a class="btn btn-gold" href="${orderHref}">${orderIc} ${orderLbl}</a></div></div>` : ''}
 </body>
 </html>
 `;
@@ -509,6 +512,21 @@ const H406 = (() => {
     sources: srcLine ? srcLine.split('·').map((x) => x.trim()).filter(Boolean) : [],
   };
 })();
+/* حاجز الشراء: الصفحة مابتاخدش فلوس غير لما الإنجن يرجّع نتيجة حقيقية.
+   المصدر: /registry بتاع المشغّل — الصف اللي status=running و lastOk=true بس هو اللي بيفتح الاشتراك.
+   لو الطلب فشل، القائمة بتفضل فاضية والصفحات المحجوزة بتفضل مقفولة (ناحية الأمان). */
+const LIVE_ROWS = new Set();
+try {
+  const r = await fetch('https://ops-runner.resttime-pilot.workers.dev/registry', { cache: 'no-store' });
+  if (r.ok) {
+    const j = await r.json();
+    for (const row of (j.table || [])) if (row.status === 'running' && row.lastOk) LIVE_ROWS.add(String(row.n));
+  }
+} catch {}
+/* الصفوف اللي الحاجز شغّال عليها دلوقتي. لو القائمة دي اتفضّت، الحاجز بيشتغل على الكتالوج كله. */
+const GATE_LIST = new Set(['366', '371', '375', '379', '383', '386', '413']);
+const isGated = (n) => GATE_LIST.size === 0 || GATE_LIST.has(String(n));
+const feedLive = (n) => !isGated(n) || LIVE_ROWS.has(String(n));
 const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // يرسم نص الرسالة كما هو حرفياً: كل سطر في عنصر مستقل باتجاهه، والروابط معزولة LTR بلون مميز. مفيش أي تغيير في النص نفسه.
 const mail406 = (txt) => String(txt).split('\n').map((line) => {
