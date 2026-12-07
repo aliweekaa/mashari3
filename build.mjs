@@ -526,7 +526,7 @@ try {
   }
 } catch {}
 /* الصفوف اللي الحاجز شغّال عليها دلوقتي. لو القائمة دي اتفضّت، الحاجز بيشتغل على الكتالوج كله. */
-const GATE_LIST = new Set(['366', '371', '375', '379', '383', '386', '413']);
+const GATE_LIST = new Set(); /* فاضية = الحاجز على الكتالوج كله. */
 const isGated = (n) => GATE_LIST.size === 0 || GATE_LIST.has(String(n));
 const feedLive = (n) => !isGated(n) || LIVE_ROWS.has(String(n));
 const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -614,7 +614,7 @@ function honest(p) {
     steps: (p.steps || []).map((x) => ({ ...x, d: after(x.d) })),
     foot: (p.foot || []).map((f) => ({ ...f, t: after(f.t) })),
     scheduleNote: 'الموعد المكتوب فوق هو موعد الرسالة بعد التفعيل، والتشغيل الآلي بيتفعّل مع أول اشتراك. مفيش رسالة بتتبعت قبل كده.',
-    runProof: RUNNING.has(String(p.n)),
+    runProof: RUNNING.has(String(p.n)) && LIVE_ROWS.has(String(p.n)),
   };
 }
 
@@ -647,13 +647,16 @@ for (const k of pkgs) {
   const dir = join(ROOT, 's', k.id);
   mkdirSync(dir, { recursive: true });
   const wa = 'https://t.me/mashari3na_bot';
+  /* الباقة بتتباع بس لما كل خدمة جواها بترجّع نتيجة حقيقية. */
+  const liveCount = k.members.filter((p) => LIVE_ROWS.has(String(p.n))).length;
+  const pkgSellable = liveCount === k.count;
   const rows = k.members.map((p) => `<a class="fee" href="../../p/${p.n}/" style="text-decoration:none;color:inherit"><span class="lbl">${p.n} · ${p.brand || p.name}</span><span class="val">${p.price} جنيه</span></a>`).join('');
   const html = `<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B1B3A">
 <title>${k.title} | باقة ${k.count} خدمة</title><meta name="description" content="${k.count} خدمة في باقة واحدة بسعر ${k.price} جنيه في الشهر."><link rel="canonical" href="${SITE_URL}s/${k.id}/"><style>${CSS}</style></head>
 <body><header class="top"><div class="top-in"><a class="brand" href="../../"><span class="seal">${ic(k.icon || 'spark', 20)}</span><span><span class="brand-t">${k.title}</span><span class="brand-s">باقة ${k.count} خدمة على تيليجرام</span></span></a><a class="pill" href="#price">${k.price.toLocaleString('en-US')} جنيه شهرياً</a></div></header>
 <main class="wrap" id="top">
-<div class="trial">${ic('info', 16)}<div><b>الدفع بتحويل على فودافون كاش</b><span>مفيش دفع أونلاين بكارت. بتحوّل، وبتكتب كودك في ملاحظات التحويل، والتفعيل بعد المراجعة مش تلقائي.</span></div></div>
+${pkgSellable ? `<div class="trial">${ic('info', 16)}<div><b>الدفع بتحويل على فودافون كاش</b><span>مفيش دفع أونلاين بكارت. بتحوّل، وبتكتب كودك في ملاحظات التحويل، والتفعيل بعد المراجعة مش تلقائي.</span></div></div>` : `<div class="warn">${ic('shield', 18)}<span>الباقة دي لسه مش مفتوحة للاشتراك: مفيش دفع بيتم عليها دلوقتي، والسعر المكتوب هو سعرها لما تفتح.</span></div>`}
 <section class="hero"><span class="kicker">${ic('spark', 13)} ${k.count} خدمة في طلب واحد</span><h1>${k.title}، <em>بسعر واحد</em></h1><p>كل خدمات القطاع بتشتغل عليك مع بعض: إعداد واحد، فاتورة واحدة، ومحادثة واحدة على تيليجرام. لو اشتريت الخدمات لوحدها هتدفع ${k.sum.toLocaleString('en-US')} جنيه، والباقة ${k.price.toLocaleString('en-US')}.</p></section>
 <h2 class="h2">اللي جوه الباقة <span class="rule"></span> <small>${k.count} خدمة</small></h2>
 <div class="card">${rows}</div>
@@ -661,9 +664,9 @@ for (const k of pkgs) {
 <div class="card"><div class="fee"><span class="lbl">مجموع الخدمات لوحدها</span><span class="val">${k.sum.toLocaleString('en-US')} جنيه</span></div><div class="fee"><span class="lbl">خصم الباقة<small>إعداد واحد وفاتورة واحدة ومحادثة واحدة</small></span><span class="val">${Math.round(DISC * 100)}%</span></div><div class="fee"><span class="lbl">وفّرت</span><span class="val">${k.saving.toLocaleString('en-US')} جنيه</span></div><div class="total"><span>الباقة شهرياً</span><b>${k.price.toLocaleString('en-US')} جنيه</b></div></div>
 <p class="why">السعر شهري، والدفع بيتفتح بعد التحقق. الباقة هي مجموع الخدمات ناقص خصم الإعداد الواحد.</p>
 <div class="warn">${ic('shield', 18)}<span>الخدمات بتقرا بياناتك أو مصادر علنية وتحضّر لك الخلاصة. مفيش حاجة بتتبعت أو بتتكتب عند حد من غير موافقتك.</span></div>
-<section class="cta-card"><h2>ابدأ الباقة</h2><p>افتح البوت على تيليجرام وابعت <span dir="ltr">/start</span> ورقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها — وهناك تلاقي الخطوات قبل أي دفع.</p><div class="cta-row"><a class="btn btn-gold" href="${wa}">${ic('tg', 18)} ابدأ من البوت على تيليجرام</a></div></section>
+${pkgSellable ? `<section class="cta-card"><h2>ابدأ الباقة</h2><p>افتح البوت على تيليجرام وابعت <span dir="ltr">/start</span> ورقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها — وهناك تلاقي الخطوات قبل أي دفع.</p><div class="cta-row"><a class="btn btn-gold" href="${wa}">${ic('tg', 18)} ابدأ من البوت على تيليجرام</a></div></section>` : `<section class="cta-card"><h2>الباقة لسه مش مفتوحة</h2><p>مفيش اشتراك بيتم على الباقة دلوقتي: من ${k.count} خدمة جواها، ${liveCount} بس بيرجّعوا نتيجة حقيقية. الباقة بتفتح لوحدها لما الخدمات اللي جواها تشتغل، والسعر زي ما هو.</p></section>`}
 </main>
-<div class="sticky"><div class="sticky-in"><span class="p"><small>الباقة شهرياً</small><b>${k.price.toLocaleString('en-US')} جنيه</b></span><a class="btn btn-gold" href="${wa}">${ic('tg', 18)} ابدأ من البوت على تيليجرام</a></div></div>
+${pkgSellable ? `<div class="sticky"><div class="sticky-in"><span class="p"><small>الباقة شهرياً</small><b>${k.price.toLocaleString('en-US')} جنيه</b></span><a class="btn btn-gold" href="${wa}">${ic('tg', 18)} ابدأ من البوت على تيليجرام</a></div></div>` : ''}
 </body></html>
 `;
   writeFileSync(join(dir, 'index.html'), html, 'utf8');
