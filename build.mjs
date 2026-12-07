@@ -244,6 +244,8 @@ function render(s) {
   /* تنبيه الدفع بيظهر مرة واحدة، جوه قسم الدفع، بنفس نصه. */
   const trialBlock = `<div class="trial">${ic('info', 16)}<div><b>${s.noteT}</b><span>${s.noteD}</span></div></div>`;
   const steps = s.steps.map((x) => `<li><b>${x.t.split('واتساب').join('تيليجرام')}</b> — ${x.d.replace('إنستاباي أو كاش', 'فودافون كاش').split('واتساب').join('تيليجرام')}</li>`).join('');
+  /* صفحة مقفولة: خطوات الشراء بتتشال، ومكانها خطوات صادقة. */
+  const closedSteps = '<li><b>الصفحة دي وصف للخدمة</b> — مفيش اشتراك مفتوح دلوقتي.</li><li><b>الاشتراك بيفتح لوحده</b> — مع أول نتيجة حقيقية من المصدر.</li><li><b>وقتها بيوصلك نفس شكل الرسالة</b> — اللي فوق، والسعر زي ما هو.</li>';
   const fees = s.fees.map((f) => { const v = f.l === 'الدفع' ? (verified ? 'فودافون كاش' : 'بالطلب من البوت على تيليجرام') : f.v; return `<div class="fee"><span class="lbl">${f.l}${f.s ? `<small>${f.s}</small>` : ''}</span><span class="val">${v}</span></div>`; }).join('');
   const msgs = s.sample.map((m) => `<div class="line"><span class="dot"></span><span><b>${m.t}</b>${m.d ? `<small>${m.d}</small>` : ''}</span></div>`).join('');
   const ctaP = String(s.ctaP || '').replace(/^ابعت على واتساب/, 'افتح البوت على تيليجرام');
@@ -326,7 +328,7 @@ ${ldFor(s, T, D)}
     <p class="src">السعر شهري وبيتجدد كل شهر. تلغي في أي وقت من غير رسوم بأمر /pause من البوت.</p>`}
   </div>
 ${s.n === '406' ? problemHtml + '\n' : ''}  <h2 class="h2">إزاي تبدأ <span class="rule"></span></h2>
-  <div class="card"><ol class="steps">${steps}</ol></div>
+  <div class="card"><ol class="steps">${sellable ? steps : closedSteps}</ol></div>
   <div class="warn">${ic('shield', 18)}<span>${s.warn}</span></div>
   ${relBlock(s)}
   <section class="cta-card">
