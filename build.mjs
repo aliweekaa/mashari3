@@ -237,6 +237,8 @@ function render(s) {
   const stats = s.stats.filter((x) => !schedStat || x !== schedStat).map((x) => `<div class="stat"><b>${x.b === 'واتساب' ? 'تيليجرام' : x.b}</b><span>${x.b === 'واتساب' ? 'البوت بيبعتلك الرسالة' : x.s}</span></div>`).join('');
   const feats = s.features.map((f) => `<div class="feat"><span class="tile">${ic(f.i)}</span><div><b>${f.t}</b><span>${f.d.replace('رسالة واحدة على واتساب', 'رسالة واحدة على تيليجرام')}</span></div></div>`).join('');
   const who = s.who.map((w) => `<div><b>${w.t}</b>${w.d}</div>`).join('');
+  /* المشكلة بتتقرا قبل «إيه اللي بتعمله» عشان الزائر يعرف ليه الخدمة موجودة قبل تفاصيلها. 406 مقفولة زي ما هي. */
+  const problemHtml = `  <h2 class="h2">${s.problemTitle} <span class="rule"></span></h2>\n  <div class="card"><p>${s.problem}</p></div>`;
   const steps = s.steps.map((x) => `<li><b>${x.t.split('واتساب').join('تيليجرام')}</b> — ${x.d.replace('إنستاباي أو كاش', 'فودافون كاش').split('واتساب').join('تيليجرام')}</li>`).join('');
   const fees = s.fees.map((f) => { const v = f.l === 'الدفع' ? (verified ? 'فودافون كاش' : 'بالطلب من البوت على تيليجرام') : f.v; return `<div class="fee"><span class="lbl">${f.l}${f.s ? `<small>${f.s}</small>` : ''}</span><span class="val">${v}</span></div>`; }).join('');
   const msgs = s.sample.map((m) => `<div class="line"><span class="dot"></span><span><b>${m.t}</b>${m.d ? `<small>${m.d}</small>` : ''}</span></div>`).join('');
@@ -282,7 +284,7 @@ ${ldFor(s, T, D)}
   ${disclosure}
   ${s.scheduleNote ? `<p class="sched-note">${s.scheduleNote}</p>` : ''}
   ${s.runProof ? `<p class="sched-note run-proof">التشغيل الآلي مجرَّب وشغال.</p>` : ''}
-  <div class="art">${ART[s.art]}</div>
+  <div class="art">${ART[s.art]}</div>${s.n === '406' ? '' : '\n' + problemHtml}
   <h2 class="h2">${s.featuresTitle} <span class="rule"></span></h2>
   <div class="card">${feats}</div>
   <h2 class="h2">لمين <span class="rule"></span></h2>
@@ -319,9 +321,7 @@ ${ldFor(s, T, D)}
     <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}">${orderIc} ${orderLbl}</a>
     <p class="src">السعر شهري وبيتجدد كل شهر. تلغي في أي وقت من غير رسوم بأمر /pause من البوت.</p>`}
   </div>
-  <h2 class="h2">${s.problemTitle} <span class="rule"></span></h2>
-  <div class="card"><p>${s.problem}</p></div>
-  <h2 class="h2">إزاي تبدأ <span class="rule"></span></h2>
+${s.n === '406' ? problemHtml + '\n' : ''}  <h2 class="h2">إزاي تبدأ <span class="rule"></span></h2>
   <div class="card"><ol class="steps">${steps}</ol></div>
   <div class="warn">${ic('shield', 18)}<span>${s.warn}</span></div>
   ${relBlock(s)}
