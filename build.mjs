@@ -523,6 +523,22 @@ try {
   if (r.ok) {
     const j = await r.json();
     for (const row of (j.table || [])) if (row.status === 'running' && row.lastOk) LIVE_ROWS.add(String(row.n));
+    /* لقطة للسجل: أول نجاح لكل صف ومعدّل التغيّر. بتتكتب في data/registry-history.jsonl
+       وبتتكومّت مع البناء. لو الكتابة فشلت، البناء بيكمّل — السجل مش شرط للصفحات. */
+    try {
+      const { appendFileSync, readFileSync, existsSync } = await import('node:fs');
+      const HF = join(ROOT, 'data', 'registry-history.jsonl');
+      const table = j.table || [];
+      const counts = {};
+      for (const row of table) counts[row.status] = (counts[row.status] || 0) + 1;
+      const ok = table.filter((x) => x.status === 'running' && x.lastOk).map((x) => String(x.n)).sort();
+      let prev = null;
+      if (existsSync(HF)) { const t = readFileSync(HF, 'utf8').trim().split('\n').filter(Boolean); if (t.length) prev = JSON.parse(t[t.length - 1]); }
+      const sameOk = prev && JSON.stringify(prev.ok) === JSON.stringify(ok);
+      const sameCounts = prev && JSON.stringify(prev.counts) === JSON.stringify(counts);
+      const ageH = prev ? (Date.now() - Date.parse(prev.at)) / 36e5 : 1e9;
+      if (!(sameOk && sameCounts && ageH < 6)) appendFileSync(HF, JSON.stringify({ at: new Date().toISOString(), rows: table.length, counts, okCount: ok.length, ok }) + '\n');
+    } catch (e) { console.error('registry history:', e.message); }
   }
 } catch {}
 /* الصفوف اللي الحاجز شغّال عليها دلوقتي. لو القائمة دي اتفضّت، الحاجز بيشتغل على الكتالوج كله. */
