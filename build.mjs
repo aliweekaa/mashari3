@@ -402,6 +402,7 @@ function renderIndex(site, list, pkgs = []) {
 <meta name="theme-color" content="#0B1B3A">
 <title>${site.title || 'mashari3'} — ${site.tagline || 'صفحات المشاريع'}</title>
 <meta name="description" content="فهرس المشاريع: صفحة لكل مشروع بسعره وطريقة طلبه على تيليجرام.">
+<link rel="canonical" href="${SITE_URL}">
 <style>${CSS}${IDXCSS}</style>
 </head>
 <body>
@@ -629,7 +630,7 @@ for (const k of pkgs) {
   const rows = k.members.map((p) => `<a class="fee" href="../../p/${p.n}/" style="text-decoration:none;color:inherit"><span class="lbl">${p.n} · ${p.brand || p.name}</span><span class="val">${p.price} جنيه</span></a>`).join('');
   const html = `<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B1B3A">
-<title>${k.title} | باقة ${k.count} خدمة</title><meta name="description" content="${k.count} خدمة في باقة واحدة بسعر ${k.price} جنيه في الشهر."><style>${CSS}</style></head>
+<title>${k.title} | باقة ${k.count} خدمة</title><meta name="description" content="${k.count} خدمة في باقة واحدة بسعر ${k.price} جنيه في الشهر."><link rel="canonical" href="${SITE_URL}s/${k.id}/"><style>${CSS}</style></head>
 <body><header class="top"><div class="top-in"><a class="brand" href="../../"><span class="seal">${ic(k.icon || 'spark', 20)}</span><span><span class="brand-t">${k.title}</span><span class="brand-s">باقة ${k.count} خدمة على تيليجرام</span></span></a><a class="pill" href="#price">${k.price.toLocaleString('en-US')} جنيه شهرياً</a></div></header>
 <main class="wrap" id="top">
 <div class="trial">${ic('info', 16)}<div><b>الدفع بتحويل على فودافون كاش</b><span>مفيش دفع أونلاين بكارت. بتحوّل، وبتكتب كودك في ملاحظات التحويل، والتفعيل بعد المراجعة مش تلقائي.</span></div></div>
