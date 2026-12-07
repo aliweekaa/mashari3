@@ -1,0 +1,115 @@
+name: freshness
+
+# حارس البناء اليومي.
+# الغرض: يفشل بصوت عالي لما صفحة 406 تفضل على تاريخ امبارح، أو لما مفيش بناء ناجح
+# من نص الليل بتوقيت القاهرة. مش بيستنى إن البناء ينجح عشان ينطق — ده كان العيب
+# في الفكرة القديمة: شبكة أمان بتشتغل بس لما الحاجة اللي بتراقبها نجحت.
+#
+# ملاحظة مهمة: الكرون في جيت هب ساب مش مضمون. لو الكرون اللي في build.yml ماشتغلش،
+# الكرون هنا كمان مش هيشتغل. عشان كده فيه workflow_dispatch، والحارس الحقيقي
+# اللي بيشتغل كل 15 دقيقة هو ops-runner على كلاودفلير (شوف التقرير).
+
+on:
+  schedule:
+    - cron: '15 5 * * *'   # 07:15 القاهرة في الشتاء
+  workflow_dispatch:
+    inputs:
+      force_fail:
+        description: 'افشل بالقصد عشان نتأكد إن الإنذار بيرن'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: freshness
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://aliweekaa.github.io/mashari3
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: احسب تاريخ القاهرة النهاردة
+        id: today
+        run: |
+          set -euo pipefail
+          today=$(TZ=Africa/Cairo date +%F)
+          midnight=$(TZ=Africa/Cairo date -d 'today 00:00' -u +%Y-%m-%dT%H:%M:%SZ)
+          echo "today=$today" >> "$GITHUB_OUTPUT"
+          echo "midnight=$midnight" >> "$GITHUB_OUTPUT"
+          echo "تاريخ القاهرة: $today · نص الليل UTC: $midnight"
+
+      - name: صفحة 406 لازم تكون بتاريخ النهاردة
+        id: page
+        run: |
+          set -euo pipefail
+          today='${{ steps.today.outputs.today }}'
+          forced='${{ inputs.force_fail }}'
+          html=$(curl -fsS --max-time 30 --retry 3 --retry-delay 5 "$SITE/p/406/") || {
+            echo "::error::صفحة 406 مش راجعة من الموقع"
+            echo "got=" >> "$GITHUB_OUTPUT"; exit 1;
+          }
+          got=$(printf '%s' "$html" | grep -o 'وظائف عن بعد — [0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}' | head -1 | grep -o '[0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}' || true)
+          if [ "$forced" = "true" ]; then
+            echo "وضع التجربة: بفشّل الفرع ده بالقصد عشان نتأكد إن الإنذار بيرن"
+            got="1999-01-01"
+          fi
+          echo "got=$got" >> "$GITHUB_OUTPUT"
+          if [ -z "$got" ]; then
+            echo "::error::صفحة 406 مالهاش سطر تاريخ خالص"
+            exit 1
+          fi
+          if [ "$got" != "$today" ]; then
+            echo "::error::صفحة 406 بتاريخ $got والنهاردة $today — البناء اليومي مالمعش"
+            exit 1
+          fi
+          echo "صفحة 406 بتاريخ $today ✓"
+
+      - name: لازم يكون فيه بناء ناجح من نص الليل بتوقيت القاهرة
+        if: success()
+        run: |
+          set -euo pipefail
+          midnight='${{ steps.today.outputs.midnight }}'
+          forced='${{ inputs.force_fail }}'
+          body=$(curl -fsS --max-time 30 -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs?created=%3E%3D${midnight}&per_page=100")
+          n=$(printf '%s' "$body" | jq '[.workflow_runs[] | select(.conclusion=="success" and .head_branch=="main")] | length')
+          echo "بناءات ناجحة على main من $midnight: $n"
+          if [ "$forced" = "true" ]; then
+            echo "وضع التجربة: بفشّل الفرع ده بالقصد كمان"
+            n=0
+          fi
+          if [ "$n" -lt 1 ]; then
+            echo "::error::مفيش أي بناء ناجح على main من نص الليل بتوقيت القاهرة — البناء اليومي مالمعش"
+            exit 1
+          fi
+
+      - name: افتح تذكرة بالإنذار
+        if: failure()
+        run: |
+          set -euo pipefail
+          today='${{ steps.today.outputs.today }}'
+          got='${{ steps.page.outputs.got }}'
+          title="البناء اليومي مالمعش — صفحة 406 مش بتاريخ $today"
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title البناء اليومي مالمعش" --json number --jq '.[0].number // empty')
+          body=$(printf '%s\n' \
+            "الحارس فشل في $run_url" \
+            "" \
+            "- تاريخ القاهرة النهاردة: \`$today\`" \
+            "- التاريخ اللي على صفحة 406: \`${got:-مفيش}\`" \
+            "" \
+            "يعني البناء اليومي مالمعش، أو البناء اشتغل على حمولة قديمة." \
+            "الحارس ده بيفحص الموقع الحقيقي ومش بيستنى بناء ينجح عشان ينطق.")
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
+            echo "تم التعليق على التذكرة رقم $existing"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi
