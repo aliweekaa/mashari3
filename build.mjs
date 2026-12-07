@@ -183,7 +183,7 @@ function render(s) {
   s = { ...s, priceWhy: null };
   const verified = VERIFIED.has(s.n);
   if (!verified) {
-    s = { ...s, noteT: 'الاشتراك من البوت على تيليجرام', noteD: 'الدفع الأونلاين لسه مش مفتوح. ابدأ من البوت على تيليجرام وابعت /start ورقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها. البوت هو اللي بيسجّل طلبك.' };
+    s = { ...s, noteT: 'الاشتراك من البوت على تيليجرام', noteD: 'الدفع الأونلاين لسه مش مفتوح. ابدأ من البوت على تيليجرام وابعت /start لوحده — هيوريك الخدمة والسعر، ولما تدوس «اشترك» بيطلب منك رقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها. البوت هو اللي بيسجّل طلبك.' };
   }
   if (s.n === '154') {
     const L = 'الفرص الجديدة اللي نزلت في التصدير، وأعلى مرتب معلن، وأسماء جهات المنح، عشان تبعت النشرة وهي عارفة إيه اللي الناس لازم تقدم عليه النهاردة.';
@@ -231,7 +231,7 @@ function render(s) {
   const orderHref = bot || wa;
   const orderIc = bot ? ic('tg', 18) : ic('wa', 18);
   const orderLbl = bot ? 'ابدأ من البوت على تيليجرام' : 'اطلب على واتساب';
-  const orderNote = !bot ? '' : s.n === '406' ? '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> لوحده — البوت هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>' : '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> ورقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها.<br>مثال: <span dir="ltr">/start 01xxxxxxxxx برمجة 9</span> — حط رقمك مكان 01xxxxxxxxx.</p>';
+  const orderNote = !bot ? '' : s.n === '406' ? '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> لوحده — البوت هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>' : '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> لوحده — البوت هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>';
   const schedStat = s.stats.find((x) => x.s.indexOf('موعد الرسالة') >= 0) || null;
   const schedLine = schedStat ? `<p class="sched-note">${ic('clock', 16)} موعد الرسالة: <b>${s.schedNote406 || schedStat.b + ' بتوقيت القاهرة'}</b></p>` : '';
   const stats = s.stats.filter((x) => !schedStat || x !== schedStat).map((x) => `<div class="stat"><b>${x.b === 'واتساب' ? 'تيليجرام' : x.b}</b><span>${x.b === 'واتساب' ? 'البوت بيبعتلك الرسالة' : x.s}</span></div>`).join('');
