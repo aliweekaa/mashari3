@@ -4,18 +4,19 @@ const FILE = new URL('./data/registry-history.jsonl', import.meta.url).pathname;
 const lines = existsSync(FILE) ? readFileSync(FILE, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : [];
 if (!lines.length) { console.log('مفيش سجل لسه'); process.exit(0); }
 const first = {};
-for (const L of lines) for (const n of L.ok) if (!first[n]) first[n] = L.at;
+const seeded = new Set();
+for (const L of lines) for (const n of L.ok) if (!first[n]) { first[n] = L.at; if (L.seed) seeded.add(n); }
 const last = lines[lines.length - 1];
 console.log(`اللقطات: ${lines.length} · من ${lines[0].at} لـ ${last.at}`);
 console.log(`شغال دلوقتي: ${last.okCount} · ${JSON.stringify(last.counts)}`);
 const byDay = {};
-for (const t of Object.values(first)) { const d = t.slice(0, 10); byDay[d] = (byDay[d] || 0) + 1; }
-console.log('أول نجاح لكل صف، حسب اليوم:', JSON.stringify(byDay));
+for (const [n, t] of Object.entries(first)) { if (seeded.has(n)) continue; const d = t.slice(0, 10); byDay[d] = (byDay[d] || 0) + 1; }
+console.log(`أول نجاح لكل صف بعد اللقطة الأولى (${seeded.size} صف كانوا شغالين أصلاً)، حسب اليوم:`, JSON.stringify(byDay));
 const lost = Object.keys(first).filter((n) => !last.ok.includes(n));
 console.log('صفوف كانت شغالة ووقفت:', lost.length, lost.join(',') || '—');
 if (lines.length > 1) {
   const spanH = (Date.parse(last.at) - Date.parse(lines[0].at)) / 36e5;
-  const newly = Object.values(first).filter((t) => t !== lines[0].at).length;
+  const newly = Object.entries(first).filter(([n, t]) => !seeded.has(n) && t !== lines[0].at).length;
   console.log(`صفوف بقت شغالة بعد أول لقطة: ${newly} في ${spanH.toFixed(1)} ساعة`);
 }
 // نافذة سجل المشغّل نفسه (60 دورة)
