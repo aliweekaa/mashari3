@@ -239,6 +239,8 @@ function render(s) {
   const who = s.who.map((w) => `<div><b>${w.t}</b>${w.d}</div>`).join('');
   /* المشكلة بتتقرا قبل «إيه اللي بتعمله» عشان الزائر يعرف ليه الخدمة موجودة قبل تفاصيلها. 406 مقفولة زي ما هي. */
   const problemHtml = `  <h2 class="h2">${s.problemTitle} <span class="rule"></span></h2>\n  <div class="card"><p>${s.problem}</p></div>`;
+  /* تنبيه الدفع بيظهر مرة واحدة، جوه قسم الدفع، بنفس نصه. */
+  const trialBlock = `<div class="trial">${ic('info', 16)}<div><b>${s.noteT}</b><span>${s.noteD}</span></div></div>`;
   const steps = s.steps.map((x) => `<li><b>${x.t.split('واتساب').join('تيليجرام')}</b> — ${x.d.replace('إنستاباي أو كاش', 'فودافون كاش').split('واتساب').join('تيليجرام')}</li>`).join('');
   const fees = s.fees.map((f) => { const v = f.l === 'الدفع' ? (verified ? 'فودافون كاش' : 'بالطلب من البوت على تيليجرام') : f.v; return `<div class="fee"><span class="lbl">${f.l}${f.s ? `<small>${f.s}</small>` : ''}</span><span class="val">${v}</span></div>`; }).join('');
   const msgs = s.sample.map((m) => `<div class="line"><span class="dot"></span><span><b>${m.t}</b>${m.d ? `<small>${m.d}</small>` : ''}</span></div>`).join('');
@@ -270,8 +272,7 @@ ${ldFor(s, T, D)}
     <a class="pill" href="#price">${s.price} جنيه شهرياً</a>
   </div>
 </header>
-<main class="wrap" id="top">
-  <div class="trial">${ic('info', 16)}<div><b>${s.noteT}</b><span>${s.noteD}</span></div></div>
+<main class="wrap" id="top">${s.n === '406' || verified ? '\n  ' + trialBlock : ''}
   <section class="hero">
     <span class="kicker">${ic('spark', 13)} ${s.kicker}</span>
     <h1>${s.h1}</h1>
@@ -317,7 +318,7 @@ ${ldFor(s, T, D)}
     <p class="src">اكتب كودك في ملاحظات التحويل، والتفعيل بعد المراجعة مش تلقائي.</p>
     <p class="src">السعر شهري وبيتجدد كل شهر. تلغي في أي وقت من غير رسوم بأمر /pause من البوت.</p>
     <p class="src">للاشتراك افتح البوت على تيليجرام — الزرار اللي تحت.</p>
-    <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}">${orderIc} ${orderLbl}</a>` : `<p class="src">الدفع الأونلاين لسه مش مفتوح. ابدأ من البوت على تيليجرام وابعت <span dir="ltr">/start</span> ورقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها.</p>
+    <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}">${orderIc} ${orderLbl}</a>` : `${trialBlock}
     <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}">${orderIc} ${orderLbl}</a>
     <p class="src">السعر شهري وبيتجدد كل شهر. تلغي في أي وقت من غير رسوم بأمر /pause من البوت.</p>`}
   </div>
