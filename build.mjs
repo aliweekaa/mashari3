@@ -232,7 +232,8 @@ function render(s) {
   const orderHref = sellable ? (bot || wa) : '#price';
   const orderIc = sellable ? (bot ? ic('tg', 18) : ic('wa', 18)) : ic('clock', 18);
   const orderLbl = sellable ? (bot ? 'ابدأ من البوت على تيليجرام' : 'اطلب على واتساب') : 'الاشتراك لسه مش مفتوح';
-  const closedNote = '<p class="src" style="margin-top:8px">الخدمة دي لسه مش مفتوحة للاشتراك: المصدر مارجّعش نتيجة حقيقية لسه. الصفحة دي وصف للخدمة والسعر، والاشتراك بيفتح لوحده مع أول نتيجة، ومفيش أي دفع بيتم دلوقتي.</p>';
+  const mm = MISMATCH.has(String(s.n));
+  const closedNote = mm ? '<p class="src" style="margin-top:8px">الخدمة دي لسه مش مفتوحة للاشتراك: التشغيل الحالي ليها مش بيطلّع الرسالة اللي الصفحة دي بتوصفها، فاتقفلت لحد ما يطلّعها. الصفحة وصف للخدمة والسعر، ومفيش أي دفع بيتم دلوقتي.</p>' : '<p class="src" style="margin-top:8px">الخدمة دي لسه مش مفتوحة للاشتراك: المصدر مارجّعش نتيجة حقيقية لسه. الصفحة دي وصف للخدمة والسعر، والاشتراك بيفتح لوحده مع أول نتيجة، ومفيش أي دفع بيتم دلوقتي.</p>';
   const orderNote = !sellable ? closedNote : (!bot ? '' : s.n === '406' ? '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> لوحده — البوت هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>' : '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> لوحده — البوت هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>');
   const schedStat = s.stats.find((x) => x.s.indexOf('موعد الرسالة') >= 0) || null;
   const schedLine = schedStat ? `<p class="sched-note">${ic('clock', 16)} موعد الرسالة: <b>${s.schedNote406 || schedStat.b + ' بتوقيت القاهرة'}</b></p>` : '';
@@ -245,7 +246,7 @@ function render(s) {
   const trialBlock = `<div class="trial">${ic('info', 16)}<div><b>${s.noteT}</b><span>${s.noteD}</span></div></div>`;
   const steps = s.steps.map((x) => `<li><b>${x.t.split('واتساب').join('تيليجرام')}</b> — ${x.d.replace('إنستاباي أو كاش', 'فودافون كاش').split('واتساب').join('تيليجرام')}</li>`).join('');
   /* صفحة مقفولة: خطوات الشراء بتتشال، ومكانها خطوات صادقة. */
-  const closedSteps = '<li><b>الصفحة دي وصف للخدمة</b> — مفيش اشتراك مفتوح دلوقتي.</li><li><b>الاشتراك بيفتح لوحده</b> — مع أول نتيجة حقيقية من المصدر.</li><li><b>وقتها بيوصلك نفس شكل الرسالة</b> — اللي فوق، والسعر زي ما هو.</li>';
+  const closedSteps = mm ? '<li><b>الصفحة دي وصف للخدمة</b> — مفيش اشتراك مفتوح دلوقتي.</li><li><b>الاشتراك بيفتح</b> — لما التشغيل يطلّع الرسالة الموصوفة فوق.</li><li><b>وقتها بيوصلك نفس شكل الرسالة</b> — اللي فوق، والسعر زي ما هو.</li>' : '<li><b>الصفحة دي وصف للخدمة</b> — مفيش اشتراك مفتوح دلوقتي.</li><li><b>الاشتراك بيفتح لوحده</b> — مع أول نتيجة حقيقية من المصدر.</li><li><b>وقتها بيوصلك نفس شكل الرسالة</b> — اللي فوق، والسعر زي ما هو.</li>';
   const fees = s.fees.map((f) => { const v = f.l === 'الدفع' ? (verified ? 'فودافون كاش' : 'بالطلب من البوت على تيليجرام') : f.v; return `<div class="fee"><span class="lbl">${f.l}${f.s ? `<small>${f.s}</small>` : ''}</span><span class="val">${v}</span></div>`; }).join('');
   const msgs = s.sample.map((m) => `<div class="line"><span class="dot"></span><span><b>${m.t}</b>${m.d ? `<small>${m.d}</small>` : ''}</span></div>`).join('');
   const ctaP = String(s.ctaP || '').replace(/^ابعت على واتساب/, 'افتح البوت على تيليجرام');
@@ -311,7 +312,7 @@ ${ldFor(s, T, D)}
   <h2 class="h2" id="pay">الدفع <span class="rule"></span> <small>${!sellable ? 'لسه مش مفتوح' : verified || s.n === '406' ? 'فودافون كاش' : 'الطلب من البوت على تيليجرام'}</small></h2>
   <div class="card">
     <div class="fee"><span class="lbl">المبلغ<small>اشتراك شهري</small></span><span class="val">${s.price} جنيه</span></div>
-    ${!sellable ? `<p>الاشتراك في الخدمة دي لسه مش مفتوح — المصدر مارجّعش نتيجة حقيقية لسه. بنفتحه مع أول نتيجة، ووقتها بيوصلك نفس شكل الرسالة اللي فوق.</p>
+    ${!sellable ? `<p>${mm ? 'الاشتراك في الخدمة دي لسه مش مفتوح — التشغيل الحالي مش بيطلّع الرسالة الموصوفة فوق. بنفتحه لما يطلّعها، ووقتها بيوصلك نفس شكل الرسالة اللي فوق.' : 'الاشتراك في الخدمة دي لسه مش مفتوح — المصدر مارجّعش نتيجة حقيقية لسه. بنفتحه مع أول نتيجة، ووقتها بيوصلك نفس شكل الرسالة اللي فوق.'}</p>
     <p class="src">مفيش أي دفع بيتم على الخدمة دي دلوقتي، والسعر المكتوب هو سعر الاشتراك لما يفتح.</p>` : s.n === '406' ? `<p>الدفع بتحويل فودافون كاش على <span dir="ltr">01023329497</span>.</p>
     <p>هيوصلك تأكيد باستلام طلبك فورًا برقم مرجعي، وتقدر تشوف حالة طلبك في أي وقت بأمر <span dir="ltr">/status</span>.</p>
     <p>بعد التحويل ابعت <span dir="ltr">/paid</span> على نفس البوت عشان طلبك يتراجع ويتفعّل.</p>
@@ -544,6 +545,10 @@ try {
 /* الصفوف اللي الحاجز شغّال عليها دلوقتي. لو القائمة دي اتفضّت، الحاجز بيشتغل على الكتالوج كله. */
 const GATE_LIST = new Set(); /* فاضية = الحاجز على الكتالوج كله. */
 const isGated = (n) => GATE_LIST.size === 0 || GATE_LIST.has(String(n));
+/* Rows whose running job emits something other than what the page promises (or next to nothing).
+   Audit 8 Dec 2026: output checked against the page text. They stay closed until the job produces the promised message. */
+const MISMATCH = new Set(['118', '400', '385', '360', '364', '114', '461', '413']);
+for (const n of MISMATCH) LIVE_ROWS.delete(n);
 const feedLive = (n) => !isGated(n) || LIVE_ROWS.has(String(n));
 const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // يرسم نص الرسالة كما هو حرفياً: كل سطر في عنصر مستقل باتجاهه، والروابط معزولة LTR بلون مميز. مفيش أي تغيير في النص نفسه.
@@ -569,7 +574,9 @@ const SEO = (() => { try { return JSON.parse(readFileSync(join(ROOT, 'data', 'se
 const REL = (() => { try { return JSON.parse(readFileSync(join(ROOT, 'data', 'related.json'), 'utf8')); } catch { return {}; } })();
 const byId = Object.fromEntries(projects.map((p) => [String(p.n), p]));
 const seoTitle = (s) => (SEO[s.n] && SEO[s.n].t) || s.title;
-const seoDesc = (s) => (SEO[s.n] && SEO[s.n].d) || s.desc;
+/* Delivery is on Telegram, not WhatsApp: the snippet must not say otherwise, and Telegram is an app, so "no app" becomes the one-message claim the pages already make. */
+const fixChannel = (t) => String(t || '').replace(/على واتساب من غير تطبيق( تنزله)?/g, 'على تيليجرام في رسالة واحدة').replace(/على واتساب/g, 'على تيليجرام');
+const seoDesc = (s) => fixChannel((SEO[s.n] && SEO[s.n].d) || s.desc);
 const jesc = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 const relBlock = (s) => {
   const ids = (REL[s.n] || []).filter((id) => byId[id]).slice(0, 6);
