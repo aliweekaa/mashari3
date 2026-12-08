@@ -701,6 +701,8 @@ const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
   + crawlUrls.map(url => `  <url><loc>${esc(url)}</loc></url>`).join('\n')
   + '\n</urlset>\n';
 writeFileSync(join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
+/* Second entry for Search Console: an index that points at sitemap.xml (diagnostic, same URLs). */
+writeFileSync(join(ROOT, 'sitemap-index.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>' + esc(SITE_URL + 'sitemap.xml') + '</loc></sitemap>\n</sitemapindex>\n', 'utf8');
 writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`, 'utf8');
 console.log('index.html', Buffer.byteLength(indexHtml), 'bytes; sitemap URLs:', crawlUrls.length);
 // rebuild trigger: 2026-12-06 10:45 EET — Jooble مصر وصل للحمولة (254 إعلان مصري)، والصفحة بتتبع /r/406 فبتتحدّث مع البناء.
