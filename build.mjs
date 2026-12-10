@@ -724,6 +724,25 @@ if (INPUT_DECL) {
   }
   console.log('input guard: declared file rows still carrying the old copy (baseline, to shrink group by group):', grandfathered.length);
 }
+/* Every declared row must also declare a plausible ceiling for its own headline number.
+   A row with no bound does not ship: a figure past its bound is refused at run time and
+   said out loud, rather than printed and left for the customer to disbelieve. */
+if (INPUT_DECL) {
+  const B = INPUT_DECL.bounds || {};
+  const byType = B.defaults_by_type || {};
+  const overrides = B.rows || {};
+  const missing = [];
+  for (const [n, kind] of Object.entries(INPUT_DECL.rows || {})) {
+    const b = overrides[n] || byType[kind];
+    if (!b || !(Number(b.max) > 0) || !b.metric) missing.push(n + '(' + kind + ')');
+  }
+  if (missing.length) {
+    console.error('bound guard: declared rows with no plausible ceiling for their headline number: ' + missing.join(', '));
+    process.exit(1);
+  }
+  console.log('bound guard: every declared row resolves to a ceiling:', Object.keys(INPUT_DECL.rows || {}).length);
+}
+
 
 /* ---------------- SEO layer ----------------
    data/seo.json  : id -> {t,d}  written per service (title + meta description)

@@ -129,5 +129,51 @@
   "347": "property",
   "348": "property",
   "349": "contact-register"
+ },
+ "bounds": {
+  "note": "Every declared row must resolve to a plausible ceiling for its own headline number. A row with no bound does not ship. Runtime rule for the runner: if a figure exceeds its bound, refuse to print it and say why, instead of printing it and trusting the reader.",
+  "defaults_by_type": {
+   "invoice": {
+    "metric": "amount_per_invoice",
+    "max": 100000000
+   },
+   "contact-register": {
+    "metric": "duplicate_share_percent",
+    "max": 100
+   },
+   "quote": {
+    "metric": "price_spread_ratio",
+    "max": 50
+   },
+   "rate-card": {
+    "metric": "rate_per_unit",
+    "max": 1000000
+   },
+   "property": {
+    "metric": "price_per_night",
+    "max": 50000
+   },
+   "rent-roll": {
+    "metric": "annual_rent_per_tenancy",
+    "max": 100000000
+   },
+   "task-log": {
+    "metric": "task_age_days",
+    "max": 7300
+   },
+   "document": {
+    "metric": "pages_per_document",
+    "max": 5000
+   },
+   "mail": {
+    "metric": "messages_in_export",
+    "max": 1000000
+   },
+   "survey": {
+    "metric": "respondents",
+    "max": 10000000
+   }
+  },
+  "rows": {}
  }
 }
