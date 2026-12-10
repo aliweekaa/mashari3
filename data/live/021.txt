@@ -1,12 +1,11 @@
-مراقب تحديثات سياسات المنصات — 2026-12-10 13:01 UTC
+مراقب تحديثات سياسات المنصات — 2026-12-10 19:01 UTC
 
 اتغيرت 2 صفحة من 4:
-- سياسة محتوى YouTube: نص اتشال من الصفحة
+- سياسة محتوى YouTube: أول الجديد: «إنّ منصتنا هي مكان يتم فيه تشجيع مجموعة واسعة من وجهات النظر، حيث نرحّب بالاختلاف والنقاش.»
   https://www.youtube.com/howyoutubeworks/policies/community-guidelines/
-- أسئلة Telegram: أول الجديد: «If you log out and in again, you will lose all your Secret Chats.»
+- أسئلة Telegram: أول الجديد: «Q: A bot or channel is infringing on my copyright.»
   https://telegram.org/faq
 
-صفحات مش راجعة:
-- سياسة محتوى TikTok: The operation was aborted due to timeout
+صفحات رجعت نسخة مختلفة النهاردة واتجاهلت: سياسة محتوى TikTok
 
-المصدر: 4 صفحات سياسات رسمية — آخر فحص 2026-12-10 13:01 UTC
+المصدر: 4 صفحات سياسات رسمية — آخر فحص 2026-12-10 19:01 UTC
