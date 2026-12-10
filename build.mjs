@@ -190,19 +190,22 @@ function render(s) {
     s = { ...s, lead: L, desc: L + ' ' + s.price + ' جنيه في الشهر.' };
   }
   if (s.n === '406') {
+    /* fresh406 = الرسالة عدّت حارس التاريخ. لو لأ، الصفحة مبتعرضش أي رقم من النسخة المحفوظة. */
+    const fresh406 = !!REAL406;
     const SRC406 = H406.sources.length ? H406.sources : ['RemoteOK'];
+    const SRC = fresh406 ? SRC406 : [];
+    const srcPhrase = SRC.length ? 'من ' + SRC.length + ' مصادر عالمية وعربية' : 'من مصادر عامة عالمية وعربية';
     const fix = (x) => String(x || '')
-      .split('من عشرات المواقع').join('من ' + SRC406.length + ' مصادر عالمية وعربية')
+      .split('من عشرات المواقع').join(srcPhrase)
       .replace(/\s*الفايدة:[^.]*\./g, '')
       .split('متوسط الراتب، ').join('').split('، متوسط الراتب').join('').trim();
-    const SRC = SRC406;
     const schedB = ((s.stats || []).find((x) => x.s.indexOf('موعد الرسالة') >= 0) || {}).b || '';
     const mT = schedB.match(/\d{1,2}:\d{2}(\s*(صباحاً|مساءً))?/);
     const T406 = mT ? mT[0] : '7:00 صباحاً';
     const schedNote406 = 'الساعة ' + T406 + ' بتوقيت القاهرة افتراضيًا، وتقدر تغيّرها لساعتك — وبتوصل في أول دورة تشغيل بعد الساعة اللي تختارها.';
     const srcNames = SRC.join(' · ');
-    const D406 = 'بنجمّع إعلانات وظائف ريموت في رسالة صباحية على تيليجرام من ' + SRC.length + ' مصادر عالمية وعربية، وبنرتّب الوطن العربي الأول، وبعده المفتوح لأي مكان، وبعده الأعلى راتباً. مع كل إعلان رابطه وشرط المكان والراتب المعلن. لو المكان أو الراتب مش مذكورين، بنقول ده بدل ما نخمن. الرسالة بتوصل الساعة ' + T406 + ' بتوقيت القاهرة افتراضيًا، وتقدر تغيّرها لساعتك، وبتوصل في أول دورة تشغيل بعد الساعة اللي تختارها.';
-    const srcWho = 'من ' + SRC.length + ' مصادر عامة (أسماءها تحت وصف الخدمة)، ومن غير أي طلب دخول لحساب.';
+    const D406 = 'بنجمّع إعلانات وظائف ريموت في رسالة صباحية على تيليجرام ' + srcPhrase + '، وبنرتّب الوطن العربي الأول، وبعده المفتوح لأي مكان، وبعده الأعلى راتباً. مع كل إعلان رابطه وشرط المكان والراتب المعلن. لو المكان أو الراتب مش مذكورين، بنقول ده بدل ما نخمن. الرسالة بتوصل الساعة ' + T406 + ' بتوقيت القاهرة افتراضيًا، وتقدر تغيّرها لساعتك، وبتوصل في أول دورة تشغيل بعد الساعة اللي تختارها.';
+    const srcWho = SRC.length ? 'من ' + SRC.length + ' مصادر عامة (أسماءها تحت وصف الخدمة)، ومن غير أي طلب دخول لحساب.' : 'من مصادر عامة، ومن غير أي طلب دخول لحساب.';
     const counts = ['الإعلانات: ' + H406.ads, 'براتب مكتوب: ' + H406.paid, 'من غير راتب: ' + H406.unpaid]
       .concat(H406.egypt ? ['من مصر: ' + H406.egypt] : [])
       .concat(['من الوطن العربي: ' + H406.arab]).join(' · ');
@@ -213,7 +216,7 @@ function render(s) {
       ctaP: 'افتح البوت على تيليجرام وابعت /start لوحده — هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك». هناك تلاقي الخطوات ورقم المحفظة، وتقدر تشوف نموذج الرسالة قبل أي دفع.',
       who: (s.who || []).map((w, i) => ({ ...w, d: i === 0 ? srcWho : fix(w.d) })),
       schedNote406,
-      features: (s.features || []).map((f, i) => (i === 1 ? { ...f, d: counts } : i === 2 ? { ...f, t: 'بيوصلك على ساعتك', d: T406 + ' بتوقيت القاهرة افتراضيًا، وتقدر تغيّرها لساعتك. رسالة واحدة على تيليجرام، وبعدها مفيش حاجة تفتحها.' } : f)),
+      features: (s.features || []).map((f, i) => (i === 1 ? (fresh406 ? { ...f, d: counts } : f) : i === 2 ? { ...f, t: 'بيوصلك على ساعتك', d: T406 + ' بتوقيت القاهرة افتراضيًا، وتقدر تغيّرها لساعتك. رسالة واحدة على تيليجرام، وبعدها مفيش حاجة تفتحها.' } : f)),
       steps: [
         { t: 'تفتح البوت على تيليجرام', d: 'من اللينك اللي فوق، وتبعت /start لوحده. البوت هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك».' },
         { t: 'البوت يسجّل طلبك', d: 'بيوصلك رقم مرجعي، وتشوف حالة طلبك بأمر /status.' },
@@ -224,7 +227,7 @@ function render(s) {
     };
   }
   const sampleCaption = '';
-  const disclosure = s.n === '406' ? '<p class="sched-note">الإعلانات من مصادر عامة: <bdi dir="ltr">' + (H406.sources.join(' · ') || 'RemoteOK') + '</bdi>. الراتب مكتوب بعملته زي ما الإعلان بيقول، واللي مش مكتوب بنقول «غير معلن». والمكان مكتوب في كل إعلان زي ما المصدر كاتبه.</p>' : '';
+  const disclosure = s.n === '406' ? '<p class="sched-note">الإعلانات من مصادر عامة' + (REAL406 && H406.sources.length ? ': <bdi dir="ltr">' + H406.sources.join(' · ') + '</bdi>' : '') + '. الراتب مكتوب بعملته زي ما الإعلان بيقول، واللي مش مكتوب بنقول «غير معلن». والمكان مكتوب في كل إعلان زي ما المصدر كاتبه.</p>' : '';
   const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent(s.wa);
   /* 406 بيتطلب من البوت على تيليجرام: الزرار بيفتح البوت، والبوت هو اللي بيسجّل الطلب. */
   const bot = 'https://t.me/mashari3na_bot';
@@ -498,17 +501,20 @@ try {
 /* رسالة 406 بتتجاب من المصدر وقت كل build — نفس النص اللي المشترك بيستلمه بالحرف.
    مفيش أي فلتر أو تعديل هنا: كل الفلاتر بتتعمل في المصدر. لو الشبكة وقعت، بنستخدم آخر نسخة محفوظة. */
 const SRC406 = 'https://ops-runner.resttime-pilot.workers.dev/r/406';
-let REAL406 = '';
+/* الرسالة بتتجاب هنا، بس مش بتتعرض غير لما تعدّي حارس التاريخ اللي تحت (نفس حارس باقي الصفوف).
+   REAL406 بيفضل فاضي لحد ما الحارس يوافق، فمفيش رقم قديم بيوصل للصفحة، والنسخة المحفوظة
+   مش بتتعرض من غير تاريخ متحقَّق. */
+let RAW406 = '', RAW406_SRC = 'none', REAL406 = '';
 try {
-  const res = await fetch(SRC406, { cache: 'no-store' });
-  if (res.ok) REAL406 = (await res.text()).trim();
-} catch { REAL406 = ''; }
-if (!REAL406) { try { REAL406 = readFileSync(join(ROOT, 'data/sample-406.txt'), 'utf8').trim(); } catch { REAL406 = ''; } }
+  const res = await fetch(SRC406, { cache: 'no-store', signal: AbortSignal.timeout(12000) });
+  if (res.ok) { const t = (await res.text()).trim(); if (t) { RAW406 = t; RAW406_SRC = 'fetch'; } }
+} catch {}
+if (!RAW406) { try { RAW406 = readFileSync(join(ROOT, 'data/sample-406.txt'), 'utf8').trim(); RAW406_SRC = RAW406 ? 'cache' : 'none'; } catch { RAW406 = ''; } }
 
 /* كل رقم ووصف على صفحة 406 بيتحسب من نص الرسالة اللي بتتعرض، مش مكتوب بالإيد في القالب. */
 const H406 = (() => {
-  const num = (label) => { const m = REAL406.match(new RegExp(label + ':\\s*([0-9]+)')); return m ? Number(m[1]) : null; };
-  const srcLine = (REAL406.match(/^المصادر:\s*(.+?)\s*—/m) || [, ''])[1];
+  const num = (label) => { const m = RAW406.match(new RegExp(label + ':\\s*([0-9]+)')); return m ? Number(m[1]) : null; };
+  const srcLine = (RAW406.match(/^المصادر:\s*(.+?)\s*—/m) || [, ''])[1];
   return {
     ads: num('الإعلانات'), paid: num('براتب مكتوب'), unpaid: num('من غير راتب'),
     arab: num('من الوطن العربي'), egypt: num('من مصر'), anywhere: num('مفتوح لأي مكان'),
@@ -615,6 +621,28 @@ const freshEnough = (n, day) => {
 };
 const guardTargets = [...LIVE_ROWS].filter((n) => n !== '406' && !CLOSED[n]);
 for (const n of Object.keys(CLOSED)) if (LIVE_ROWS.has(n)) console.log('GUARD CLOSED-BY-REASON ' + n + ' | page closed, reason on the page');
+/* 406 هو الصف اللي الموقع كله بيقوده — نفس الحارس، من غير استثناء.
+   نسخة محفوظة من غير تاريخ متحقَّق = نفس العيب، فالرفض بيطبع سطر والصفحة بتتقفل. */
+{
+  const row = REG.get('406') || {};
+  const every = Number(row.every) || 1440;
+  const want = every <= 1440 ? todayCairo : 'not older than ' + Math.ceil(every / 1440) + 'd before ' + todayCairo;
+  let st = RAW406 ? stampOf(RAW406) : null;
+  if (!st && RAW406 && row.lastRun) st = { day: dayCairo(row.lastRun), when: dayCairo(row.lastRun), from: 'registry' };
+  if (!RAW406) {
+    GUARD.refuse.set('406', 'الخدمة دي لسه مش مفتوحة للاشتراك: الرسالة مش راجعة من المصدر دلوقتي، فالصفحة مش بتعرض أرقام مش متأكدين منها. بتفتح أول ما ترجع.');
+    console.error('GUARD REFUSE 406 | no message at all | wanted ' + want + ' | page closed');
+  } else if (!st) {
+    GUARD.refuse.set('406', 'الخدمة دي لسه مش مفتوحة للاشتراك: النسخة المحفوظة من الرسالة مفيهاش تاريخ تشغيل، فمش ممكن نتأكد إنها من الدورة الحالية. بتفتح أول ما تيجي رسالة بتاريخها.');
+    console.error('GUARD REFUSE 406 | stored copy has no run date (' + RAW406_SRC + ') | wanted ' + want + ' | page closed');
+  } else if (!freshEnough('406', st.day)) {
+    GUARD.refuse.set('406', 'الخدمة دي لسه مش مفتوحة للاشتراك: آخر رسالة محفوظة بتاريخ ' + st.day + '، ودورة التشغيل الحالية لسه ماجابتش رسالة جديدة، فالصفحة مش بتعرض أرقام قديمة كإنها النهاردة. بتفتح أول ما تجي رسالة في الدورة دي.');
+    console.error('GUARD REFUSE 406 | stamp ' + st.when + ' (' + st.from + ') | wanted ' + want + ' | page closed');
+  } else {
+    REAL406 = RAW406;
+    console.log('GUARD PUBLISH 406 | stamp ' + st.when + ' (' + st.from + ') | wanted ' + todayCairo + ' | ' + RAW406_SRC + ' | ' + RAW406.split('\n').filter(Boolean).length + ' lines');
+  }
+}
 let gq = 0;
 const guardWorker = async () => {
   while (gq < guardTargets.length) {
