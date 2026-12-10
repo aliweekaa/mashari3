@@ -1,0 +1,12 @@
+أدوات مجانية — 2026-12-06
+
+في التصدير 30 أدوات جديدة، 30 منها برخصة حرة.
+مجموع نجوم الأدوات الحرة 138,136 نجمة.
+أقوى خمسة:
+1) erkamyaman/rust-anything — 14,444 نجمة · MIT · Rewrite your app in Rust, piece by piece, checked against the original
+2) ersinkoc/phonebox — 12,557 نجمة · MIT · Turn an old Android phone into a customizable desk panel and touch con
+3) Hut-hzf/ung220z-tool — 7,412 نجمة · MIT · ung220z-tool 是一个针对 UNG220Z，另含中兴/烽火/华为/九联多厂商适配、固件指纹识别与分家族排障建议的一键凭据提取工具，
+4) nvdriver/nvdriver — 7,119 نجمة · MIT
+5) alesha-pro/llm.asm — 6,180 نجمة · MIT · Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving A
+اختار واحدة وجربها بنفسك قبل ما تنشر، والرخصة الحرة مش معناها إنها مجانية في الاستضافة.
+المصدر: GitHub search API (created:>30d, license:mit) — آخر تشغيل 2026-12-06 05:45 UTC

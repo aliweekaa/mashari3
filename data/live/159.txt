@@ -1,0 +1,8 @@
+أرشيف القصص والدروس — 2026-12-06
+
+في التصدير 13 قصص فشل أو إغلاق من آخر 30 يوم، اتقسموا على درسين.
+الترتيب بالأكثر تكراراً:
+1) إدارة — 12 قصص · أقواها: «Behringer shuts down its German development center after 37 Years» بـ 271 نقطة
+2) المنتج — قصة واحدة · أقواها: «Show HN: Pump Up – Build agentic workflows to grow your startup» بـ 19 نقطة
+الدرس اللي بيتكرر أكتر من غيره الشهر ده: إدارة. اكتب عنه الأول.
+المصدر: Hacker News Algolia (postmortem / shut down / failed، آخر 30 يوم، points>30) — آخر تشغيل 2026-12-06 05:15 UTC

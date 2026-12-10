@@ -1,0 +1,10 @@
+نشرة المطورين — 2026-12-06
+
+30 مقالات الأسبوع ده بـ 2,264 تفاعل، و0 إصدارات مكتبة.
+أكتر التاجات: ai 13 · discuss 11 · webdev 7.
+أقوى المقالات:
+1) Everyone Can Code Now: 8 Tips for Becoming a Senior Developer in the AI Era — 253 تفاعل و161 تعليق
+2) is-kit Reached 200 Stars ⭐🎉 It's No Longer Just My Project! — 136 تفاعل و49 تعليق
+3) 🍲 Welcome to the OSS Potluck Party! 🎉 — 135 تفاعل و250 تعليق
+مفيش إصدار فيه تغيير بيكسر الكود الأسبوع ده، فابدأ بالمقالات.
+المصدر: dev.to API + GitHub releases — آخر تشغيل 2026-12-06 06:00 UTC

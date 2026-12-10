@@ -228,11 +228,12 @@ function render(s) {
   const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent(s.wa);
   /* 406 بيتطلب من البوت على تيليجرام: الزرار بيفتح البوت، والبوت هو اللي بيسجّل الطلب. */
   const bot = 'https://t.me/mashari3na_bot';
-  const sellable = feedLive(s.n);
+  const sellable = feedLive(s.n) && !GUARD.refuse.has(String(s.n));
+  const LIVEP = GUARD.publish.get(String(s.n)) || null;
   const orderHref = sellable ? (bot || wa) : '#price';
   const orderIc = sellable ? (bot ? ic('tg', 18) : ic('wa', 18)) : ic('clock', 18);
   const orderLbl = sellable ? (bot ? 'ابدأ من البوت على تيليجرام' : 'اطلب على واتساب') : 'الاشتراك لسه مش مفتوح';
-  const mm = CLOSED[String(s.n)];
+  const mm = CLOSED[String(s.n)] || GUARD.refuse.get(String(s.n)) || null;
   const closedNote = mm ? '<p class="src" style="margin-top:8px">' + mm + '</p>' : '<p class="src" style="margin-top:8px">الخدمة دي لسه مش مفتوحة للاشتراك: المصدر مارجّعش نتيجة حقيقية لسه. الصفحة دي وصف للخدمة والسعر، والاشتراك بيفتح لوحده مع أول نتيجة، ومفيش أي دفع بيتم دلوقتي.</p>';
   const orderNote = !sellable ? closedNote : (!bot ? '' : s.n === '406' ? '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> لوحده — البوت هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>' : '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> لوحده — البوت هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>');
   const schedStat = s.stats.find((x) => x.s.indexOf('موعد الرسالة') >= 0) || null;
@@ -248,7 +249,7 @@ function render(s) {
   /* صفحة مقفولة: خطوات الشراء بتتشال، ومكانها خطوات صادقة. */
   const closedSteps = mm ? '<li><b>الصفحة دي وصف للخدمة</b> — مفيش اشتراك مفتوح دلوقتي.</li><li><b>الاشتراك بيفتح</b> — لما الخدمة تطلّع الرسالة الموصوفة فوق.</li><li><b>وقتها بيوصلك نفس شكل الرسالة</b> — اللي فوق، والسعر زي ما هو.</li>' : '<li><b>الصفحة دي وصف للخدمة</b> — مفيش اشتراك مفتوح دلوقتي.</li><li><b>الاشتراك بيفتح لوحده</b> — مع أول نتيجة حقيقية من المصدر.</li><li><b>وقتها بيوصلك نفس شكل الرسالة</b> — اللي فوق، والسعر زي ما هو.</li>';
   const fees = s.fees.map((f) => { const v = f.l === 'الدفع' ? (verified ? 'فودافون كاش' : 'بالطلب من البوت على تيليجرام') : f.v; return `<div class="fee"><span class="lbl">${f.l}${f.s ? `<small>${f.s}</small>` : ''}</span><span class="val">${v}</span></div>`; }).join('');
-  const msgs = s.sample.map((m) => `<div class="line"><span class="dot"></span><span><b>${m.t}</b>${m.d ? `<small>${m.d}</small>` : ''}</span></div>`).join('');
+  const msgs = LIVEP ? LIVEP.lines.map((l) => `<div class="line"><span class="dot"></span><span>${esc(l)}</span></div>`).join('') : s.sample.map((m) => `<div class="line"><span class="dot"></span><span><b>${m.t}</b>${m.d ? `<small>${m.d}</small>` : ''}</span></div>`).join('');
   const ctaP = String(s.ctaP || '').replace(/^ابعت على واتساب/, 'افتح البوت على تيليجرام');
   const foot = s.foot.map((f) => `<div class="row">${ic(f.i)}<span>${f.t.replace('الطلب والدفع بيتفق عليهم على واتساب', 'الطلب من البوت على تيليجرام، والدفع بيتفق عليه بعد الطلب')}</span></div>`).join('');
 
@@ -300,10 +301,10 @@ ${ldFor(s, T, D)}
     <p class="src">دي رسالة حقيقية من تشغيل النهاردة — بتتغير كل يوم.</p>
     <div class="realmail">${mail406(REAL406)}</div>
   </div>` : ''}
-  ${(s.sample || []).length ? `<h2 class="h2">هيوصلك إيه <span class="rule"></span> <small>${s.sampleChip}</small></h2>
+  ${((s.sample || []).length || LIVEP) ? `<h2 class="h2">هيوصلك إيه <span class="rule"></span> <small>${LIVEP ? 'آخر رسالة فعلية' : s.sampleChip}</small></h2>
   <div class="card">
-    <div class="msg"><div class="mh">${ic('wa', 15)}<b>${s.sampleHead}</b><span>· ${s.sampleWhen}</span></div>${msgs}</div>
-    <p class="src">${s.sampleNote}</p>
+    <div class="msg"><div class="mh">${ic('wa', 15)}<b>${s.sampleHead}</b><span>· ${LIVEP ? LIVEP.when : s.sampleWhen}</span></div>${msgs}</div>
+    <p class="src">${LIVEP ? 'دي آخر رسالة وصلت من التشغيل، بتاريخها. الأرقام من المصدر مش مكتوبة بالإيد.' : s.sampleNote}</p>
     ${sampleCaption}
   </div>` : ''}
   <h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
@@ -519,10 +520,12 @@ const H406 = (() => {
    المصدر: /registry بتاع المشغّل — الصف اللي status=running و lastOk=true بس هو اللي بيفتح الاشتراك.
    لو الطلب فشل، القائمة بتفضل فاضية والصفحات المحجوزة بتفضل مقفولة (ناحية الأمان). */
 const LIVE_ROWS = new Set();
+const REG = new Map();
 try {
   const r = await fetch('https://ops-runner.resttime-pilot.workers.dev/registry', { cache: 'no-store' });
   if (r.ok) {
     const j = await r.json();
+    for (const row of (j.table || [])) REG.set(String(row.n), row);
     for (const row of (j.table || [])) if (row.status === 'running' && row.lastOk) LIVE_ROWS.add(String(row.n));
     /* لقطة للسجل: أول نجاح لكل صف ومعدّل التغيّر. بتتكتب في data/registry-history.jsonl
        وبتتكومّت مع البناء. لو الكتابة فشلت، البناء بيكمّل — السجل مش شرط للصفحات. */
@@ -579,13 +582,75 @@ const CLOSED = {
   '166': "الخدمة دي لسه مش مفتوحة للاشتراك: الصفحة بتوعد بـ«سن الأنشطة»، والحقل ده مش منشور في أي مصدر مفتوح، فالرسالة بتطلع من غيره. اتقفلت.",
   '071': "الخدمة دي لسه مش مفتوحة للاشتراك: الصفحة بتوعد بـ«المخزون المرتبط بالموسم»، والحقل ده مش منشور في أي مصدر مفتوح، فالرسالة بتطلع من غيره. اتقفلت.",
   '075': "الخدمة دي لسه مش مفتوحة للاشتراك: الصفحة بتوعد بهامش الصنف عندك، والرقم ده محتاج قايمة تكاليفك إنت، مش مصدر علني. اتقفلت.",
-  '471': "الخدمة دي لسه مش مفتوحة للاشتراك: مفيش تشغيل جديد النهاردة، وآخر تشغيل محفوظ بتاريخ 2026-12-09، فالرسالة اللي فوق بأرقام امبارح. بتفتح أول ما يجي تشغيل بتاريخ النهاردة.",
   '185': "الخدمة دي لسه مش مفتوحة للاشتراك: الصفحة بتوعد بمتوسط استشهادات لكل ورقة، والتشغيل الحالي بيطلّع «0» لكل ورقة لأن المصدر اللي بيقرا منه مافيهوش عدد الاستشهادات. اتقفلت لحد ما التشغيل يقرا العدد من مصدر فيه استشهادات (OpenAlex بيرجّعه لكل ورقة).",
   '155': "الخدمة دي لسه مش مفتوحة للاشتراك: الصفحة بتوعد بعدد صفحات كل كتاب وبتقييمه، والتشغيل الحالي بيطلّع عدد الصفحات لـ9 كتب من 40 وصفر كتاب عليه 50 تقييم. اتقفلت لحد ما التشغيل يقرا الصفحات والتقييمات من مصدر فيهم الاتنين (Open Library بيرجّع عدد الصفحات والتقييم وعدد المصوّتين).",
   '177': "الخدمة دي لسه مش مفتوحة للاشتراك: الصفحة بتوعد بالأسئلة الجديدة اللي مكنتش موجودة الأسبوع اللي فات، والتشغيل الحالي بيطلّع 24 اقتراح وصفر جديد. اتقفلت لحد ما التشغيل يحفظ اقتراحات كل أسبوع ويقارن بيها (Google autocomplete بيرجّع الاقتراحات الحقيقية).",
 };
 for (const n of Object.keys(CLOSED)) LIVE_ROWS.delete(n);
 const feedLive = (n) => !isGated(n) || LIVE_ROWS.has(String(n));
+
+/* ---- حارس الحداثة ----
+   كل صفحة مفتوحة بتعرض نص رسالة التشغيل الحقيقي، أو بتتقفل.
+   الشرط: الرسالة لازم تكون من الدورة الحالية للصف. صف يومي = النهاردة.
+   صف أسبوعي/شهري = مش أقدم من دورته + يوم. أي رفض بيطبع سطر في اللوج بالصف
+   والختم اللي لقاه والتاريخ اللي كان عايزه، ومابيسكتش. */
+const GUARD = { publish: new Map(), refuse: new Map() };
+const LIVE_DIR = join(ROOT, 'data', 'live');
+const fsx = await import('node:fs');
+try { fsx.mkdirSync(LIVE_DIR, { recursive: true }); } catch {}
+const dayCairo = (d) => new Date(d).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+const todayCairo = dayCairo(Date.now());
+const stripMarks = (t) => String(t).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
+const stampOf = (text) => {
+  const m = stripMarks(text).match(/آخر تشغيل\s*(\d{4}-\d{2}-\d{2})(?:\s*(\d{2}:\d{2}))?/);
+  return m ? { day: m[1], when: m[1] + (m[2] ? ' ' + m[2] : ''), from: 'text' } : null;
+};
+const freshEnough = (n, day) => {
+  const row = REG.get(String(n)) || {};
+  const every = Number(row.every) || 1440;
+  if (!day) return false;
+  if (every <= 1440) return day === todayCairo;
+  const ageDays = Math.round((Date.parse(todayCairo) - Date.parse(day)) / 86400000);
+  return ageDays <= Math.ceil(every / 1440) + 1;
+};
+const guardTargets = [...LIVE_ROWS].filter((n) => n !== '406' && !CLOSED[n]);
+for (const n of Object.keys(CLOSED)) if (LIVE_ROWS.has(n)) console.log('GUARD CLOSED-BY-REASON ' + n + ' | page closed, reason on the page');
+let gq = 0;
+const guardWorker = async () => {
+  while (gq < guardTargets.length) {
+    const n = guardTargets[gq++];
+    const file = join(LIVE_DIR, n + '.txt');
+    let text = '', src = 'fetch';
+    try {
+      const res = await fetch('https://ops-runner.resttime-pilot.workers.dev/r/' + n, { cache: 'no-store', signal: AbortSignal.timeout(12000) });
+      if (res.ok) { const t = (await res.text()).trim(); if (t) { text = t; try { fsx.writeFileSync(file, t + '\n'); } catch {} } }
+    } catch {}
+    if (!text) { try { text = fsx.readFileSync(file, 'utf8').trim(); src = 'cache'; } catch { text = ''; } }
+    let st = text ? stampOf(text) : null;
+    if (!st) {
+      const row = REG.get(n) || {};
+      if (row.lastRun) { st = { day: dayCairo(row.lastRun), when: dayCairo(row.lastRun), from: 'registry' }; }
+    }
+    if (!text) {
+      GUARD.refuse.set(n, 'الخدمة دي لسه مش مفتوحة للاشتراك: الرسالة مش راجعة من المصدر دلوقتي، فالصفحة مش بتعرض أرقام مش متأكدين منها. بتفتح أول ما ترجع.');
+      console.error('GUARD REFUSE ' + n + ' | no message (' + src + ') | wanted ' + todayCairo + ' | page closed');
+      continue;
+    }
+    if (!freshEnough(n, st.day)) {
+      const every = Number((REG.get(n) || {}).every) || 1440;
+      const want = every <= 1440 ? todayCairo : 'not older than ' + Math.ceil(every / 1440) + 'd before ' + todayCairo;
+      GUARD.refuse.set(n, 'الخدمة دي لسه مش مفتوحة للاشتراك: آخر رسالة محفوظة بتاريخ ' + st.day + '، ودورة التشغيل الحالية لسه ماجابتش رسالة جديدة، فالصفحة مش بتعرض أرقام قديمة كإنها النهاردة. بتفتح أول ما تجي رسالة في الدورة دي.');
+      console.error('GUARD REFUSE ' + n + ' | stamp ' + st.when + ' (' + st.from + ') | wanted ' + want + ' | page closed');
+      continue;
+    }
+    let lines = text.split('\n').map((x) => x.trim()).filter(Boolean).slice(1);
+    if (lines.length > 14) lines = lines.slice(0, 14).concat(['… وفيه سطور كمان في الرسالة نفسها.']);
+    GUARD.publish.set(n, { lines, when: st.when, stamp: st.day });
+    console.log('GUARD PUBLISH ' + n + ' | stamp ' + st.when + ' (' + st.from + ') | wanted ' + todayCairo + ' | ' + src + ' | ' + lines.length + ' lines');
+  }
+};
+await Promise.all(Array.from({ length: 8 }, guardWorker));
+console.log('GUARD SUMMARY | publish ' + GUARD.publish.size + ' | refuse ' + GUARD.refuse.size + ' | closed-by-reason ' + Object.keys(CLOSED).length);
 const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // يرسم نص الرسالة كما هو حرفياً: كل سطر في عنصر مستقل باتجاهه، والروابط معزولة LTR بلون مميز. مفيش أي تغيير في النص نفسه.
 const mail406 = (txt) => String(txt).split('\n').map((line) => {

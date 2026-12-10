@@ -1,0 +1,10 @@
+بنك الأفكار والخطافات — أسبوع 2026-12-06
+
+راجعت 49 بوست من 1 مجتمعات، أعلى 10 فيهم جايبين 14,601 صوت.
+طلعت 20 فكرة سكريبت. أقواهم تلاتة:
+1) «NSA advises immediate transition to post-quantum cryptography» — حوّلها لحكاية من شغلك، مش نصيحة عامة
+2) «Warren Buffett has died» — حوّلها لحكاية من شغلك، مش نصيحة عامة
+3) «Amazon Ergo: A fast, cost-effective open-weights model» — حوّلها لحكاية من شغلك، مش نصيحة عامة
+النمط اللي بيكسب الأسبوع ده: تجربة شخصية — 9 من أعلى 10 بوستات.
+أعلى نقاش: r/Hacker News — 2,773 صوت و1,296 تعليق.
+المصدر: Hacker News top.json (t=week) لـ r/Entrepreneur وr/marketing وr/smallbusiness — آخر تشغيل 2026-12-06 05:45 UTC

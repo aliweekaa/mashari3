@@ -1,0 +1,12 @@
+أرشيف الأمثلة التسويقية — 2026-12-06
+
+جمعت 30 مثال تسويقي الأسبوع ده، متوسط 2 تفاعل للمثال.
+التوزيع بالهدف: غير مصنف 15 · إعلان 8 · بريد إلكتروني 4 · محتوى وسيو 1 · صفحة هبوط 1 · عرض بيعي 1.
+أقوى الأمثلة:
+1) «Why Your Side Project Has 0 Users (And Why It’s Not a Coding Problem)» — 12 تفاعل و27 تعليق · Oleksandr · غير مصنف
+2) «Beyond Building Apps: How to Build a TikTok Content Engine That Drives Real Users» — 9 تفاعل و1 تعليق · Robert Adamson · محتوى وسيو
+3) «I posted 20+ short data videos rendered from code: every video over 25 seconds died, and half the viewers leave by second 3» — 7 تفاعل و4 تعليق · Fast Data · غير مصنف
+4) «How to Track Your AI Product's Mentions Across the Web» — 5 تفاعل و0 تعليق · Aaron kuai · غير مصنف
+5) «Traffic Without Signups: Diagnosing an AI Product Landing Page» — 5 تفاعل و0 تعليق · Aaron kuai · صفحة هبوط
+أعلى مثال في البريد الإلكتروني: «The five emails every waitlist needs (with copy you can use)» — 2 تفاعل، ده اللي تقلده في الحملة الجاية.
+المصدر: dev.to API (tag=marketing، top=30) — آخر تشغيل 2026-12-06 08:00 بتوقيت القاهرة

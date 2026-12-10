@@ -1,0 +1,11 @@
+تبادل النشرات — 2026-12-06
+
+لقيت 40 موضوع عن النشرات البريدية على 32 موقع.
+أقوى المرشحين للتبادل:
+1) kill-the-newsletter.com — 3 مواضيع بمتوسط 267 نقطة · أقواهم: «Kill the Newsletter – Convert email newsletters into Atom feeds»
+2) neovim.org — 4 مواضيع بمتوسط 174 نقطة · أقواهم: «Neovim Newsletter #5 – Out of the Box»
+3) github.com — 3 مواضيع بمتوسط 224 نقطة · أقواهم: «Show HN: Listmonk – Fast self-hosted newsletter and mailing list manager»
+4) upstart.me — موضوعين بمتوسط 186 نقطة · أقواهم: «Upstart – Find newsletters to promote your business or side projects»
+5) katsnyderux.com — موضوع واحد بمتوسط 340 نقطة · أقواهم: «I don’t want to sign up for your newsletter (2018)»
+ابعت لواحد بس منهم الأول: kill-the-newsletter.com، وقوله عدد مشتركينك ومعدل الفتح، واقترح تبادل توصية واحد.
+المصدر: Hacker News Algolia (query=newsletter، points>30) — آخر تشغيل 2026-12-06 08:15 بتوقيت القاهرة

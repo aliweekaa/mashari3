@@ -1,0 +1,10 @@
+فعاليات قادمة — 2026-12-06
+
+في 3 فعاليات في الـ60 يوم الجاية، من 108 في التقويم كله.
+مفيش واحدة منهم أونلاين، فلو عايز تحضر لازم تسافر.
+الأقرب:
+1) ArchConf — 2026-12-07 (فاضل يوم واحد) · Clearwater, FL، U.S.A.
+2) Conversations Roadshow: New York by CTO Craft — 2026-12-08 (فاضل يومين) · New York, NY، U.S.A.
+3) SciPy India — 2026-12-19 (فاضل 13 يوم) · Chennai، India
+مفيش باب تقديم مفتوح في اللي جاي، فحضور بس.
+المصدر: tech-conferences/conference-data (javascript, python, general) — آخر تشغيل 2026-12-06 08:15 بتوقيت القاهرة
