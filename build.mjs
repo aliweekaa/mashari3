@@ -667,6 +667,36 @@ for (const f of readdirSync(join(ROOT, 'data')).filter((x) => /^p-.*\.json$/.tes
 }
 projects.sort((a, b) => String(a.n).localeCompare(String(b.n)));
 
+/* ---------------- input guard ----------------
+   data/row-inputs.json declares, per row, the kind of file the customer sends.
+   A row that declares a file cannot carry the step that says the customer sends
+   nothing: that copy promises the opposite of what the row waits for.
+   data/row-inputs-baseline.json holds the declared rows that still carry the old
+   copy. A group's rows come out of it when that group's copy is fixed, and from
+   then on the build fails if the old copy comes back. A declared row that is not
+   in the baseline and still says nothing is sent fails the build immediately. */
+const INPUT_DECL = (() => { try { return JSON.parse(readFileSync(join(ROOT, 'data', 'row-inputs.json'), 'utf8')); } catch { return null; } })();
+const INPUT_BASELINE = (() => {
+  try { return new Set((JSON.parse(readFileSync(join(ROOT, 'data', 'row-inputs-baseline.json'), 'utf8')).rows || []).map(String)); }
+  catch { return new Set(); }
+})();
+if (INPUT_DECL) {
+  const NOTHING = 'مفيش حاجة تبعتها';
+  const failing = [];
+  const grandfathered = [];
+  for (const p of projects) {
+    const kind = (INPUT_DECL.rows || {})[String(p.n)];
+    if (!kind) continue;
+    if (!(p.steps || []).some((s) => String(s.t || '').includes(NOTHING))) continue;
+    (INPUT_BASELINE.has(String(p.n)) ? grandfathered : failing).push(String(p.n));
+  }
+  if (failing.length) {
+    console.error('input guard: these rows declare a customer file but their page says nothing is sent, and they are not in the baseline: ' + failing.join(', '));
+    process.exit(1);
+  }
+  console.log('input guard: declared file rows still carrying the old copy (baseline, to shrink group by group):', grandfathered.length);
+}
+
 /* ---------------- SEO layer ----------------
    data/seo.json  : id -> {t,d}  written per service (title + meta description)
    data/related.json : id -> [ids] related services for internal links
