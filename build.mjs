@@ -241,20 +241,36 @@ function render(s) {
   const orderNote = !sellable ? closedNote : (!bot ? '' : s.n === '406' ? '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> لوحده — البوت هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>' : '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> لوحده — البوت هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>');
   const schedStat = s.stats.find((x) => x.s.indexOf('موعد الرسالة') >= 0) || null;
   const schedLine = schedStat ? `<p class="sched-note">${ic('clock', 16)} موعد الرسالة: <b>${s.schedNote406 || schedStat.b + ' بتوقيت القاهرة'}</b></p>` : '';
-  const stats = s.stats.filter((x) => !schedStat || x !== schedStat).map((x) => `<div class="stat"><b>${x.b === 'واتساب' ? 'تيليجرام' : x.b}</b><span>${x.b === 'واتساب' ? 'البوت بيبعتلك الرسالة' : x.s}</span></div>`).join('');
-  const feats = s.features.map((f) => `<div class="feat"><span class="tile">${ic(f.i)}</span><div><b>${f.t}</b><span>${f.d.replace('رسالة واحدة على واتساب', 'رسالة واحدة على تيليجرام')}</span></div></div>`).join('');
-  const who = s.who.map((w) => `<div><b>${w.t}</b>${w.d}</div>`).join('');
+  /* الإحصاءات اللي بتعيد نفس عنوان ميزة تحت خلاص بقى تكرار؛ بتتشال والسطر بيفضل بعنصره. */
+  const featTitles = new Set(s.features.map((f) => String(f.t || '').trim()));
+  const stats = s.stats.filter((x) => (!schedStat || x !== schedStat) && !featTitles.has(String(x.s || '').trim())).map((x) => `<div class="stat"><b>${x.b === 'واتساب' ? 'تيليجرام' : x.b}</b><span>${x.b === 'واتساب' ? 'البوت بيبعتلك الرسالة' : x.s}</span></div>`).join('');
+  /* مرة واحدة بس: اليوم والساعة بيتكتبوا في سطر «موعد الرسالة» لوحده.
+     في أي مكان تاني على الصفحة بيتشالوا، عشان الجملة متتكررش أربع مرات في صفحة واحدة.
+     لو النص بعد الشيل مبقاش جملة، بنستبدله بجملة واحدة صادقة. */
+  const TIMERE = /(?:أول\s+)?(?:كل\s+)?(?:يوم\s+)?(?:الاثنين|الإثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت|الأحد|أحد|اثنين|ثلاثاء|أربعاء|خميس|جمعة|سبت|شهر)?\s*،?\s*\d{1,2}:\d{2}\s*(?:صباحاً|مساءً)?/g;
+  const deTime = (t) => String(t || '')
+    .replace(TIMERE, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([،.])/g, '$1')
+    .replace(/^[\s،.]+/, '').replace(/[\s،]+$/, '')
+    .replace(/^افتراضيًا[،\s]*/, '')
+    .trim();
+  const oneTime = (t, fb) => { const x = deTime(t); return x.length >= 8 ? x : fb; };
+  const feats = s.features.map((f) => `<div class="feat"><span class="tile">${ic(f.i)}</span><div><b>${oneTime(f.t, 'بيوصلك في ميعاده')}</b><span>${oneTime(f.d, 'رسالة واحدة على تيليجرام، وبعدها مفيش حاجة تفتحها.').replace('رسالة واحدة على واتساب', 'رسالة واحدة على تيليجرام')}</span></div></div>`).join('');
+  /* «لمين»: أول عنصر بيعيد نفس كلام «المشكلة» بحرف واحد زيادة، فبيتشال. */
+  const who = s.who.filter((w, i) => !(i === 0 && /^\s*\d+\s*·/.test(String(w.d || '')))).map((w) => `<div><b>${w.t}</b>${w.d}</div>`).join('');
   /* المشكلة بتتقرا قبل «إيه اللي بتعمله» عشان الزائر يعرف ليه الخدمة موجودة قبل تفاصيلها. 406 مقفولة زي ما هي. */
   const problemHtml = `  <h2 class="h2">${s.problemTitle} <span class="rule"></span></h2>\n  <div class="card"><p>${s.problem}</p></div>`;
   /* تنبيه الدفع بيظهر مرة واحدة، جوه قسم الدفع، بنفس نصه. */
   const trialBlock = `<div class="trial">${ic('info', 16)}<div><b>${s.noteT}</b><span>${s.noteD}</span></div></div>`;
-  const steps = s.steps.map((x) => `<li><b>${x.t.split('واتساب').join('تيليجرام')}</b> — ${x.d.replace('إنستاباي أو كاش', 'فودافون كاش').split('واتساب').join('تيليجرام')}</li>`).join('');
+  const steps = s.steps.map((x) => `<li><b>${x.t.split('واتساب').join('تيليجرام')}</b> — ${oneTime(x.d, 'بعد التفعيل.').replace('إنستاباي أو كاش', 'فودافون كاش').split('واتساب').join('تيليجرام')}</li>`).join('');
   /* صفحة مقفولة: خطوات الشراء بتتشال، ومكانها خطوات صادقة. */
   const closedSteps = mm ? '<li><b>الصفحة دي وصف للخدمة</b> — مفيش اشتراك مفتوح دلوقتي.</li><li><b>الاشتراك بيفتح</b> — لما الخدمة تطلّع الرسالة الموصوفة فوق.</li><li><b>وقتها بيوصلك نفس شكل الرسالة</b> — اللي فوق، والسعر زي ما هو.</li>' : '<li><b>الصفحة دي وصف للخدمة</b> — مفيش اشتراك مفتوح دلوقتي.</li><li><b>الاشتراك بيفتح لوحده</b> — مع أول نتيجة حقيقية من المصدر.</li><li><b>وقتها بيوصلك نفس شكل الرسالة</b> — اللي فوق، والسعر زي ما هو.</li>';
   const fees = s.fees.map((f) => { const v = f.l === 'الدفع' ? (verified ? 'فودافون كاش' : 'بالطلب من البوت على تيليجرام') : f.v; return `<div class="fee"><span class="lbl">${f.l}${f.s ? `<small>${f.s}</small>` : ''}</span><span class="val">${v}</span></div>`; }).join('');
   const msgs = LIVEP ? LIVEP.lines.map((l) => `<div class="line"><span class="dot"></span><span>${esc(l)}</span></div>`).join('') : s.sample.map((m) => `<div class="line"><span class="dot"></span><span><b>${m.t}</b>${m.d ? `<small>${m.d}</small>` : ''}</span></div>`).join('');
   const ctaP = String(s.ctaP || '').replace(/^ابعت على واتساب/, 'افتح البوت على تيليجرام');
-  const foot = s.foot.map((f) => `<div class="row">${ic(f.i)}<span>${f.t.replace('الطلب والدفع بيتفق عليهم على واتساب', 'الطلب من البوت على تيليجرام، والدفع بيتفق عليه بعد الطلب')}</span></div>`).join('');
+  /* سطر الساعة في الفوتر بيعيد الميعاد اللي فوق، وصف السعر بيقول نفس الجملة، فبيتشال. */
+  const foot = s.foot.filter((f) => f.i !== 'clock').map((f) => `<div class="row">${ic(f.i)}<span>${f.t.replace('الطلب والدفع بيتفق عليهم على واتساب', 'الطلب من البوت على تيليجرام، والدفع بيتفق عليه بعد الطلب')}</span></div>`).join('');
 
   return `<!doctype html>
 <html lang="ar" dir="rtl">
