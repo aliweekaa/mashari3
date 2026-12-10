@@ -177,6 +177,12 @@ const ART = {
 /* خدمات موثّقة بس هي اللي بتفتح الدفع. المصدر: data/content-manifest.json (allowPaidCta). */
 let VERIFIED = new Set();
 function render(s) {
+  const na = UNAVAILABLE[String(s.n)] || null;
+  /* صفحة مصدرها مش متاح: مفيش عرض خالص — لا سعر ولا اشتراك ولا نموذج. الوصف والجمهور بيفضلوا. */
+  if (na) {
+    const strip = (x) => String(x || '').replace(/\s*[^.،]*جنيه في الشهر\.?\s*$/, '');
+    s = { ...s, lead: strip(s.lead), desc: strip(s.desc) };
+  }
   const T = seoTitle(s);
   const D = seoDesc(s);
   /* مفيش تبرير للسعر بحساب ساعات أو نسبة: السعر بيتعرض لوحده. */
@@ -231,7 +237,7 @@ function render(s) {
   const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent(s.wa);
   /* 406 بيتطلب من البوت على تيليجرام: الزرار بيفتح البوت، والبوت هو اللي بيسجّل الطلب. */
   const bot = 'https://t.me/mashari3na_bot';
-  const sellable = feedLive(s.n) && !GUARD.refuse.has(String(s.n));
+  const sellable = !na && feedLive(s.n) && !GUARD.refuse.has(String(s.n));
   const LIVEP = GUARD.publish.get(String(s.n)) || null;
   const orderHref = sellable ? (bot || wa) : '#price';
   const orderIc = sellable ? (bot ? ic('tg', 18) : ic('wa', 18)) : ic('clock', 18);
@@ -294,7 +300,7 @@ ${ldFor(s, T, D)}
 <header class="top">
   <div class="top-in">
     <a class="brand" href="#top"><span class="seal">${ic(s.icon, 20)}</span><span><span class="brand-t">${s.brand}</span><span class="brand-s">${s.sub.replace('على واتساب', 'على تيليجرام')}</span></span></a>
-    <a class="pill" href="#price">${s.price} جنيه شهرياً</a>
+    ${na ? '' : `<a class="pill" href="#price">${s.price} جنيه شهرياً</a>`}
   </div>
 </header>
 <main class="wrap" id="top">${s.n === '406' || verified ? '\n  ' + trialBlock : ''}
@@ -304,7 +310,7 @@ ${ldFor(s, T, D)}
     <p>${s.lead}</p>
     ${s.srcNames ? `<p class="src-names" dir="ltr">${s.srcNames}</p>` : ''}
     <div class="stats">${stats}</div>
-    <div class="cta-row" style="margin-top:14px"><a class="btn btn-gold" href="${orderHref}">${orderIc} ${orderLbl}</a></div>${orderNote}
+    ${na ? `<p class="src" style="margin-top:8px">${na}</p>` : `<div class="cta-row" style="margin-top:14px"><a class="btn btn-gold" href="${orderHref}">${orderIc} ${orderLbl}</a></div>${orderNote}`}
   </section>
   ${schedLine}
   ${disclosure}
@@ -320,13 +326,13 @@ ${ldFor(s, T, D)}
     <p class="src">دي رسالة حقيقية من تشغيل النهاردة — بتتغير كل يوم.</p>
     <div class="realmail">${mail406(REAL406)}</div>
   </div>` : ''}
-  ${((s.sample || []).length || LIVEP) ? `<h2 class="h2">هيوصلك إيه <span class="rule"></span> <small>${LIVEP ? 'آخر رسالة فعلية' : s.sampleChip}</small></h2>
+  ${(!na && ((s.sample || []).length || LIVEP)) ? `<h2 class="h2">هيوصلك إيه <span class="rule"></span> <small>${LIVEP ? 'آخر رسالة فعلية' : s.sampleChip}</small></h2>
   <div class="card">
     <div class="msg"><div class="mh">${ic('wa', 15)}<b>${s.sampleHead}</b><span>· ${LIVEP ? LIVEP.when : s.sampleWhen}</span></div>${msgs}</div>
     <p class="src">${LIVEP ? 'دي آخر رسالة وصلت من التشغيل، بتاريخها. الأرقام من المصدر مش مكتوبة بالإيد.' : s.sampleNote}</p>
     ${sampleCaption}
   </div>` : ''}
-  <h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
+  ${na ? '' : `<h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
   <div class="card">${fees}<div class="total"><span>${s.totalL}</span><b>${s.price} جنيه</b></div></div>
   ${s.priceWhy ? `<p class="why">${s.priceWhy}</p>` : ''}
   <h2 class="h2" id="pay">الدفع <span class="rule"></span> <small>${!sellable ? 'لسه مش مفتوح' : verified || s.n === '406' ? 'فودافون كاش' : 'الطلب من البوت على تيليجرام'}</small></h2>
@@ -347,15 +353,15 @@ ${ldFor(s, T, D)}
     <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}">${orderIc} ${orderLbl}</a>` : `${trialBlock}
     <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}">${orderIc} ${orderLbl}</a>
     <p class="src">السعر شهري وبيتجدد كل شهر. تلغي في أي وقت من غير رسوم بأمر /pause من البوت.</p>`}
-  </div>
+  </div>`}
 ${s.n === '406' ? problemHtml + '\n' : ''}  <h2 class="h2">إزاي تبدأ <span class="rule"></span></h2>
   <div class="card"><ol class="steps">${sellable ? steps : closedSteps}</ol></div>
   <div class="warn">${ic('shield', 18)}<span>${s.warn}</span></div>
   ${relBlock(s)}
-  <section class="cta-card">
+  ${na ? '' : `<section class="cta-card">
     <h2>${s.ctaH}</h2><p>${ctaP}</p>
     <div class="cta-row"><a class="btn btn-gold" href="${orderHref}">${orderIc} ${orderLbl}</a><a class="btn btn-ghost" href="#price">${ic('wallet', 18)} السعر والدفع</a></div>
-  </section>
+  </section>`}
   <footer class="foot">${foot.replace('الطلب والدفع على واتساب، ومفيش تطبيق ينزل.', bot ? 'الطلب والتسليم على تيليجرام.' : 'الطلب على واتساب، والتسليم على تيليجرام.')}<div class="disc">${s.disc.replace('إنستاباي أو كاش', 'فودافون كاش').replace('مفيش دفع جوه الصفحة.', 'الدفع بتحويل على المحفظة، والتفعيل بعد المراجعة.')}</div></footer>
 </main>
 ${sellable ? `<div class="sticky"><div class="sticky-in"><span class="p"><small>الاشتراك الشهري</small><b>${s.price} جنيه</b></span><a class="btn btn-gold" href="${orderHref}">${orderIc} ${orderLbl}</a></div></div>` : ''}
@@ -608,6 +614,11 @@ const CLOSED = {
   '155': "الخدمة دي لسه مش مفتوحة للاشتراك: الصفحة بتوعد بعدد صفحات كل كتاب وبتقييمه، والتشغيل الحالي بيطلّع عدد الصفحات لـ9 كتب من 40 وصفر كتاب عليه 50 تقييم. اتقفلت لحد ما التشغيل يقرا الصفحات والتقييمات من مصدر فيهم الاتنين (Open Library بيرجّع عدد الصفحات والتقييم وعدد المصوّتين).",
   '177': "الخدمة دي لسه مش مفتوحة للاشتراك: الصفحة بتوعد بالأسئلة الجديدة اللي مكنتش موجودة الأسبوع اللي فات، والتشغيل الحالي بيطلّع 24 اقتراح وصفر جديد. اتقفلت لحد ما التشغيل يحفظ اقتراحات كل أسبوع ويقارن بيها (Google autocomplete بيرجّع الاقتراحات الحقيقية).",
 };
+/* صفحات مصدرها مش متاح لنا قانونًا: مفيش عرض على الصفحة خالص. */
+const NA_REASON = 'الخدمة دي مش متاحة للاشتراك: بيانات العقارات المعروضة مش متاحة لنا من مصدر مسموح، فمفيش حاجة تتدفع ومفيش اشتراك بيتفتح. الصفحة دي وصف للخدمة وللمين محتاجها، وهنفتح الاشتراك أول ما يبقى عندنا مصدر مسموح.';
+const UNAVAILABLE = {};
+for (const n of ['301','302','304','309','320','321','326','328','329','331','334','342','345','350']) UNAVAILABLE[n] = NA_REASON;
+for (const n of Object.keys(UNAVAILABLE)) LIVE_ROWS.delete(n);
 for (const n of Object.keys(CLOSED)) LIVE_ROWS.delete(n);
 const feedLive = (n) => !isGated(n) || LIVE_ROWS.has(String(n));
 
@@ -791,7 +802,7 @@ const ldFor = (s, T, D) => {
     inLanguage: 'ar',
     provider: { '@type': 'Organization', name: 'mashari3', url: SITE_URL },
     areaServed: { '@type': 'Country', name: 'مصر' },
-    ...(price ? { offers: { '@type': 'Offer', price, priceCurrency: 'EGP', availability: 'https://schema.org/InStock', url } } : {}),
+    ...(price && !UNAVAILABLE[String(s.n)] ? { offers: { '@type': 'Offer', price, priceCurrency: 'EGP', availability: 'https://schema.org/InStock', url } } : {}),
   }, {
     '@type': 'BreadcrumbList',
     itemListElement: [
