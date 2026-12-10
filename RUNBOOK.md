@@ -2,6 +2,16 @@
 
 ورقة تشغيل قصيرة. كل حاجة هنا اتجربت فعلًا، مش مكتوبة من الذاكرة.
 
+### Counting the tracker (per service, exclusions printed)
+
+The tracker counts **services**, not registry rows. Every registry row declares `kind`:
+`service`, `shard` (with `of: "<service>"`, e.g. `018b → 018`) or `test`. Test rows are excluded
+from every count; a shard merges into the service it names, so a service that runs as several
+rows still counts once. `scripts/tracker-gen.mjs <registry.json>` regenerates
+`runnerSnapshot` + `runnerTable` under these rules and writes the exclusion text
+(`excludedNote`, `merged`) into the snapshot, so the File can print what was left out beside
+the number. Never count rows directly; never ship a count without the exclusion line.
+
 ## ⚠ يلغي ويحل محل قاعدة 6 ديسمبر — معيار "الصف المبني" (10 ديسمبر 2026)
 
 **لو قريت في أي مكان تاني (الذاكرة، ملاحظات قديمة) إن الصف مش مبني لأنه محتاج مدخل بشري أو ملف من العميل، ده الكلام القديم وملغي. متوقفش على أساسه.**
