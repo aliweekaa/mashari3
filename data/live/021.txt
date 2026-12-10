@@ -1,9 +1,12 @@
-مراقب تحديثات سياسات المنصات — 2026-12-10 12:01 UTC
+مراقب تحديثات سياسات المنصات — 2026-12-10 13:01 UTC
 
-اتغيرت 1 صفحة من 4:
-- أسئلة Telegram: أول الجديد: «Q: How do I send a request under the TAKE IT DOWN Act?»
+اتغيرت 2 صفحة من 4:
+- سياسة محتوى YouTube: نص اتشال من الصفحة
+  https://www.youtube.com/howyoutubeworks/policies/community-guidelines/
+- أسئلة Telegram: أول الجديد: «If you log out and in again, you will lose all your Secret Chats.»
   https://telegram.org/faq
 
-صفحات رجعت نسخة مختلفة النهاردة واتجاهلت: سياسة محتوى YouTube
+صفحات مش راجعة:
+- سياسة محتوى TikTok: The operation was aborted due to timeout
 
-المصدر: 4 صفحات سياسات رسمية — آخر فحص 2026-12-10 12:01 UTC
+المصدر: 4 صفحات سياسات رسمية — آخر فحص 2026-12-10 13:01 UTC
