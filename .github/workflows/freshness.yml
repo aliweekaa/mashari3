@@ -90,15 +90,20 @@ jobs:
             exit 1
           fi
 
-      - name: افتح تذكرة بالإنذار
+      - name: حدّث تذكرة الإنذار الواحدة
         if: failure()
         run: |
           set -euo pipefail
           today='${{ steps.today.outputs.today }}'
           got='${{ steps.page.outputs.got }}'
-          title="البناء اليومي مالمعش — صفحة 406 مش بتاريخ $today"
+          # عنوان ثابت من غير تاريخ: التذاكر بتتعدّ بنفس الاسم، فالأسبوع اللي فيه
+          # سبع غيبات بيبقى تذكرة واحدة بتتحدّث، مش سبع تذاكر.
+          title="البناء اليومي مالمعش — صفحة 406"
           run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title البناء اليومي مالمعش" --json number --jq '.[0].number // empty')
+          # البحث محلي على قايمة التذاكر، مش بحث نصي على السيرفر: البحث العربي في
+          # جيت هب مش بيلاقي العنوان، وده اللي كان بيعمل تذكرة جديدة كل يوم.
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --limit 300 \
+            --json number,title --jq '[.[] | select(.title | startswith("البناء اليومي مالمعش"))] | sort_by(.number) | last | .number // empty')
           body=$(printf '%s\n' \
             "الحارس فشل في $run_url" \
             "" \
@@ -106,10 +111,19 @@ jobs:
             "- التاريخ اللي على صفحة 406: \`${got:-مفيش}\`" \
             "" \
             "يعني البناء اليومي مالمعش، أو البناء اشتغل على حمولة قديمة." \
-            "الحارس ده بيفحص الموقع الحقيقي ومش بيستنى بناء ينجح عشان ينطق.")
+            "الحارس ده بيفحص الموقع الحقيقي ومش بيستنى بناء ينجح عشان ينطق." \
+            "" \
+            "التذكرة دي بتتحدّث مع كل غيبة، ومابتتفتحش من الأول كل يوم.")
           if [ -n "$existing" ]; then
-            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
-            echo "تم التعليق على التذكرة رقم $existing"
+            state=$(gh issue view "$existing" --repo "$GITHUB_REPOSITORY" --json state --jq .state)
+            if [ "$state" = "CLOSED" ]; then
+              gh issue reopen "$existing" --repo "$GITHUB_REPOSITORY" --comment "$body"
+              echo "تم إعادة فتح التذكرة رقم $existing"
+            else
+              gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
+              echo "تم التعليق على التذكرة رقم $existing"
+            fi
           else
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+            echo "اتفتحت تذكرة واحدة جديدة"
           fi
