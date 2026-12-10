@@ -425,7 +425,7 @@ function renderIndex(site, list, pkgs = []) {
     <span class="pn">مشروع ${p.n}</span>
     <b class="pt">${p.brand || p.name || p.title || p.n}</b>
     <span class="pp">${promiseOf(p)}</span>
-    <span class="prow"><span class="pprice">${p.price || '—'} جنيه شهرياً</span><span class="pgo">افتح الصفحة ←</span></span>
+    <span class="prow"><span class="pprice">${UNAVAILABLE[String(p.n)] ? 'مش متاح للاشتراك' : (p.price || '—') + ' جنيه شهرياً'}</span><span class="pgo">افتح الصفحة ←</span></span>
   </a>`).join('\n');
   return `<!doctype html>
 <html lang="ar" dir="rtl">
