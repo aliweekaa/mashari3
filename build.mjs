@@ -787,7 +787,11 @@ const jesc = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 const relBlock = (s) => {
   const ids = (REL[s.n] || []).filter((id) => byId[id]).slice(0, 6);
   if (!ids.length) return '';
-  const rows = ids.map((id) => `<a class="fee" href="../${id}/"><span class="lbl">${esc(byId[id].name)}</span><span class="val">${esc(byId[id].price)} جنيه</span></a>`).join('');
+  const rows = ids.map((id) => {
+    const na2 = UNAVAILABLE[String(id)];
+    const val = na2 ? 'مش متاح للاشتراك' : esc(byId[id].price) + ' جنيه';
+    return `<a class="fee" href="../${id}/"><span class="lbl">${esc(byId[id].name)}</span><span class="val">${val}</span></a>`;
+  }).join('');
   return `<h2 class="h2">خدمات قريبة <span class="rule"></span> <small>من نفس الشغل</small></h2>\n  <div class="card">${rows}</div>`;
 };
 const ldFor = (s, T, D) => {
