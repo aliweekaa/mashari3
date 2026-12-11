@@ -84,3 +84,19 @@ Verified on 11 Dec 2026: a single PUT returned 201 and the `build` run appeared 
 - 401/403 on the PUT: the token lost `contents: write`, or the wrong secret name was used.
 - 409 on the PUT: the `sha` is stale — re-read the file and retry once in the same tick.
 - No workflow run at all: check that the commit actually landed on `main` and not another branch.
+
+## Deleting the stand-in Worker (do this only after the ops-runner branch is proved)
+
+The Worker `mashari3-daily-dispatch` exists only as a stand-in until the branch above produces a real
+run. When it does, remove the Worker completely:
+
+1. Confirm the branch has produced a real `build` run (`event: push`, `conclusion: success`) and that
+   `p/406` carries that day's date.
+2. Delete the Worker `mashari3-daily-dispatch` in Workers & Pages (or `wrangler delete`).
+3. Verify it is gone: `https://mashari3-daily-dispatch.resttime-pilot.workers.dev/` must stop
+   answering, and `?probe=<url>` with it.
+
+**Do not leave the probe route behind.** The Worker carries a `?probe=<url>` route allowlisted to
+four hosts that fetches them and returns status plus 120 bytes. It was a measuring instrument, not a
+feature, and an allowlisted fetch route on a public endpoint is an open door nobody is watching. It
+must not outlive the Worker in any form, including a copy of `index.js` deployed elsewhere.

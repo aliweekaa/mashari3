@@ -137,10 +137,12 @@ Worker on this account. The ops-runner's 407 and 413 failures are `iTunes search
 limiting from repeated calls, not an egress block, and a different fix (back off, cache, spread the
 calls).
 
-What this changes:
-- No row moves into a "worker-blocked" category on this evidence. The 15 real-estate radars stay
-  where they are: Inside Airbnb is 403 from every egress, and the only thing that answered is the
-  Airbnb search HTML page, which is scraping a site whose terms do not allow it.
-- If the sibling has a specific URL that fails from the Worker but works elsewhere, the test above is
-  the method: same URL, both egresses, record both statuses. A 429 is a rate limit and should be
-  reported as one.
+**There is no "worker-blocked" category. It is dead, not empty.** No row belongs in it, and it must
+not be created later to hold something that has not been tested: the split is 4 wireable, 1 with no
+source, and 169 that need Ali or money. The 15 real-estate radars stay in that 169 — Inside Airbnb is
+403 from every egress, and the only thing that answered is the Airbnb search HTML page, which is
+scraping a site whose terms do not allow it.
+
+The method survives the finding and is a rule from now on: when a source is suspected of refusing us,
+fetch the **same URL from both egresses** and record both statuses side by side, and report a 429 as
+a rate limit rather than a block. A claim that a source blocks us needs that table before it counts.
