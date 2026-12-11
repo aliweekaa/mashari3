@@ -12,9 +12,11 @@ BUILT=$(grep -o 'وظائف عن بعد — 20[0-9-]*' p/406/index.html | head -
 [ "$BUILT" = "$TODAY" ] || { echo "RED: built p/406 is $BUILT, expected $TODAY (payload not updated yet?)"; exit 1; }
 if [ -n "$(git status --porcelain)" ]; then
   [ -s "$TOK" ] || { echo "RED: built $BUILT but changes need a push and no token file at $TOK"; exit 1; }
-  CHG=$(git status --porcelain | grep -vc 'p/406/index.html')
-  [ "$CHG" = 0 ] || { echo "RED: build changed files besides p/406: $(git status --porcelain | tr '\n' ' ')"; exit 1; }
-  git add p/406/index.html && git -c user.email=agent@instinct.local -c user.name="Instinct agent" commit -q -m "p/406: built output for $TODAY (daily.sh)"
+  # A build legitimately refreshes each row's own live text (data/live/<row>.txt) and that row's
+  # page. Anything else changing means the build touched something it should not, and that is RED.
+  BAD=$(git status --porcelain | awk '{print $2}' | grep -Ev '^(data/live/[0-9]+b?\.txt|p/[0-9]+/index\.html)$' | tr '\n' ' ')
+  [ -z "$BAD" ] || { echo "RED: build changed files outside row live text and row pages: $BAD"; exit 1; }
+  git add -A data/live p && git -c user.email=agent@instinct.local -c user.name="Instinct agent" commit -q -m "daily build $TODAY: pages and live text (daily.sh)"
   git -c credential.helper="!f() { echo username=x-access-token; echo password=\$(cat $TOK); }; f" push -q origin HEAD:main || { echo "RED: push failed"; exit 1; }
   echo "pushed $(git rev-parse --short HEAD)"; sleep 90
 else echo "repo already current for $TODAY, nothing to push"; fi
