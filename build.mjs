@@ -1,4 +1,5 @@
 import { writeFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -855,6 +856,18 @@ function honest(p) {
 }
 
 let written = 0;
+/* lastmod حقيقي: بنحفظ هاش الـ HTML وتاريخ آخر تغيير فعلي في المحتوى.
+   لو الصفحة طلعت بنفس المحتوى، تاريخها القديم بيفضل زي ما هو — مش تاريخ البناء. */
+const LASTMOD_FILE = join(ROOT, 'data', 'page-lastmod.json');
+let LASTMOD = {};
+try { LASTMOD = JSON.parse(readFileSync(LASTMOD_FILE, 'utf8')); } catch {}
+const CAIRO_TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
+let lastmodChanged = 0;
+const rememberPage = (id, html) => {
+  const hash = createHash('sha1').update(html).digest('hex');
+  const prev = LASTMOD[id];
+  if (!prev || prev.hash !== hash) { LASTMOD[id] = { hash, date: CAIRO_TODAY }; lastmodChanged += 1; }
+};
 for (const raw of projects) {
   const p = honest(fill(raw));
   if (!p.n) continue;
@@ -862,6 +875,7 @@ for (const raw of projects) {
   mkdirSync(dir, { recursive: true });
   const html = render(p);
   writeFileSync(join(dir, 'index.html'), html, 'utf8');
+  rememberPage(String(p.n), html);
   written += 1;
   console.log(p.n, Buffer.byteLength(html), 'bytes');
 }
@@ -914,13 +928,21 @@ ${pkgSellable ? `<div class="sticky"><div class="sticky-in"><span class="p"><sma
    at the host root. Submit sitemap.xml directly in Search Console. */
 const indexHtml = renderIndex(site, projects, pkgs);
 writeFileSync(join(ROOT, 'index.html'), indexHtml, 'utf8');
+rememberPage('index', indexHtml);
 const crawlUrls = [SITE_URL, ...projects.filter(p => p.n).map(p => `${SITE_URL}p/${p.n}/`)];
 if (new Set(crawlUrls).size !== crawlUrls.length) throw new Error('Duplicate sitemap URL');
+const lastmodFor = (url) => {
+  const id = url === SITE_URL ? 'index' : (url.match(/\/p\/([0-9]{3})\/$/) || [])[1];
+  const rec = id ? LASTMOD[id] : null;
+  return rec && rec.date ? `<lastmod>${esc(rec.date)}</lastmod>` : '';
+};
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
   + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-  + crawlUrls.map(url => `  <url><loc>${esc(url)}</loc></url>`).join('\n')
+  + crawlUrls.map(url => `  <url><loc>${esc(url)}</loc>${lastmodFor(url)}</url>`).join('\n')
   + '\n</urlset>\n';
 writeFileSync(join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
+writeFileSync(LASTMOD_FILE, JSON.stringify(Object.fromEntries(Object.keys(LASTMOD).sort().map((k) => [k, LASTMOD[k]])), null, 1) + '\n', 'utf8');
+console.log('lastmod: pages changed this build', lastmodChanged, 'of', written);
 /* Second entry for Search Console: an index that points at sitemap.xml (diagnostic, same URLs). */
 writeFileSync(join(ROOT, 'sitemap-index.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>' + esc(SITE_URL + 'sitemap.xml') + '</loc></sitemap>\n</sitemapindex>\n', 'utf8');
 writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`, 'utf8');
