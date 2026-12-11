@@ -2,7 +2,10 @@ import { writeFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const SITE_URL = 'https://aliweekaa.github.io/mashari3/';
+/* عنوان الموقع اللي بيتكتب في canonical و og:url والـ sitemap والـ robots.
+   الافتراضي هو GitHub Pages. نشر تاني (Cloudflare Pages مثلًا) بيبني بنفس الكود
+   وعنوان مختلف من غير ما يتغيّر أي محتوى: SITE_URL=https://mashari3.pages.dev/ node build.mjs */
+const SITE_URL = process.env.SITE_URL || 'https://aliweekaa.github.io/mashari3/';
 
 /* ---------------- shared look: waraak tokens ---------------- */
 
