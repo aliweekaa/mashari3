@@ -1,0 +1,80 @@
+# Sources for the 32 public-data rows
+
+What this is: the wiring spec for the rows that were stopped only because nobody had connected a
+public source. The Worker owner wires from this sheet; nothing here needs Ali.
+
+Two rules every row below obeys, and the sibling must keep:
+
+1. **Declare a bound.** If a figure exceeds the ceiling for its own metric, the row refuses to print
+   it and says why. A row with no bound does not ship.
+2. **Generate sentences from the data.** A line that can only be true when a category is non-empty
+   is printed from that category, never written beside it. An empty bucket says it is empty.
+
+## A. Verified sources (probed live on 11 Dec 2026)
+
+### 267 — رادار الوظائف عن بعد
+- **Sources, all answering 200:** `https://remoteok.com/api` (JSON array; element 0 is a legal
+  notice, skip it), `https://remotive.com/api/remote-jobs?limit=200` (`jobs[]`),
+  `https://www.arbeitnow.com/api/job-board-api` (`data[]`).
+- **Parse:** take `position`/`title`, `company_name`/`company`, `tags[]`, `salary_min`/`salary_max`
+  (RemoteOK) or the salary string in `job.types` (Remotive). Normalise city/country from
+  `candidate_required_location` (Remotive) and `location` (RemoteOK).
+- **Bound:** `ads_per_run` ≤ 2000. If a run returns more, refuse and report the source.
+- **Good output:** count of ads, how many state a salary, how many are open to Egypt/Arabic
+  speakers, top 5 tags, and one line per ad with its link. Never a salary the source did not state.
+
+### 228 — رصد الشركات اللي بدأت تعلن
+- **Sources:** `https://www.arbeitnow.com/api/job-board-api` and `https://remoteok.com/api`.
+- **Parse:** company name per ad; keep a 30-day set of companies seen; a company whose earliest
+  ad falls in the current window is "new".
+- **Bound:** `new_companies` ≤ `total_companies`.
+- **Good output:** the new companies by name with the role they posted and the date, plus the count
+  of companies that were already posting.
+
+### 251 — رادار مشاريع العمل الحر
+- **Source:** `https://hn.algolia.com/api/v1/search?query=%22SEEKING%20FREELANCER%22&tags=comment&hitsPerPage=100`
+  (200). Freelance gigs are posted as comments in the monthly "Freelancer? Seeking freelancer?"
+  thread.
+- **Parse:** comment text, author, `created_at`; keep comments whose text starts with
+  `SEEKING FREELANCER`; pull the stack keywords from the first line.
+- **Bound:** `gigs_per_run` ≤ 500.
+- **Good output:** the gigs posted since the last run, each with its stack, budget if the poster
+  stated one, and the comment permalink.
+
+### 253 — متتبع المناقصات
+- **Source:** `https://search.worldbank.org/api/v2/projects?format=json&rows=100&fl=id,project_name,countryname,totalamt,boardapprovaldate,status`
+  (200; 22,729 projects in total).
+- **Parse:** `projects` is an object keyed by id; take `project_name`, `countryname`, `totalamt`
+  (string, may be empty), `boardapprovaldate`.
+- **Bound:** `contract_amount_usd` ≤ 1,000,000,000. Anything above is refused with the raw value
+  shown, because a wrong zero is the most likely defect in this field.
+- **Good output:** new approvals since the last run, country, amount where stated, and a line for
+  projects with no amount instead of treating them as zero.
+
+### 260 / 298 — الفرص عالية القيمة / الفرص عالية الميزانية
+- **Source:** same World Bank endpoint as 253.
+- **Parse:** filter `totalamt` ≥ 10,000,000 USD, sort descending.
+- **Bound:** same 1e9 ceiling as 253, plus `opportunities ≤ rows returned`.
+- **Good output:** the top N by amount with country and date, and the count of projects whose amount
+  was not stated (they cannot be ranked and must not be silently dropped).
+
+## B. Rows still without a verified public source (27)
+
+These were counted as public-source rows in the 10 Dec audit. Probed today, no source answered, so
+they are **not** ready to wire and must not be marked public by assumption:
+
+| Rows | What they promise | What is missing |
+|---|---|---|
+| 213 | digital-presence gaps for local companies | needs a company list to check; that list is Ali's, so this row belongs with the 174, not here |
+| 216 | repeated competitor complaints | review platforms need an API key or a paid plan |
+| 221, 271 | competitor offers and prices | public pricing pages only; per-site scraping, no feed, and the shops block bots |
+| 232, 294 | demand seasonality and peak seasons | Google Trends has no free API; would need a paid or scraped source |
+| 246 | RFPs published on platforms | each platform is behind a login |
+| 264 | platform commissions and policies | public policy pages exist but change without notice; needs a per-platform fetcher |
+| 282 | service requests on marketplaces | marketplaces are behind a login |
+| 287 | companies repeating the same request | derived from 282, so blocked with it |
+| 301, 302, 304, 309, 320, 321, 323, 326, 328, 329, 331, 334, 342, 345, 350 | real-estate radars (15 rows) | Inside Airbnb answered 403 today; the other listing sites have no open feed. These 15 are the same rows the site marks UNAVAILABLE |
+
+Consequence for the count: of the 32, **5 rows are ready to wire today** (267, 228, 251, 253, and
+260/298 counted as one family of two), and **27 have no verified public source**. The honest split is
+therefore 5 public-source, 27 that need Ali or a paid source, not 32 and 148.
