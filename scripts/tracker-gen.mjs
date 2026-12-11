@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const src = process.argv[2] || '/tmp/reg.json';
+const pagesDir = process.argv[3] || '/tmp/daily';   // built output: the only place that says what a visitor sees
 const reg = JSON.parse(readFileSync(src, 'utf8'));
 const rows = reg.table || [];
 
@@ -28,16 +29,31 @@ for (const r of rows) {
 }
 const list = [...services.values()];
 
-const build = readFileSync('/tmp/m3q/build.mjs', 'utf8');
+const build = readFileSync(pagesDir + '/build.mjs', 'utf8');
 const block = build.split('const CLOSED = {')[1].split('\n};')[0];
 const closed = {};
 for (const m of block.matchAll(/'(\d{3})':\s*"([^"]*)"/g)) closed[m[1]] = m[2];
+
+/* A page that shows the offer is a page a visitor can act on. The registry says the run
+   succeeded; the built HTML says whether the page shows the offer or a closure notice.
+   The freshness guard closes a page whose stored message is not from the current cycle, and
+   that closure is invisible in the registry — so the page count is read from the page. */
+const CTA = 'ابدأ من البوت على تيليجرام';
+const GUARD = 'الخدمة دي لسه مش مفتوحة للاشتراك';
+const pageState = (n) => {
+  let t = '';
+  try { t = readFileSync(pagesDir + '/p/' + n + '/index.html', 'utf8'); } catch { return 'missing'; }
+  if (t.includes(CTA)) return 'cta';
+  if (t.includes(GUARD)) return 'guard';
+  return 'closed';
+};
 
 const out = list.map((x) => ({
   n: x.n, name: x.name, status: x.status, reason: x.reason || '', every: x.every || 0,
   lastRun: x.lastRun || null, lastOk: x.lastOk === true, firstOk: x.firstOk || null,
   thin: !!x.thin, lastError: x.lastError || '',
   heldClosed: !!closed[x.n], closedReason: closed[x.n] || '',
+  page: x.lastOk ? pageState(x.n) : 'not-ok',
 })).sort((a, b) => a.n.localeCompare(b.n));
 
 const ok = out.filter((r) => r.lastOk);
@@ -53,15 +69,18 @@ const snap = {
   thin: out.filter((r) => r.thin).length,
   stopped_approval: out.filter((r) => r.status === 'stopped_approval').length,
   heldClosed: ok.filter((r) => r.heldClosed).length,
-  sellable: ok.filter((r) => !r.heldClosed).length,
-  displayOffer: ok.filter((r) => !r.heldClosed).length,
+  sellable: ok.filter((r) => r.page === 'cta').length,
+  displayOffer: ok.filter((r) => r.page === 'cta').length,
+  guardClosed: ok.filter((r) => r.page === 'guard' && !r.heldClosed).length,
+  pageMissing: ok.filter((r) => r.page === 'missing').length,
+  displayOfferBasis: 'متقاس من صفحة الخدمة اللي اتبنت: فيها زرار الشراء ولا لأ — مش من سجل التشغيل',
   purchasable: 0,
   purchasableBasis: 'الدفع تحويل فودافون كاش والتفعيل بعد مراجعة بإيد علي — مفيش صفحة بتكمل شراء لوحدها (مراجعة 10 ديسمبر 2026)',
   excluded: excluded.length,
   excludedNote: excluded.length ? `استُثنى ${excluded.length} صف اختبار (${excluded.map((r) => r.n).join('، ')})` : '',
   merged: shards.length ? `اتضم ${shards.length} صف شق لخدمته (${shards.map((r) => r.n + '→' + r.of).join('، ')})` : '',
 };
-const typ = ' as { fetchedAt: string; source: string; rows: number; running: number; ok: number; failed: number; needs_source: number; stopped_approval: number; thin: number; heldClosed: number; sellable: number; displayOffer: number; purchasable: number; purchasableBasis: string; excluded: number; excludedNote: string; merged: string };';
+const typ = ' as { fetchedAt: string; source: string; rows: number; running: number; ok: number; failed: number; needs_source: number; stopped_approval: number; thin: number; heldClosed: number; sellable: number; displayOffer: number; guardClosed: number; pageMissing: number; displayOfferBasis: string; purchasable: number; purchasableBasis: string; excluded: number; excludedNote: string; merged: string };';
 
 let f = readFileSync('src/runner.ts', 'utf8').split('\n');
 for (let i = 0; i < f.length; i++) if (f[i].startsWith('export const runnerSnapshot')) {

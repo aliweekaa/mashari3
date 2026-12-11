@@ -12,6 +12,15 @@ rows still counts once. `scripts/tracker-gen.mjs <registry.json>` regenerates
 (`excludedNote`, `merged`) into the snapshot, so the File can print what was left out beside
 the number. Never count rows directly; never ship a count without the exclusion line.
 
+**The offer count is read from the built page, not from the registry.** A page can be closed by
+two different mechanisms: the CLOSED list in `build.mjs` (closed on purpose) and the freshness
+guard (the stored message is not from the current cycle, so the page refuses to show numbers).
+The registry sees neither. `node scripts/tracker-gen.mjs <registry.json> <built-repo-dir>` reads
+each ok service's built `p/<n>/index.html` and records `page`: `cta` (shows the buy button),
+`guard` (closed pending today's message) or `closed`. `displayOffer` is the `cta` count and must
+equal ok − heldClosed − guardClosed. Counting ok-and-not-CLOSED as "pages showing the offer"
+overstated it by 35 on 11 Dec 2026 (82 claimed, 47 real).
+
 ## ⚠ يلغي ويحل محل قاعدة 6 ديسمبر — معيار "الصف المبني" (10 ديسمبر 2026)
 
 **لو قريت في أي مكان تاني (الذاكرة، ملاحظات قديمة) إن الصف مش مبني لأنه محتاج مدخل بشري أو ملف من العميل، ده الكلام القديم وملغي. متوقفش على أساسه.**
