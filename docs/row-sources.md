@@ -78,3 +78,26 @@ they are **not** ready to wire and must not be marked public by assumption:
 Consequence for the count: of the 32, **5 rows are ready to wire today** (267, 228, 251, 253, and
 260/298 counted as one family of two), and **27 have no verified public source**. The honest split is
 therefore 5 public-source, 27 that need Ali or a paid source, not 32 and 148.
+
+## Corrections after running them (11 Dec, later the same day)
+
+The first version of this sheet had three defects that only showed up when each row was actually run.
+They are fixed here; the sibling should wire from this section, not from the text above.
+
+- **253 / 260 / 298: `totalamt` is a comma string.** `float('200,000,000')` throws, the old code
+  swallowed it and reported zero amounts for all 100 projects — a silent, plausible-looking empty
+  result. Strip the commas before parsing.
+- **253: the 1e9 ceiling was too tight.** The World Bank's own top project in one page is
+  $3,429,890,000 (Ukraine reconstruction). Raise the ceiling to 100,000,000,000 — that still catches
+  a misplaced zero — and flag anything above 1e9 as "large, confirm before sending" rather than
+  refusing it.
+- **251: the HN source does not deliver this row.** The December 2026 "Freelancer? Seeking
+  freelancer?" thread has 20 comments and **none** begins "SEEKING FREELANCER" — they are all
+  "SEEKING WORK", i.e. people offering, not hiring. A 30-day filter returns zero. Until a different
+  source is found, 251 is not wireable and belongs back with the rows that need Ali or money.
+
+Verified live: 267 returns 413 ads across RemoteOK/Remotive/Arbeitnow, 31 with a stated salary (8%),
+7 open to Egypt/MENA, top tags sales 39 / marketing 27 / programming 21. 228 sees 233 companies, 169
+of them with a single ad — but "one ad" is a weak proxy for "just started advertising"; it needs a
+stored history before it is worth shipping. 253/260/298 work after the comma fix, with 1 project of
+100 above 1e9.
