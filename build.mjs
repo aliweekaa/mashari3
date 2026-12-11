@@ -311,6 +311,7 @@ ${ldFor(s, T, D)}
 <main class="wrap" id="top">${s.n === '406' || verified ? '\n  ' + trialBlock : ''}
   <section class="hero">
     <span class="kicker">${ic('spark', 13)} ${s.kicker}</span>
+    ${hubOf(s.n) ? `<a class="hubup" href="../../g/${hubOf(s.n).id}/" style="display:inline-flex;align-items:center;gap:6px;font-size:.72rem;color:#5B6478;margin:0 0 10px">${ic('layers', 13)} المجموعة: ${hubOf(s.n).name}</a>` : ''}
     <h1>${s.h1}</h1>
     <p>${s.lead}</p>
     ${s.srcNames ? `<p class="src-names" dir="ltr">${s.srcNames}</p>` : ''}
@@ -418,19 +419,40 @@ html.js .search-count{display:block}
 `;
 
 function promiseOf(p) {
-  const d = String(p.desc || p.lead || '').trim();
-  return d.replace(/\s*[\d,.]+\s*جنيه[^.]*\.?\s*$/, '').trim();
+  let d = String(p.desc || p.lead || '').trim();
+  /* «بتوصلك رسالة واحدة:» بداية متكررة في كل وصف، ومش هي الفرق بين خدمة وخدمة.
+     بتتشال عشان الكارت يبدأ باللي بيميز الخدمة نفسها. */
+  d = d.replace(/^\s*(?:بتوصلك|بيوصلك|بتوصل)\s+رسالة\s+واحدة\s*[:：]\s*/, '');
+  d = d.replace(/^\s*رسالة\s+واحدة\s*[:：]\s*/, '');
+  d = d.replace(/\s*[\d,.]+\s*جنيه[^.]*\.?\s*$/, '').trim();
+  return d;
 }
 
 function renderIndex(site, list, pkgs = []) {
   const wa = 'https://t.me/mashari3na_bot';
   const items = list.filter((p) => p && p.n).slice().sort((a, b) => String(a.n).localeCompare(String(b.n)));
-  const cards = items.map((p) => `  <a class="pcard" href="p/${p.n}/">
+  const hubCards = HUBS.map((h) => {
+    const grp = items.filter((p) => Number(p.n) >= h.a && Number(p.n) <= h.b);
+    const open = grp.filter((p) => !UNAVAILABLE[String(p.n)]).length;
+    return `  <a class="pcard hb" href="g/${h.id}/">
+    <span class="pn">${grp.length} خدمة</span>
+    <b class="pt">${h.name}</b>
+    <span class="pp">${h.lead}</span>
+    <span class="prow"><span class="pprice">${open} متاح للاشتراك</span><span class="pgo">افتح المجموعة ←</span></span>
+  </a>`;
+  }).join('\n');
+  const byN = new Map(items.map((p) => [String(p.n), p]));
+  const featIds = [...GUARD.publish.keys()].filter((n) => byN.has(String(n))).slice(0, 6);
+  const featCards = featIds.map((n) => {
+    const p = byN.get(String(n));
+    return `  <a class="pcard" href="p/${p.n}/">
     <span class="pn">مشروع ${p.n}</span>
     <b class="pt">${p.brand || p.name || p.title || p.n}</b>
     <span class="pp">${promiseOf(p)}</span>
-    <span class="prow"><span class="pprice">${UNAVAILABLE[String(p.n)] ? 'مش متاح للاشتراك' : (p.price || '—') + ' جنيه شهرياً'}</span><span class="pgo">افتح الصفحة ←</span></span>
-  </a>`).join('\n');
+    <span class="prow"><span class="pprice">${(p.price || '—') + ' جنيه شهرياً'}</span><span class="pgo">افتح الصفحة ←</span></span>
+  </a>`;
+  }).join('\n');
+  const cards = hubCards;
   return `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -453,7 +475,7 @@ function renderIndex(site, list, pkgs = []) {
   </div>
 </header>
 <main class="cat">
-  <div class="searchbar"><div class="in"><input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث باسم الخدمة أو اللي بتعمله…" aria-label="ابحث في الخدمات"><button class="clr" id="clr" type="button">مسح</button></div></div>
+  <div class="searchbar"><div class="in"><input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث في المجموعات…" aria-label="ابحث في المجموعات"><button class="clr" id="clr" type="button">مسح</button></div></div>
   <p class="search-count" id="cnt">${items.length} خدمة</p>
   <p class="empty" id="empty">مفيش خدمة بالاسم ده. جرّب كلمة أقصر، أو افتح البوت على تيليجرام وقلنا شغلك وإحنا نرشّح لك.</p>
   <section class="catcta">
@@ -465,10 +487,11 @@ function renderIndex(site, list, pkgs = []) {
     <b class="pt">${k.title}</b>
     <span class="pp">كل خدمات القطاع في رسالة طلب واحدة. لو اشتريتها لوحدها: ${k.sum.toLocaleString('en-US')} جنيه في الشهر.</span>
     <span class="prow"><span class="pprice">${k.price.toLocaleString('en-US')} جنيه شهرياً</span><span class="pgo">وفّرت ${k.saving.toLocaleString('en-US')} ←</span></span>
-  </a>`).join('\n')}</div></div><h2 class="sec">الخدمات منفردة</h2>` : ''}
+  </a>`).join('\n')}</div></div><h2 class="sec">المجموعات</h2>` : '<h2 class="sec">المجموعات</h2>'}
   <div class="grid">
 ${cards}
   </div>
+  ${featCards ? `<h2 class="sec">خدمات شغّالة النهاردة</h2>\n  <p class="cat-foot" style="margin:0 0 10px">الصفحات دي عندها رسالة حقيقية بتاريخ النهاردة. الباقي موصوف ومش بيشتغل لسه.</p>\n  <div class="grid">\n${featCards}\n  </div>` : ''}
   <section class="catcta end">
     <div><b>مش لاقي اللي بتدور عليه؟</b><span>افتح البوت على تيليجرام ووصف شغلك، ونقولك لو فيه خدمة مناسبة.</span></div>
     <a class="btn btn-gold" href="${wa}">${ic('tg', 18)} ابدأ من البوت على تيليجرام</a>
@@ -624,6 +647,42 @@ const NA_REASON = 'الخدمة دي لسه مش مفتوحة للاشتراك: 
 const UNAVAILABLE = {};
 for (const n of ['301','302','304','309','320','321','326','328','329','331','334','342','345','350']) UNAVAILABLE[n] = NA_REASON;
 for (const n of Object.keys(UNAVAILABLE)) LIVE_ROWS.delete(n);
+
+/* المجموعات العشر: كل مجموعة 50 خدمة تقريبًا، وكل واحدة ليها صفحة فهرس حقيقية.
+   التقسيم من ترتيب الكتالوج نفسه (شرائح متصلة)، مش من كلمات في العنوان. */
+const HUBS = [
+  { id: 'ops', name: 'إدارة الفريق والعمليات الداخلية', a: 2, b: 50,
+    lead: 'الخدمات دي بتشتغل على المكتب نفسه: مين حاضر، مين متأخر، مين استحق إيه، وإيه اللي مستني حد يرد عليه.',
+    who: 'لمين: لصاحب وكالة أو فريق من 5 لـ50 واحد، اللي بيقضي يومه بيسأل «فين الملف ده وصل» و«مين المسؤول».' },
+  { id: 'store', name: 'تشغيل متجر إلكتروني', a: 51, b: 100,
+    lead: 'كل اللي بيحصل بعد ما تفتح المتجر: المخزون، التسعير، الشحن، المرتجعات، والمراجعات اللي بتوصل بعد البيع.',
+    who: 'لمين: لصاحب متجر إلكتروني أو شخص بيديره لوحده، وبيمسك كل ده بجداول وبالملاحظات.' },
+  { id: 'compare', name: 'مقارنات وعروض قبل الشراء', a: 101, b: 150,
+    lead: 'صفحات بتقارن قبل ما تدفع: أجهزة، برامج، بطاقات، اشتراكات، وباقات إنترنت. الأرخص مش دايمًا أحسن، والفرق بيبان بالأرقام.',
+    who: 'لمين: لأي حد بيقارن كذا بديل قبل ما يشتري، وبيلف عشر صفحات عشان يعرف الفرق الحقيقي.' },
+  { id: 'news', name: 'نشرات ومحتوى دوري', a: 151, b: 200,
+    lead: 'نشرات بريدية وموجزات بتوصل في ميعاد ثابت، وأدوات بتحول المحتوى الطويل لمنشورات قصيرة.',
+    who: 'لمين: لصانع محتوى أو مسوق محتاج يطلع محتوى كل أسبوع من غير ما يبدأ من صفحة فاضية.' },
+  { id: 'b2b', name: 'عملاء الشركات والمبيعات', a: 201, b: 250,
+    lead: 'شغل البيع للشركات: قوائم شركات مستهدفة، متابعة، عروض أسعار، شراكات، وتجديد عقود.',
+    who: 'لمين: لفريق مبيعات صغير أو شخص بيدور على عملاء شركات، ومش عنده وقت يبني القوايم بإيده.' },
+  { id: 'freelance', name: 'العمل الحر وإدارة المشاريع', a: 251, b: 300,
+    lead: 'شغل المستقل من أول عرض السعر لحد التسليم: متابعة المشاريع، حساب التسعير، والعميل اللي بيرجع تاني.',
+    who: 'لمين: لمستقل أو فريلانسر بيمسك أكتر من مشروع في نفس الوقت.' },
+  { id: 'realestate', name: 'العقارات', a: 301, b: 350,
+    lead: 'بيع وإيجار وتمويل وصيانة ومقارنة مناطق — من الإعلان لحد مستندات البيع. ده أكبر مجال في الكتالوج، ومعظم خدماته محتاجة مصدر بيانات مسموح لسه مش متاح.',
+    who: 'لمين: لوسيط أو مستثمر أو أسرة بتدور على سكن، وبتقارن أسعار المناطق قبل أي قرار.' },
+  { id: 'markets', name: 'الأسواق والتمويل الشخصي', a: 351, b: 400,
+    lead: 'أسواق وعملات وسلع وتداول وميزانية شخصية: اللي بيتحرك النهاردة، واللي بيفرق في فلوسك آخر الشهر.',
+    who: 'لمين: لمستثمر فرد أو حد بيدير ميزانية بيت، وعايز يتابع الأسواق من غير ما يفضل فاتح الشاشة.' },
+  { id: 'data', name: 'قواعد بيانات وأدلة قطاعية', a: 401, b: 450,
+    lead: 'قواعد بيانات ومجمعات: شركات، وظائف، عيادات، مدارس، موردين، فعاليات. اللي بتشتريه هنا هو القاعدة نفسها، مش تحليل عليها.',
+    who: 'لمين: لأي حد بيبني قايمة ويحتاجها كاملة قبل ما يبدأ شغل، مش عيّنة.' },
+  { id: 'travel', name: 'السفر', a: 451, b: 500,
+    lead: 'تخطيط رحلات من أول الفكرة لحد العودة: تأشيرات، فنادق، طيران، تأمين سفر، وأدلة وجهات.',
+    who: 'لمين: لمسافر بيخطط لوحده، أو حد بيسافر كتير وعايز يوفّر وقت البحث.' },
+];
+const hubOf = (n) => HUBS.find((h) => Number(n) >= h.a && Number(n) <= h.b) || null;
 for (const n of Object.keys(CLOSED)) LIVE_ROWS.delete(n);
 const feedLive = (n) => !isGated(n) || LIVE_ROWS.has(String(n));
 
@@ -855,6 +914,86 @@ function honest(p) {
   };
 }
 
+function renderHub(h, list, running = new Set()) {
+  const grp = list.filter((p) => p.n && Number(p.n) >= h.a && Number(p.n) <= h.b)
+    .sort((a, b) => String(a.n).localeCompare(String(b.n)));
+  const open = grp.filter((p) => !UNAVAILABLE[String(p.n)]).length;
+  const liveNow = grp.filter((p) => running.has(String(p.n))).length;
+  const card = (p) => {
+    const na = UNAVAILABLE[String(p.n)];
+    return `  <a class="pcard hcard" href="../../p/${p.n}/">
+    <b class="pt">${esc(p.brand || p.name || p.n)}</b>
+    <span class="pp">${esc(promiseOf(p))}</span>
+    <span class="prow"><span class="pprice">${na ? 'مش متاح للاشتراك' : esc(p.price || '—') + ' جنيه'}</span><span class="pgo">${running.has(String(p.n)) ? 'شغّالة النهاردة' : 'لسه مش شغّالة'} ←</span></span>
+  </a>`;
+  };
+  const liveCards = grp.filter((p) => running.has(String(p.n))).map(card).join('\n');
+  const restCards = grp.filter((p) => !running.has(String(p.n))).map(card).join('\n');
+  const sibs = HUBS.filter((x) => x.id !== h.id).map((x) => {
+    const n = list.filter((p) => p.n && Number(p.n) >= x.a && Number(p.n) <= x.b).length;
+    return `  <a class="fee" href="../${x.id}/"><span class="lbl">${x.name}</span><span class="val">${n} خدمة</span></a>`;
+  }).join('\n');
+  const url = `${SITE_URL}g/${h.id}/`;
+  return `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1B3A">
+<title>${esc(h.name)} — ${grp.length} خدمة | mashari3</title>
+<meta name="description" content="${esc(h.lead)}">
+<link rel="canonical" href="${url}">
+<meta name="robots" content="index,follow">
+<style>${CSS}${IDXCSS}
+.hcard{padding:10px 12px;gap:2px}
+.hcard .pt{font-size:.92rem;line-height:1.35}
+.hcard .pp{font-size:.78rem;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hcard .prow{margin-top:4px}
+.hcard .pprice{font-size:.72rem;padding:2px 8px}
+.hcard .pgo{font-size:.7rem}
+.hsteps{display:grid;gap:10px;margin:0 0 6px}
+.hsteps div{background:#F7F9FC;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.82rem;line-height:1.7}
+.hsteps b{display:block;color:var(--navy);font-size:.86rem;margin-bottom:2px}
+</style>
+</head>
+<body>
+<header class="cat-head">
+  <div class="wrap2">
+    <a class="cat-seal" href="../../" style="text-decoration:none">${ic('spark', 22)}</a>
+    <h1>${esc(h.name)}</h1>
+    <p>${esc(h.lead)}</p>
+    <p style="opacity:.85">${esc(h.who)}</p>
+    <span class="cat-count">${grp.length} خدمة · ${liveNow} شغّالة النهاردة</span>
+  </div>
+</header>
+<main class="cat">
+  <h2 class="sec">إزاي بتشتغل</h2>
+  <div class="hsteps">
+    <div><b>تفتح المحادثة على تيليجرام</b>تقول لنا شغلك وإيه اللي بيعطّلك، وبنقولك الخدمة المناسبة من المجموعة دي وسعرها.</div>
+    <div><b>مفيش حاجة تبعتها</b>الخدمات اللي في المجموعة دي بتشتغل من السوق مباشرة، إلا اللي مكتوب عليها إنها محتاجة بياناتك.</div>
+    <div><b>تستلم رسالة واحدة في ميعادها</b>الأرقام من المصدر مش مكتوبة بالإيد، والرسالة بتيجي على تيليجرام في الموعد المكتوب على صفحة الخدمة.</div>
+  </div>
+  <h2 class="sec">شغّالة النهاردة</h2>
+  <p class="cat-foot" style="margin:0 0 10px">${liveNow ? 'الخدمات دي طلّعت رسالة حقيقية بتاريخ النهاردة. تقدر تطلبها من صفحتها.' : 'مفيش خدمة في المجموعة دي شغّالة النهاردة.'}</p>
+  <div class="grid">
+${liveCards}
+  </div>
+  ${restCards ? `<h2 class="sec">موصوفة ولسه مش شغّالة</h2>
+  <p class="cat-foot" style="margin:0 0 10px">الخدمات دي مكتوبة وموصوفة، لكن التشغيل بتاعها مش طلّع رسالة لسه، فمش متاح اشتراك فيها. صفحة كل واحدة بتقول كده بنفسه.</p>
+  <div class="grid">
+${restCards}
+  </div>` : ''}
+  <h2 class="sec">باقي المجموعات</h2>
+  <div class="card">
+${sibs}
+  </div>
+  <p class="cat-foot"><a href="../../">كل المجموعات</a> · الأسعار شهرية بالجنيه المصري. الطلب من البوت على تيليجرام.</p>
+</main>
+</body>
+</html>
+`;
+}
+
 let written = 0;
 /* lastmod حقيقي: بنحفظ هاش الـ HTML وتاريخ آخر تغيير فعلي في المحتوى.
    لو الصفحة طلعت بنفس المحتوى، تاريخها القديم بيفضل زي ما هو — مش تاريخ البناء. */
@@ -880,6 +1019,14 @@ for (const raw of projects) {
   console.log(p.n, Buffer.byteLength(html), 'bytes');
 }
 console.log('pages written:', written);
+for (const h of HUBS) {
+  const dir = join(ROOT, 'g', h.id);
+  mkdirSync(dir, { recursive: true });
+  const html = renderHub(h, projects, new Set([...GUARD.publish.keys()].map(String)));
+  writeFileSync(join(dir, 'index.html'), html, 'utf8');
+  rememberPage('hub-' + h.id, html);
+}
+console.log('hub pages written:', HUBS.length);
 
 
 /* ---------------- sector packages ---------------- */
@@ -929,10 +1076,11 @@ ${pkgSellable ? `<div class="sticky"><div class="sticky-in"><span class="p"><sma
 const indexHtml = renderIndex(site, projects, pkgs);
 writeFileSync(join(ROOT, 'index.html'), indexHtml, 'utf8');
 rememberPage('index', indexHtml);
-const crawlUrls = [SITE_URL, ...projects.filter(p => p.n).map(p => `${SITE_URL}p/${p.n}/`)];
+const crawlUrls = [SITE_URL, ...HUBS.map((h) => `${SITE_URL}g/${h.id}/`), ...projects.filter(p => p.n).map(p => `${SITE_URL}p/${p.n}/`)];
 if (new Set(crawlUrls).size !== crawlUrls.length) throw new Error('Duplicate sitemap URL');
 const lastmodFor = (url) => {
-  const id = url === SITE_URL ? 'index' : (url.match(/\/p\/([0-9]{3})\/$/) || [])[1];
+  const hubM = url.match(/\/g\/([a-z]+)\/$/);
+  const id = url === SITE_URL ? 'index' : hubM ? ('hub-' + hubM[1]) : (url.match(/\/p\/([0-9]{3})\/$/) || [])[1];
   const rec = id ? LASTMOD[id] : null;
   return rec && rec.date ? `<lastmod>${esc(rec.date)}</lastmod>` : '';
 };
