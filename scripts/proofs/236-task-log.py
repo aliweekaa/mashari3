@@ -22,11 +22,13 @@ def fetch_all():
 
 rows, total = fetch_all()
 tasks = []
+bad = 0
 for i in rows:
     f = i['fields']
     due = f.get('duedate')
     who = (f.get('assignee') or {}).get('displayName')
-    if not due or not who: continue
+    if not due or not who:
+        bad += 1; continue
     tasks.append({'key': i['key'], 'who': who, 'due': datetime.date.fromisoformat(due),
                   'status': f['status']['name'], 'project': f['project']['key'], 'sum': f['summary']})
 
@@ -63,3 +65,4 @@ oldest = min(overdue, key=lambda t: t['due']) if overdue else None
 if oldest:
     lines.append(f"أقدم متأخرة: {oldest['key']} ({oldest['project']}) استحقت {oldest['due'].isoformat()} — {oldest['sum'][:60]}")
 print("\n".join(lines))
+print(f"اتخطى {bad} مهمة من غير تاريخ استحقاق أو من غير صاحب — مش محسوبة في الأرقام فوق.")

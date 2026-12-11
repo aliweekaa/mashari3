@@ -3,9 +3,14 @@
 # الحدود المعلنة: المتوسط لازم يقع بين 0.5 و5، ونسبة الضعيف ≤100%، وعدد الوسم الأكتر تكرارًا ≤ إجمالي الوسوم.
 import csv, collections, datetime, statistics
 
-RAT = 'ml-latest-small/ratings.csv'
-TAG = 'ml-latest-small/tags.csv'
-MOV = 'ml-latest-small/movies.csv'
+import os
+D = os.environ.get('DATA_DIR', '.')
+RAT = os.path.join(D, 'ml-latest-small/ratings.csv')
+TAG = os.path.join(D, 'ml-latest-small/tags.csv')
+MOV = os.path.join(D, 'ml-latest-small/movies.csv')
+for _f in (RAT, TAG, MOV):
+    if not os.path.exists(_f):
+        raise SystemExit(f'RED: مفيش ملف على {_f} — مرّر DATA_DIR')
 WEAK = 2.0
 
 movies = {}
@@ -14,9 +19,11 @@ for r in csv.DictReader(open(MOV, encoding='utf-8')):
 
 rows = list(csv.DictReader(open(RAT, encoding='utf-8')))
 vals = []
+bad = 0
 for r in rows:
     try: v = float(r['rating'])
-    except Exception: continue
+    except Exception:
+        bad += 1; continue
     vals.append((r['movieId'], v, int(r['timestamp'])))
 if not vals: raise SystemExit('RED: مفيش تقييمات في الملف')
 
@@ -42,3 +49,4 @@ if by_movie:
     tops = by_movie.most_common(3)
     print("أكتر عناوين جالها تقييم ضعيف: " + " · ".join(f"{movies.get(m, m)[:34]} ({c})" for m, c in tops))
 print(f"الملاحظات المكتوبة (وسوم): {len(tags)} · أكتر واحدة اتكررت: «{top_tag}» ({top_n} مرة).")
+print(f"اتخطى {bad} تقييم قيمته مش رقم — مش داخل في المتوسط ولا في النسب.")

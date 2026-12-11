@@ -101,3 +101,20 @@ Verified live: 267 returns 413 ads across RemoteOK/Remotive/Arbeitnow, 31 with a
 of them with a single ad — but "one ad" is a weak proxy for "just started advertising"; it needs a
 stored history before it is worth shipping. 253/260/298 work after the comma fix, with 1 project of
 100 above 1e9.
+
+## The swallow is now a checked defect, not a habit
+
+The 253 bug was not that one `float()` threw; it was that the code turned a parse failure into `0`,
+which reads exactly like a real answer. That class is now refused by a checker that runs over every
+proof script:
+
+`python3 scripts/proofs/check_no_silent_numbers.py scripts/proofs/[0-9]*.py`
+
+It fails when a script:
+- returns or assigns `0` from an `except` branch, or writes `float(...) or 0`,
+- swallows a row with `except: continue` without incrementing a skip counter,
+- never prints that skip counter.
+
+All four proof scripts now print how many rows they skipped and why. A future script that hides its
+skips fails the check. The same rule applies to the row handlers: a parse failure means refuse and
+say why, never zero.

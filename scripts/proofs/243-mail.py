@@ -3,14 +3,19 @@
 # الحدود المعلنة: مجموع رسائل المواضيع = رسائل الملف، وعدد المنتظرين ≤ عدد المواضيع.
 import mailbox, email.utils, email.header, datetime, collections, re
 
-BOX = 'dev.mbox'
+import os
+BOX = os.path.join(os.environ.get('DATA_DIR','.'), 'dev.mbox')
+if not os.path.exists(BOX):
+    raise SystemExit(f'RED: مفيش ملف بريد على {BOX} — مرّر DATA_DIR')
 QUIET_DAYS = 3
 mb = mailbox.mbox(BOX)
 msgs = []
+bad = 0
 for m in mb:
     d = m.get('date')
     try: dt = email.utils.parsedate_to_datetime(d)
-    except Exception: continue
+    except Exception:
+        bad += 1; continue
     if dt is None: continue
     if dt.tzinfo is not None: dt = dt.astimezone(datetime.timezone.utc).replace(tzinfo=None)
     frm = email.utils.parseaddr(m.get('from') or '')[1] or '?'
@@ -49,3 +54,4 @@ if quiet:
         print(f"  · «{subj[:48]}» — آخر حركة من {who}، بقالها {days} يوم")
 else:
     print("مفيش موضوع عدّى الحد، فمفيش قائمة.")
+print(f"اتخطى {bad} رسالة تاريخها مش مقروء — مش داخلة في العدّ.")

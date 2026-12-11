@@ -5,10 +5,11 @@ BASE='https://datahub.austintexas.gov/resource/3ebq-e9iz.json'
 Q="SELECT commodity_description, lgl_nm, unit_of_measure, unit_price WHERE unit_price IS NOT NULL LIMIT 5000"
 d=json.load(urllib.request.urlopen(BASE+'?'+urllib.parse.urlencode({'$query':Q}),timeout=60))
 MAX_SPREAD=3.0
-by=collections.defaultdict(list)
+by=collections.defaultdict(list); bad=0
 for r in d:
     try: p=float(r['unit_price'])
-    except Exception: continue
+    except Exception:
+        bad+=1; continue
     if p<=0: continue
     by[(r.get('commodity_description','').strip(), r.get('unit_of_measure','').strip())].append(((r.get('lgl_nm') or '').strip(),p))
 ok=[]; wide=[]; same=[]; single=0; thin=0
@@ -34,3 +35,4 @@ for c in ok[:5]:
 print("--- أمثلة اللي اتشال:")
 for c in wide[:2]:
     print(f"{c['item'][:40]} ({c['uom']}) · أرخص {c['lo']:.2f} · أعلى {c['hi']:.0f} · الفرق {c['spread']:.0f}×")
+print(f"اتخطى {bad} صف سعره مش رقم — مش داخل في أي عدّ فوق.")
