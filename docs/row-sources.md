@@ -118,3 +118,29 @@ It fails when a script:
 All four proof scripts now print how many rows they skipped and why. A future script that hides its
 skips fails the check. The same rule applies to the row handlers: a parse failure means refuse and
 say why, never zero.
+
+## Egress test: sandbox vs Cloudflare Worker (11 Dec 2026)
+
+Claim under test: some public sources refuse Cloudflare worker egress, so a row filed as "no source"
+may really be "our fetch is blocked". I tested the same four URLs from both sides — the sandbox
+(non-Cloudflare) and a Cloudflare Worker on the same account.
+
+| URL | sandbox | Cloudflare Worker |
+|---|---|---|
+| `itunes.apple.com/search?term=podcast&limit=1` | 200 | 200 |
+| `query1.finance.yahoo.com/v8/finance/chart/AAPL` | 200 | 200 |
+| `www.airbnb.com/s/Alexandria--Egypt/homes` | 200 | 200 |
+| `data.insideairbnb.com/.../listings.csv` | 403 | 403 |
+
+So the two named examples do **not** support the "worker-blocked" class: both answered 200 from a
+Worker on this account. The ops-runner's 407 and 413 failures are `iTunes search HTTP 429` — rate
+limiting from repeated calls, not an egress block, and a different fix (back off, cache, spread the
+calls).
+
+What this changes:
+- No row moves into a "worker-blocked" category on this evidence. The 15 real-estate radars stay
+  where they are: Inside Airbnb is 403 from every egress, and the only thing that answered is the
+  Airbnb search HTML page, which is scraping a site whose terms do not allow it.
+- If the sibling has a specific URL that fails from the Worker but works elsewhere, the test above is
+  the method: same URL, both egresses, record both statuses. A 429 is a rate limit and should be
+  reported as one.
