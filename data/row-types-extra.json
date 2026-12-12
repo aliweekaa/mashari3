@@ -1,0 +1,43 @@
+{
+ "note": "أنواع الصفوف اللي كانت مكتوبة في السجل بسبب عام (تصدير بيانات) وماكانتش مصنّفة. النوع هنا هو نوع الملف/المصدر اللي الصف بيحتاجه.",
+ "audited": "2026-12-12",
+ "killed_skipped": [
+  "245",
+  "258",
+  "265",
+  "299",
+  "313"
+ ],
+ "rows": {
+  "213": "prospect-list",
+  "216": "review-feed",
+  "217": "prospect-list",
+  "221": "price-watch",
+  "228": "job-ads",
+  "232": "revenue-history",
+  "246": "tender-feed",
+  "250": "agency-accounts",
+  "264": "policy-watch",
+  "271": "price-watch",
+  "282": "group-requests",
+  "287": "job-ads",
+  "294": "revenue-history",
+  "300": "agency-accounts",
+  "301": "property-listing",
+  "302": "property-listing",
+  "304": "property-listing",
+  "305": "property-listing",
+  "309": "property-listing",
+  "320": "property-listing",
+  "321": "property-listing",
+  "323": "property-listing",
+  "326": "property-listing",
+  "328": "property-listing",
+  "329": "property-listing",
+  "331": "property-listing",
+  "334": "property-listing",
+  "342": "property-listing",
+  "345": "property-listing",
+  "350": "property-listing"
+ }
+}
