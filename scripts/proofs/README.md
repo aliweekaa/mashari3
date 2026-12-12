@@ -7,6 +7,10 @@ source fails instead of printing.
 A proven type does not prove the rows inside it. Counts are reported as three numbers: types
 proven, rows run, rows that produced real output.
 
+**As of 12 Dec 2026: 8 types proven, 11 rows run, 9 of them produced real output.** The gap is
+row 251 (no source delivers it) and row 228 (needs stored history before "just started advertising"
+means anything); neither is counted as output.
+
 | Script | Row type | Source | Bound declared in the script |
 |---|---|---|---|
 | `236-task-log.py` | task-log | Apache public Jira (`issues.apache.org`), unresolved issues with an assignee and a due date | owner counts must add to the overdue total; read count must equal the API total |
