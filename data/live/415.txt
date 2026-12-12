@@ -1,13 +1,13 @@
-إطلاقات جديدة — 2026-12-11
+إطلاقات جديدة — 2026-12-12
 
 المنتجات: 40 · في آخر 7 أيام: 40 · أقدم: 0 · مجموعهم 40.
 عليها بيانات تواصل: 0 · من غير اسم مؤسس: 0.
 المنصات: Hacker News 40.
 أحدث الإطلاقات:
-1) BrapAI – Crash-safe memory and action guards for Python agents — Hacker News · sprudhvi · نزل قبل مفيش يوم
-2) Gleanash - Personal reference scrapbook across PC, phone and tablet — Hacker News · ninthcell · نزل قبل مفيش يوم
-3) Denarika – a shared family budget you keep by hand, in any currency — Hacker News · badver · نزل قبل مفيش يوم
-4) Underlay, Arch Linux full screen on a Mac without dual booting — Hacker News · seg6 · نزل قبل مفيش يوم
-الأكثر تفاعل: A Show HN with 2 points and no comments got 60 cold emails بـ88 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
+1) Herdict – Daily 7-question crowd-guessing slider game — Hacker News · wangAZ · نزل قبل مفيش يوم
+2) GPT-6.3 Astra and Gemini made GEB videos and playgrounds — Hacker News · synthiacipher · نزل قبل مفيش يوم
+3) CleanJobData – Deduplicated job postings from 30 ATS boards — Hacker News · asadullahjan · نزل قبل مفيش يوم
+4) Tomato Player: open-source HTML5 video player, skins, plugins, HLS/DASH — Hacker News · sh20raj · نزل قبل مفيش يوم
+الأكثر تفاعل: AI Era: an open timeline of artificial intelligence since 1700 بـ37 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
 راسل المؤسس في أول أسبوعين: بعدها بيبقى عنده مورّدين وأدوات واختياراته اتقفلت.
-المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-11 08:00 بتوقيت القاهرة
+المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-12 08:00 بتوقيت القاهرة
