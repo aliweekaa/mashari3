@@ -14,7 +14,8 @@ if [ -n "$(git status --porcelain)" ]; then
   [ -s "$TOK" ] || { echo "RED: built $BUILT but changes need a push and no token file at $TOK"; exit 1; }
   # A build legitimately refreshes each row's own live text (data/live/<row>.txt) and that row's
   # page. Anything else changing means the build touched something it should not, and that is RED.
-  BAD=$(git status --porcelain | awk '{print $2}' | grep -Ev '^(data/live/[0-9]+b?\.txt|p/[0-9]+/index\.html)$' | tr '\n' ' ')
+  # البناء بيغيّر كمان صفحات الفهرس والمجموعات وخريطة التواريخ، ودي مخرجات حقيقية مش شوائب.
+  BAD=$(git status --porcelain | awk '{print $2}' | grep -Ev '^(data/live/[0-9]+b?\.txt|data/page-lastmod\.json|p/[0-9]+/index\.html|g/[a-z-]+/index\.html|s/[a-z0-9-]+/index\.html|index\.html|sitemap(-index)?\.xml|robots\.txt)$' | tr '\n' ' ')
   [ -z "$BAD" ] || { echo "RED: build changed files outside row live text and row pages: $BAD"; exit 1; }
   git add -A data/live p && git -c user.email=agent@instinct.local -c user.name="Instinct agent" commit -q -m "daily build $TODAY: pages and live text (daily.sh)"
   git -c credential.helper="!f() { echo username=x-access-token; echo password=\$(cat $TOK); }; f" push -q origin HEAD:main || { echo "RED: push failed"; exit 1; }
