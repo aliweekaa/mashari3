@@ -1079,7 +1079,7 @@ rememberPage('index', indexHtml);
 const crawlUrls = [SITE_URL, ...HUBS.map((h) => `${SITE_URL}g/${h.id}/`), ...projects.filter(p => p.n).map(p => `${SITE_URL}p/${p.n}/`)];
 if (new Set(crawlUrls).size !== crawlUrls.length) throw new Error('Duplicate sitemap URL');
 const lastmodFor = (url) => {
-  const hubM = url.match(/\/g\/([a-z]+)\/$/);
+  const hubM = url.match(/\/g\/([a-z0-9]+)\/$/);
   const id = url === SITE_URL ? 'index' : hubM ? ('hub-' + hubM[1]) : (url.match(/\/p\/([0-9]{3})\/$/) || [])[1];
   const rec = id ? LASTMOD[id] : null;
   return rec && rec.date ? `<lastmod>${esc(rec.date)}</lastmod>` : '';
