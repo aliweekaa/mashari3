@@ -280,7 +280,7 @@ function render(s) {
   const naSteps = '<li><b>الصفحة دي وصف للخدمة</b> — مفيش اشتراك مفتوح دلوقتي.</li><li><b>مفيش اشتراك متاح</b> — المصدر اللي الخدمة بتقرا منه مش متاح لنا من مصدر مسموح.</li><li><b>لو المصدر بقى متاح</b> — الاشتراك بيفتح، وبيوصلك نفس شكل الرسالة اللي فوق.</li>';
   const closedSteps = na ? naSteps : mm ? '<li><b>الصفحة دي وصف للخدمة</b> — مفيش اشتراك مفتوح دلوقتي.</li><li><b>الاشتراك بيفتح</b> — لما الخدمة تطلّع الرسالة الموصوفة فوق.</li><li><b>وقتها بيوصلك نفس شكل الرسالة</b> — اللي فوق، والسعر زي ما هو.</li>' : '<li><b>الصفحة دي وصف للخدمة</b> — مفيش اشتراك مفتوح دلوقتي.</li><li><b>الاشتراك بيفتح لوحده</b> — مع أول نتيجة حقيقية من المصدر.</li><li><b>وقتها بيوصلك نفس شكل الرسالة</b> — اللي فوق، والسعر زي ما هو.</li>';
   const fees = s.fees.map((f) => { const v = f.l === 'الدفع' ? (verified ? 'فودافون كاش' : 'بالطلب من البوت على تيليجرام') : f.v; return `<div class="fee"><span class="lbl">${f.l}${f.s ? `<small>${f.s}</small>` : ''}</span><span class="val">${v}</span></div>`; }).join('');
-  const msgs = LIVEP ? LIVEP.lines.map((l) => `<div class="line"><span class="dot"></span><span>${esc(l)}</span></div>`).join('') : s.sample.map((m) => `<div class="line"><span class="dot"></span><span><b>${m.t}</b>${m.d ? `<small>${m.d}</small>` : ''}</span></div>`).join('');
+  const msgs = LIVEP && LIVEP.lines ? LIVEP.lines.map((l) => `<div class="line"><span class="dot"></span><span>${esc(l)}</span></div>`).join('') : (s.sample || []).map((m) => `<div class="line"><span class="dot"></span><span><b>${m.t}</b>${m.d ? `<small>${m.d}</small>` : ''}</span></div>`).join('');
   const ctaP = String(s.ctaP || '').replace(/^ابعت على واتساب/, 'افتح البوت على تيليجرام');
   /* سطر الساعة في الفوتر بيعيد الميعاد اللي فوق، وصف السعر بيقول نفس الجملة، فبيتشال. */
   const foot = s.foot.filter((f) => f.i !== 'clock').map((f) => `<div class="row">${ic(f.i)}<span>${f.t.replace('الطلب والدفع بيتفق عليهم على واتساب', 'الطلب من البوت على تيليجرام، والدفع بيتفق عليه بعد الطلب')}</span></div>`).join('');
@@ -747,7 +747,9 @@ for (const n of Object.keys(CLOSED)) if (LIVE_ROWS.has(n)) console.log('GUARD CL
   } else if (!freshEnough('406', st.day)) {
     /* نفس القاعدة: النسخة الأخيرة بتفضل معروضة بتاريخها بدل ما الصفحة تقفل. */
     REAL406 = RAW406;
-    GUARD.publish.set('406', { stale: true, stamp: st.day, when: st.when });
+    let lines406 = RAW406.split('\n').map((x) => x.trim()).filter(Boolean).slice(1);
+    if (lines406.length > 14) lines406 = lines406.slice(0, 14).concat(['… وفيه سطور كمان في الرسالة نفسها.']);
+    GUARD.publish.set('406', { lines: lines406, when: st.when, stamp: st.day, stale: true });
     console.log('GUARD STALE 406 | stamp ' + st.when + ' (' + st.from + ') | shown with its date');
   } else {
     REAL406 = RAW406;
