@@ -101,6 +101,7 @@ const snap = {
   heldClosed: ok.filter((r) => r.heldClosed).length,
   sellable: ok.filter((r) => r.page === 'cta').length,
   displayOffer: liveOffer,
+  rowsHash: 0,
   displayOfferLive: liveOffer,
   displayOfferLastFullDay: lastFull ? Number(dailyDays[lastFull].max) : null,
   displayOfferLastFullDayDate: lastFull,
@@ -126,7 +127,12 @@ try {
   const m = t.match(/export const runnerSnapshot = (\{[^\n]*?\}) as \{/);
   if (m) prev = JSON.parse(m[1]);
 } catch { prev = null; }
-const WATCH = ['ok', 'failed', 'running', 'needs_source', 'stopped_approval', 'displayOfferLive', 'displayOfferLastFullDay', 'guardClosed', 'heldClosed'];
+/* بصمة الصفوف: لو صفين اتبادلوا الحالة (واحد رجع وواحد وقع) الأعداد ماتتغيرش،
+   لكن الجدول اللي في الملف بيبقى غلط. البصمة بتخلي التبديل تغيير. */
+const rowsFingerprint = out.map((r) => r.n + ':' + r.status + ':' + (r.lastOk ? 'ok' : 'x')).join('|');
+const rowsHash = (() => { let h = 0; for (const ch of rowsFingerprint) { h = (h * 31 + ch.charCodeAt(0)) | 0; } return h; })();
+snap.rowsHash = rowsHash;
+const WATCH = ['ok', 'failed', 'running', 'needs_source', 'stopped_approval', 'displayOfferLive', 'displayOfferLastFullDay', 'guardClosed', 'heldClosed', 'rowsHash'];
 const diffs = prev ? WATCH.filter((k) => JSON.stringify(prev[k]) !== JSON.stringify(snap[k])).map((k) => `${k}: ${JSON.stringify(prev[k])} → ${JSON.stringify(snap[k])}`) : ['أول تشغيل — مفيش نسخة سابقة'];
 console.error('change: ' + (diffs.length ? 'yes — ' + diffs.join(' · ') : 'no'));
 
