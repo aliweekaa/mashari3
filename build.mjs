@@ -329,13 +329,14 @@ ${ldFor(s, T, D)}
   <div class="who">${who}</div>
   ${s.n === '406' && REAL406 ? `<h2 class="h2">هيوصلك إيه <span class="rule"></span> <small>رسالة حقيقية</small></h2>
   <div class="card">
-    <p class="src">دي رسالة حقيقية من تشغيل النهاردة — بتتغير كل يوم.</p>
+    <p class="src">${(GUARD.publish.get('406') || {}).stale ? `دي آخر رسالة حقيقية وصلت، بتاريخ ${esc((GUARD.publish.get('406') || {}).stamp || '')} — مش من النهاردة، ومكتوب تاريخها جنبها.` : 'دي رسالة حقيقية من تشغيل النهاردة — بتتغير كل يوم.'}</p>
     <div class="realmail">${mail406(REAL406)}</div>
   </div>` : ''}
   ${(!na && ((s.sample || []).length || LIVEP)) ? `<h2 class="h2">هيوصلك إيه <span class="rule"></span> <small>${LIVEP ? 'آخر رسالة فعلية' : s.sampleChip}</small></h2>
   <div class="card">
     <div class="msg"><div class="mh">${ic('wa', 15)}<b>${s.sampleHead}</b><span>· ${LIVEP ? LIVEP.when : s.sampleWhen}</span></div>${msgs}</div>
     <p class="src">${LIVEP ? 'دي آخر رسالة وصلت من التشغيل، بتاريخها. الأرقام من المصدر مش مكتوبة بالإيد.' : s.sampleNote}</p>
+    ${LIVEP && LIVEP.stale ? `<p class="src" style="border:1px solid #E4C97E;background:#FFF8E5;border-radius:12px;padding:10px 12px;margin-top:8px"><b>الأرقام دي من آخر تشغيل ناجح بتاريخ ${esc(LIVEP.stamp)}</b> — مش من النهاردة. عرض حقيقي ومتحقق، ومكتوب جنبه تاريخه عشان مايتقريش كإنه رقم النهاردة.</p>` : ''}
     ${sampleCaption}
   </div>` : ''}
   ${na ? '' : `<h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
@@ -727,8 +728,10 @@ for (const n of Object.keys(CLOSED)) if (LIVE_ROWS.has(n)) console.log('GUARD CL
     GUARD.refuse.set('406', 'الخدمة دي لسه مش مفتوحة للاشتراك: النسخة المحفوظة من الرسالة مفيهاش تاريخ تشغيل، فمش ممكن نتأكد إنها من الدورة الحالية. بتفتح أول ما تيجي رسالة بتاريخها.');
     console.error('GUARD REFUSE 406 | stored copy has no run date (' + RAW406_SRC + ') | wanted ' + want + ' | page closed');
   } else if (!freshEnough('406', st.day)) {
-    GUARD.refuse.set('406', 'الخدمة دي لسه مش مفتوحة للاشتراك: آخر رسالة محفوظة بتاريخ ' + st.day + '، ودورة التشغيل الحالية لسه ماجابتش رسالة جديدة، فالصفحة مش بتعرض أرقام قديمة كإنها النهاردة. بتفتح أول ما تجي رسالة في الدورة دي.');
-    console.error('GUARD REFUSE 406 | stamp ' + st.when + ' (' + st.from + ') | wanted ' + want + ' | page closed');
+    /* نفس القاعدة: النسخة الأخيرة بتفضل معروضة بتاريخها بدل ما الصفحة تقفل. */
+    REAL406 = RAW406;
+    GUARD.publish.set('406', { stale: true, stamp: st.day, when: st.when });
+    console.log('GUARD STALE 406 | stamp ' + st.when + ' (' + st.from + ') | shown with its date');
   } else {
     REAL406 = RAW406;
     console.log('GUARD PUBLISH 406 | stamp ' + st.when + ' (' + st.from + ') | wanted ' + todayCairo + ' | ' + RAW406_SRC + ' | ' + RAW406.split('\n').filter(Boolean).length + ' lines');
@@ -755,16 +758,14 @@ const guardWorker = async () => {
       console.error('GUARD REFUSE ' + n + ' | no message (' + src + ') | wanted ' + todayCairo + ' | page closed');
       continue;
     }
-    if (!freshEnough(n, st.day)) {
-      const every = Number((REG.get(n) || {}).every) || 1440;
-      const want = every <= 1440 ? todayCairo : 'not older than ' + Math.ceil(every / 1440) + 'd before ' + todayCairo;
-      GUARD.refuse.set(n, 'الخدمة دي لسه مش مفتوحة للاشتراك: آخر رسالة محفوظة بتاريخ ' + st.day + '، ودورة التشغيل الحالية لسه ماجابتش رسالة جديدة، فالصفحة مش بتعرض أرقام قديمة كإنها النهاردة. بتفتح أول ما تجي رسالة في الدورة دي.');
-      console.error('GUARD REFUSE ' + n + ' | stamp ' + st.when + ' (' + st.from + ') | wanted ' + want + ' | page closed');
-      continue;
-    }
+    /* 13 ديسمبر 2026: آخر عرض متحقق بيتباع بتاريخه، والصفحة مابتتقفلش عشان النهاردة لسه ماجابتش رسالة.
+       الإغلاق بقى للحالة الوحيدة اللي مفيهاش عرض متحقق خالص (فوق). التاريخ بيتكتب جنب الأرقام،
+       فالزائر مش هيفتكر إنها أرقام النهاردة. */
     let lines = text.split('\n').map((x) => x.trim()).filter(Boolean).slice(1);
     if (lines.length > 14) lines = lines.slice(0, 14).concat(['… وفيه سطور كمان في الرسالة نفسها.']);
-    GUARD.publish.set(n, { lines, when: st.when, stamp: st.day });
+    const stale = !freshEnough(n, st.day);
+    GUARD.publish.set(n, { lines, when: st.when, stamp: st.day, stale });
+    if (stale) { console.log('GUARD STALE ' + n + ' | stamp ' + st.day + ' (' + st.from + ') | shown with its date'); continue; }
     console.log('GUARD PUBLISH ' + n + ' | stamp ' + st.when + ' (' + st.from + ') | wanted ' + todayCairo + ' | ' + src + ' | ' + lines.length + ' lines');
   }
 };
