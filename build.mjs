@@ -441,7 +441,9 @@ function renderIndex(site, list, pkgs = []) {
   </a>`;
   }).join('\n');
   const byN = new Map(items.map((p) => [String(p.n), p]));
-  const featIds = [...GUARD.publish.keys()].filter((n) => byN.has(String(n))).slice(0, 6);
+  /* الكروت المميزة كانت بتتغير ترتيبها مع كل بناء لأن مفاتيح publish بتتكتب بترتيب وصول الجلب.
+     ترتيب رقمي ثابت = نفس الصفحة كل بناء، ومفيش تغيير في الـlastmod من غير سبب. */
+  const featIds = [...GUARD.publish.keys()].filter((n) => byN.has(String(n))).sort((a, b) => Number(a) - Number(b)).slice(0, 6);
   const featCards = featIds.map((n) => {
     const p = byN.get(String(n));
     return `  <a class="pcard" href="p/${p.n}/">
@@ -452,6 +454,16 @@ function renderIndex(site, list, pkgs = []) {
   </a>`;
   }).join('\n');
   const cards = hubCards;
+  /* الفهرس كان الوحيد من غير بيانات منظمة: WebSite + Organization + ItemList للمجموعات. */
+  const idxLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebSite', '@id': SITE_URL + '#website', name: site.title || 'mashari3', url: SITE_URL, inLanguage: 'ar',
+      description: 'كل الخدمات اللي بتشتغل لوحدها في مكان واحد، بسعرها وطريقة طلبها على تيليجرام.',
+      publisher: { '@id': SITE_URL + '#org' } },
+    { '@type': 'Organization', '@id': SITE_URL + '#org', name: site.title || 'mashari3', url: SITE_URL,
+      logo: { '@type': 'ImageObject', url: OG_IMG }, areaServed: { '@type': 'Country', name: 'مصر' } },
+    { '@type': 'ItemList', '@id': SITE_URL + '#hubs', name: 'مجموعات الخدمات', numberOfItems: HUBS.length,
+      itemListElement: HUBS.map((h, i) => ({ '@type': 'ListItem', position: i + 1, name: h.name, url: `${SITE_URL}g/${h.id}/` })) },
+  ] });
   return `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -462,6 +474,7 @@ function renderIndex(site, list, pkgs = []) {
 ${ogTags((site.title || 'mashari3') + ' — ' + (site.tagline || 'صفحات المشاريع'), 'كل الخدمات اللي بتشتغل لوحدها في مكان واحد، بسعرها وطريقة طلبها على تيليجرام.', SITE_URL)}
 <meta name="description" content="فهرس المشاريع: صفحة لكل مشروع بسعره وطريقة طلبه على تيليجرام.">
 <link rel="canonical" href="${SITE_URL}">
+<script type="application/ld+json">${idxLd}</script>
 <style>${CSS}${IDXCSS}</style>
 </head>
 <body>
@@ -1083,10 +1096,18 @@ for (const k of pkgs) {
   const liveCount = k.members.filter((p) => LIVE_ROWS.has(String(p.n))).length;
   const pkgSellable = liveCount === k.count;
   const rows = k.members.map((p) => `<a class="fee" href="../../p/${p.n}/" style="text-decoration:none;color:inherit"><span class="lbl">${p.n} · ${p.brand || p.name}</span><span class="val">${p.price} جنيه</span></a>`).join('');
+  const pkgLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebPage', '@id': `${SITE_URL}s/${k.id}/#page`, url: `${SITE_URL}s/${k.id}/`, name: k.title, inLanguage: 'ar',
+      isPartOf: { '@id': SITE_URL + '#website' }, description: `${k.count} خدمة في باقة واحدة بسعر ${k.price} جنيه في الشهر.` },
+    { '@type': 'BreadcrumbList', '@id': `${SITE_URL}s/${k.id}/#crumbs`, itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'كل الخدمات', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: k.title, item: `${SITE_URL}s/${k.id}/` } ] },
+  ] });
   const html = `<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B1B3A">
 <title>${k.title} | باقة ${k.count} خدمة</title><meta name="description" content="${k.count} خدمة في باقة واحدة بسعر ${k.price} جنيه في الشهر."><link rel="canonical" href="${SITE_URL}s/${k.id}/">
 ${ogTags(k.title + ' | باقة ' + k.count + ' خدمة', k.count + ' خدمة في باقة واحدة بسعر ' + k.price + ' جنيه في الشهر.', SITE_URL + 's/' + k.id + '/', 'product')}
+<script type="application/ld+json">${pkgLd}</script>
 <style>${CSS}</style></head>
 <body><header class="top"><div class="top-in"><a class="brand" href="../../"><span class="seal">${ic(k.icon || 'spark', 20)}</span><span><span class="brand-t">${k.title}</span><span class="brand-s">باقة ${k.count} خدمة على تيليجرام</span></span></a><a class="pill" href="#price">${k.price.toLocaleString('en-US')} جنيه شهرياً</a></div></header>
 <main class="wrap" id="top">
