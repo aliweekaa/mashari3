@@ -61,6 +61,23 @@ const r = await withBackoff(() => fetchItunes(term));
 if (!r.ok) return { deferred: true, why: r.error.message, keepLastPage: true };
 ```
 
+
+## اللي اتأكد من الـdump نفسه (13 ديسمبر 2026، 05:26 UTC)
+
+الـWorker اتنزّل كامل: 1,494,316 بايت، **261 موديول**، صف لكل ملف (`row-NNN.mjs`) + `rows.mjs` +
+`runner.mjs` (entry فيه `export default` و`fetch`) + `deferral.mjs` + `arabic.mjs`.
+
+- **`row-407.mjs` مفيهوش كاش ومفيهوش تهدئة:** حلقة على 3 كلمات، طلب واحد لكل واحدة،
+  `AbortSignal.timeout(15000)`، ولو الكل فشل بيرمي الخطأ. مفيش `sleep`، مفيش `KV`.
+- **`row-413.mjs` فيه النمط المطلوب بالفعل:** `TERM_TTL_H = 168` (كاش أسبوعي في `env.KV` بمفتاح
+  `itunes:<term>`)، محاولتين بفاصل 4 و10 ثواني، وكلمة واحدة بتتطلب في الساعة القاهرة
+  (`cairoHourNow() % TERMS.length`) والباقي بيتقرا من الكاش.
+- **`deferral.mjs` موجود** وفيه إحصاءات التأجيل وإنذاراتها — يعني «الصف يتأجل بدل ما يفشل» محتاج
+  توصيل في مسار التشغيل، مش بناء من الصفر.
+
+**لصاحب الـWorker:** 407 ياخد نفس بنية 413 حرفيًا (كاش + تهدئة + كلمة في الساعة). الـdump محفوظ
+عندي للقراءة فقط في `/tmp/ops-runner.js`؛ مش بيتشارك في الـdeploy، ومالك الـWorker واحد بس.
+
 ## اللي مش من حقي
 
 الصفوف دي ملك الـWorker (`resttime-pilot.workers.dev`)، وصاحبه وكيل تاني، والقاعدة اللي ماشية:
