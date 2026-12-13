@@ -240,7 +240,9 @@ function render(s) {
   const disclosure = s.n === '406' ? '<p class="sched-note">الإعلانات من مصادر عامة' + (REAL406 && H406.sources.length ? ': <bdi dir="ltr">' + H406.sources.join(' · ') + '</bdi>' : '') + '. الراتب مكتوب بعملته زي ما الإعلان بيقول، واللي مش مكتوب بنقول «غير معلن». والمكان مكتوب في كل إعلان زي ما المصدر كاتبه.</p>' : '';
   const wa = 'https://wa.me/201023329497?text=' + encodeURIComponent(s.wa);
   /* 406 بيتطلب من البوت على تيليجرام: الزرار بيفتح البوت، والبوت هو اللي بيسجّل الطلب. */
-  const bot = 'https://t.me/mashari3na_bot';
+  /* 13 ديسمبر 2026: الزرار بياخد معرّف الخدمة معاه، والبوت بيفتح عليها بالسعر والخطوات.
+     البوت بيقرا الوسم ده من /start <رقم> (نفس المسار اللي بيقرا p/NNN وs/<id>). */
+  const bot = 'https://t.me/mashari3na_bot?start=' + encodeURIComponent(s.n);
   const sellable = !na && feedLive(s.n) && !GUARD.refuse.has(String(s.n));
   const LIVEP = GUARD.publish.get(String(s.n)) || null;
   const orderHref = sellable ? (bot || wa) : '#price';
@@ -248,7 +250,7 @@ function render(s) {
   const orderLbl = sellable ? (bot ? 'ابدأ من البوت على تيليجرام' : 'اطلب على واتساب') : 'الاشتراك لسه مش مفتوح';
   const mm = CLOSED[String(s.n)] || GUARD.refuse.get(String(s.n)) || null;
   const closedNote = mm ? '<p class="src" style="margin-top:8px">' + mm + '</p>' : '<p class="src" style="margin-top:8px">الخدمة دي لسه مش مفتوحة للاشتراك: المصدر مارجّعش نتيجة حقيقية لسه. الصفحة دي وصف للخدمة والسعر، والاشتراك بيفتح لوحده مع أول نتيجة، ومفيش أي دفع بيتم دلوقتي.</p>';
-  const orderNote = !sellable ? closedNote : (!bot ? '' : s.n === '406' ? '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> لوحده — البوت هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>' : '<p class="src" style="margin-top:8px">ابعت <span dir="ltr">/start</span> لوحده — البوت هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>');
+  const orderNote = !sellable ? closedNote : (!bot ? '' : '<p class="src" style="margin-top:8px">الزرار بيفتح البوت على الخدمة دي نفسها بسعرها وخطواتها. لو فتحته بإيدك، ابعت <span dir="ltr">/start ' + s.n + '</span> — والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>');
   const schedStat = s.stats.find((x) => x.s.indexOf('موعد الرسالة') >= 0) || null;
   const schedLine = schedStat ? `<p class="sched-note">${ic('clock', 16)} موعد الرسالة: <b>${s.schedNote406 || schedStat.b + ' بتوقيت القاهرة'}</b></p>` : '';
   /* الإحصاءات اللي بتعيد نفس عنوان ميزة تحت خلاص بقى تكرار؛ بتتشال والسطر بيفضل بعنصره. */
@@ -1044,7 +1046,7 @@ for (const k of packages) {
 for (const k of pkgs) {
   const dir = join(ROOT, 's', k.id);
   mkdirSync(dir, { recursive: true });
-  const wa = 'https://t.me/mashari3na_bot';
+  const wa = 'https://t.me/mashari3na_bot?start=' + encodeURIComponent('s/' + k.id);
   /* الباقة بتتباع بس لما كل خدمة جواها بترجّع نتيجة حقيقية. */
   const liveCount = k.members.filter((p) => LIVE_ROWS.has(String(p.n))).length;
   const pkgSellable = liveCount === k.count;
