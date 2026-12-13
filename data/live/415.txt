@@ -1,13 +1,13 @@
-إطلاقات جديدة — 2026-12-12
+إطلاقات جديدة — 2026-12-13
 
 المنتجات: 40 · في آخر 7 أيام: 40 · أقدم: 0 · مجموعهم 40.
 عليها بيانات تواصل: 0 · من غير اسم مؤسس: 0.
 المنصات: Hacker News 40.
 أحدث الإطلاقات:
-1) Herdict – Daily 7-question crowd-guessing slider game — Hacker News · wangAZ · نزل قبل مفيش يوم
-2) GPT-6.3 Astra and Gemini made GEB videos and playgrounds — Hacker News · synthiacipher · نزل قبل مفيش يوم
-3) CleanJobData – Deduplicated job postings from 30 ATS boards — Hacker News · asadullahjan · نزل قبل مفيش يوم
-4) Tomato Player: open-source HTML5 video player, skins, plugins, HLS/DASH — Hacker News · sh20raj · نزل قبل مفيش يوم
-الأكثر تفاعل: AI Era: an open timeline of artificial intelligence since 1700 بـ37 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
+1) Four – a 60s anime horror short, every frame made by Python in Blender — Hacker News · apoorvdarshan · نزل قبل مفيش يوم
+2) WanMint – plan 45s AI video shots and compare per-second API costs — Hacker News · ycsr1349 · نزل قبل مفيش يوم
+3) New Page – A start page you make your own — Hacker News · g1eb · نزل قبل مفيش يوم
+4) Hive Synthwave – generative music from live blockchain blocks — Hacker News · ausbitbank · نزل قبل مفيش يوم
+الأكثر تفاعل: Local Git hook for active code review (Help needed) بـ11 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
 راسل المؤسس في أول أسبوعين: بعدها بيبقى عنده مورّدين وأدوات واختياراته اتقفلت.
-المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-12 08:00 بتوقيت القاهرة
+المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-13 08:00 بتوقيت القاهرة
