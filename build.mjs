@@ -893,7 +893,8 @@ const ldFor = (s, T, D) => {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'كل الخدمات', item: SITE_URL },
-      { '@type': 'ListItem', position: 2, name: s.name, item: url },
+      ...(hubOf(s.n) ? [{ '@type': 'ListItem', position: 2, name: hubOf(s.n).name, item: `${SITE_URL}g/${hubOf(s.n).id}/` }] : []),
+      { '@type': 'ListItem', position: hubOf(s.n) ? 3 : 2, name: s.name, item: url },
     ],
   }];
   return `<script type="application/ld+json">${jesc({ '@context': 'https://schema.org', '@graph': graph })}</script>`;
@@ -952,6 +953,18 @@ function renderHub(h, list, running = new Set()) {
     return `  <a class="fee" href="../${x.id}/"><span class="lbl">${x.name}</span><span class="val">${n} خدمة</span></a>`;
   }).join('\n');
   const url = `${SITE_URL}g/${h.id}/`;
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'CollectionPage', '@id': url + '#collection', name: h.name, description: h.lead, url, inLanguage: 'ar',
+        isPartOf: { '@type': 'WebSite', name: 'mashari3', url: SITE_URL } },
+      { '@type': 'ItemList', '@id': url + '#list', numberOfItems: grp.length,
+        itemListElement: grp.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: (p.brand || p.name || p.n), url: `${SITE_URL}p/${p.n}/` })) },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'كل الخدمات', item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name: h.name, item: url } ] },
+    ],
+  };
   return `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -962,6 +975,7 @@ function renderHub(h, list, running = new Set()) {
 ${ogTags(h.name + ' — ' + grp.length + ' خدمة', h.desc || ('خدمات ' + h.name + ' في mashari3، بسعرها وطريقة طلبها على تيليجرام.'), SITE_URL + 'g/' + h.id + '/')}
 <meta name="description" content="${esc(h.lead)}">
 <link rel="canonical" href="${url}">
+<script type="application/ld+json">${jesc(ld)}</script>
 <meta name="robots" content="index,follow">
 <style>${CSS}${IDXCSS}
 .hcard{padding:10px 12px;gap:2px}
