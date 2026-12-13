@@ -58,6 +58,27 @@ const out = list.map((x) => ({
 
 const ok = out.filter((r) => r.lastOk);
 const failed = out.filter((r) => r.status === 'running' && !r.lastOk && r.lastError);
+/* رقمين للعرض، وكل واحد بيقول هو مين:
+   - الحي (live): متقاس من الصفحات المبنية في التشغيل ده.
+   - آخر يوم كامل: أعلى قياس اتسجل في يوم قاهرة خلص. الكاتب الوحيد للملف ده هو السكربت ده
+     (زي registry-history اللي البناء بيكتبه) — مفيش كاتب تاني، ومفيش تخمين لو اليوم مش مسجل. */
+const cairoDate = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+const DAILY = pagesDir + '/data/offer-daily.json';
+let dailyDays = {};
+try { dailyDays = JSON.parse(readFileSync(DAILY, 'utf8')).days || {}; } catch { dailyDays = {}; }
+const todayCairo = cairoDate();
+const liveOffer = ok.filter((r) => r.page === 'cta').length;
+const seenToday = dailyDays[todayCairo] ? Number(dailyDays[todayCairo].max) || 0 : 0;
+if (!dailyDays[todayCairo] || liveOffer > seenToday) {
+  dailyDays[todayCairo] = { max: Math.max(liveOffer, seenToday), at: new Date().toISOString().slice(0, 16) + 'Z', basis: 'عدد صفحات العرض المتقاس من البناء في التشغيل ده' };
+}
+const pastDays = Object.keys(dailyDays).filter((d) => d < todayCairo).sort();
+const lastFull = pastDays.length ? pastDays[pastDays.length - 1] : null;
+writeFileSync(DAILY, JSON.stringify({
+  note: 'أعلى عدد صفحات عرضت العرض لكل يوم قاهرة. الكاتب الوحيد: scripts/tracker-gen.mjs. اليوم اللي لسه ما خلصش بيتحدث بالزيادة بس.',
+  days: dailyDays,
+}, null, 1) + '\n');
+
 const snap = {
   fetchedAt: new Date().toISOString().slice(0, 16) + 'Z',
   source: 'https://ops-runner.resttime-pilot.workers.dev/registry',
@@ -70,7 +91,13 @@ const snap = {
   stopped_approval: out.filter((r) => r.status === 'stopped_approval').length,
   heldClosed: ok.filter((r) => r.heldClosed).length,
   sellable: ok.filter((r) => r.page === 'cta').length,
-  displayOffer: ok.filter((r) => r.page === 'cta').length,
+  displayOffer: liveOffer,
+  displayOfferLive: liveOffer,
+  displayOfferLastFullDay: lastFull ? Number(dailyDays[lastFull].max) : null,
+  displayOfferLastFullDayDate: lastFull,
+  displayOfferLastFullDayNote: lastFull
+    ? `آخر يوم كامل (${lastFull}): أعلى عدد صفحات عرضت العرض في اليوم ده، اتقاس ${dailyDays[lastFull].at}`
+    : 'مفيش يوم كامل متسجل لسه — أول رقم هيتسجل بعد ما يوم قاهرة يخلص',
   guardClosed: ok.filter((r) => r.page === 'guard' && !r.heldClosed).length,
   pageMissing: ok.filter((r) => r.page === 'missing').length,
   displayOfferBasis: 'متقاس من صفحة الخدمة اللي اتبنت: فيها زرار الشراء ولا لأ — مش من سجل التشغيل',
@@ -80,7 +107,7 @@ const snap = {
   excludedNote: excluded.length ? `استُثنى ${excluded.length} صف اختبار (${excluded.map((r) => r.n).join('، ')})` : '',
   merged: shards.length ? `اتضم ${shards.length} صف شق لخدمته (${shards.map((r) => r.n + '→' + r.of).join('، ')})` : '',
 };
-const typ = ' as { fetchedAt: string; source: string; rows: number; running: number; ok: number; failed: number; needs_source: number; stopped_approval: number; thin: number; heldClosed: number; sellable: number; displayOffer: number; guardClosed: number; pageMissing: number; displayOfferBasis: string; purchasable: number; purchasableBasis: string; excluded: number; excludedNote: string; merged: string };';
+const typ = ' as { fetchedAt: string; source: string; rows: number; running: number; ok: number; failed: number; needs_source: number; stopped_approval: number; thin: number; heldClosed: number; sellable: number; displayOffer: number; displayOfferLive: number; displayOfferLastFullDay: number | null; displayOfferLastFullDayDate: string | null; displayOfferLastFullDayNote: string; guardClosed: number; pageMissing: number; displayOfferBasis: string; purchasable: number; purchasableBasis: string; excluded: number; excludedNote: string; merged: string };';
 
 let f = readFileSync('src/runner.ts', 'utf8').split('\n');
 for (let i = 0; i < f.length; i++) if (f[i].startsWith('export const runnerSnapshot')) {
