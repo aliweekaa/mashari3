@@ -74,6 +74,15 @@ if (!dailyDays[todayCairo] || liveOffer > seenToday) {
 }
 const pastDays = Object.keys(dailyDays).filter((d) => d < todayCairo).sort();
 const lastFull = pastDays.length ? pastDays[pastDays.length - 1] : null;
+/* مفيش تعمير ليوم ناقص: اليوم اللي مفيش فيه قياس بيتقال عنه «مفيش سجل»، ومابيتاخدش رقم اليوم اللي قبله. */
+const cairoYesterday = cairoDate(new Date(Date.now() - 86400000));
+const gapDays = [];
+if (lastFull) {
+  for (let t = Date.parse(lastFull + 'T00:00:00Z') + 86400000; t < Date.parse(cairoYesterday + 'T00:00:00Z'); t += 86400000) {
+    const ds = new Date(t).toISOString().slice(0, 10);
+    if (!dailyDays[ds]) gapDays.push(ds);
+  }
+}
 writeFileSync(DAILY, JSON.stringify({
   note: 'أعلى عدد صفحات عرضت العرض لكل يوم قاهرة. الكاتب الوحيد: scripts/tracker-gen.mjs. اليوم اللي لسه ما خلصش بيتحدث بالزيادة بس.',
   days: dailyDays,
@@ -97,6 +106,7 @@ const snap = {
   displayOfferLastFullDayDate: lastFull,
   displayOfferLastFullDayNote: lastFull
     ? `آخر يوم كامل (${lastFull}): أعلى عدد صفحات عرضت العرض في اليوم ده، اتقاس ${dailyDays[lastFull].at}`
+      + (gapDays.length ? ` · مفيش سجل لـ${gapDays.length} يوم قبل كده (${gapDays.join('، ')}) — ومش معمّر برقم يوم تاني` : '')
     : 'مفيش يوم كامل متسجل لسه — أول رقم هيتسجل بعد ما يوم قاهرة يخلص',
   guardClosed: ok.filter((r) => r.page === 'guard' && !r.heldClosed).length,
   pageMissing: ok.filter((r) => r.page === 'missing').length,
@@ -108,6 +118,17 @@ const snap = {
   merged: shards.length ? `اتضم ${shards.length} صف شق لخدمته (${shards.map((r) => r.n + '→' + r.of).join('، ')})` : '',
 };
 const typ = ' as { fetchedAt: string; source: string; rows: number; running: number; ok: number; failed: number; needs_source: number; stopped_approval: number; thin: number; heldClosed: number; sellable: number; displayOffer: number; displayOfferLive: number; displayOfferLastFullDay: number | null; displayOfferLastFullDayDate: string | null; displayOfferLastFullDayNote: string; guardClosed: number; pageMissing: number; displayOfferBasis: string; purchasable: number; purchasableBasis: string; excluded: number; excludedNote: string; merged: string };';
+
+/* الفرق بيتقاس قبل الكتابة: النشر بيحصل بس لما رقم يتغيّر فعلاً، مش عشان الساعة بقت 23:00. */
+let prev = null;
+try {
+  const t = readFileSync('src/runner.ts', 'utf8');
+  const m = t.match(/export const runnerSnapshot = (\{[^\n]*?\}) as \{/);
+  if (m) prev = JSON.parse(m[1]);
+} catch { prev = null; }
+const WATCH = ['ok', 'failed', 'running', 'needs_source', 'stopped_approval', 'displayOfferLive', 'displayOfferLastFullDay', 'guardClosed', 'heldClosed'];
+const diffs = prev ? WATCH.filter((k) => JSON.stringify(prev[k]) !== JSON.stringify(snap[k])).map((k) => `${k}: ${JSON.stringify(prev[k])} → ${JSON.stringify(snap[k])}`) : ['أول تشغيل — مفيش نسخة سابقة'];
+console.error('change: ' + (diffs.length ? 'yes — ' + diffs.join(' · ') : 'no'));
 
 let f = readFileSync('src/runner.ts', 'utf8').split('\n');
 for (let i = 0; i < f.length; i++) if (f[i].startsWith('export const runnerSnapshot')) {
