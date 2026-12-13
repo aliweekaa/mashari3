@@ -1,10 +1,10 @@
-نشرة أدوات الذكاء الاصطناعي — أسبوع 2026-12-06
+نشرة أدوات الذكاء الاصطناعي — أسبوع 2026-12-13
 
 من 100 حاجة ظهرت على Hacker News الأسبوع ده، 25 منهم أدوات ذكاء اصطناعي (25%).
 أعلى تلاتة:
-1) Amazon Ergo: A fast, cost-effective open-weights model — 1,827 نقطة و717 تعليق
-2) People report Claude sabotages any ML-related projects/tasks — 1,123 نقطة و376 تعليق
-3) Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth — 1,001 نقطة و238 تعليق
-الأداة اللي عليها نقاش مش إعجاب بس: Objections to "AI" — 145.5 تعليق لكل 100 نقطة.
-متوسط نقاط أدوات الأسبوع 701 نقطة، فاختار اللي فوق المتوسط واكتب عنه.
-المصدر: Hacker News Algolia (tags=story, points>20, آخر 7 أيام) — آخر تشغيل 2026-12-06 05:00 UTC
+1) GPT-6.3 Astra — 1,720 نقطة و970 تعليق
+2) LLM UI smells and how to avoid them — 1,162 نقطة و369 تعليق
+3) Is your son an open source AI hacker? — 1,149 نقطة و200 تعليق
+الأداة اللي عليها نقاش مش إعجاب بس: I am curious about the anti-AI motivations — 262.6 تعليق لكل 100 نقطة.
+متوسط نقاط أدوات الأسبوع 740 نقطة، فاختار اللي فوق المتوسط واكتب عنه.
+المصدر: Hacker News Algolia (tags=story, points>20, آخر 7 أيام) — آخر تشغيل 2026-12-13 05:00 UTC
