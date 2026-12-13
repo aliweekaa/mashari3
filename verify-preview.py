@@ -6,8 +6,8 @@ Usage:
   python3 verify-preview.py --base https://aliweekaa.github.io/mashari3/ --dist /tmp/dist   # dry run
 
 Checks, in order:
-  1. expected page set built from the local dist (490 service pages + s/ops + index)
-  2. sitemap.xml: 491 URLs, every URL on the given host, set equals the expected set
+  1. expected page set built from the local dist (service pages + s/<id> + g/<id> hubs + index)
+  2. sitemap.xml: every URL on the given host, set equals the expected set (s/<id> excluded on purpose)
   3. every expected URL: HTTP 200, real HTML body, <link rel=canonical> equals the URL,
      non-empty <title>, page not a soft-404
   4. robots.txt 200 and it names the sitemap; Google verification file 200
@@ -54,8 +54,12 @@ def expected_pages(dist):
                if os.path.isdir(os.path.join(dist, "p", n))]
     ops = [f"s/{n}/" for n in sorted(os.listdir(os.path.join(dist, "s")))
            if os.path.isdir(os.path.join(dist, "s", n))]
-    all_pages = service + ops + [""]
-    sitemap_pages = [""] + service
+    # صفحات المجموعات (g/<id>/) اتضافت 11 ديسمبر ومكانتش في العدّ، فالفاحص كان بيقول
+    # «10 روابط في الخريطة مالهاش صفحة» وهو غلط: الصفحات موجودة ومبنية ومربوطة.
+    hubs = [f"g/{n}/" for n in sorted(os.listdir(os.path.join(dist, "g")))
+            if os.path.isdir(os.path.join(dist, "g", n))]
+    all_pages = service + ops + hubs + [""]
+    sitemap_pages = [""] + service + hubs
     return all_pages, sitemap_pages
 
 

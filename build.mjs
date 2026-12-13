@@ -295,11 +295,7 @@ function render(s) {
 <meta name="description" content="${esc(D)}">
 <link rel="canonical" href="${SITE_URL}p/${s.n}/">
 <meta name="robots" content="index,follow">
-<meta property="og:type" content="website">
-<meta property="og:title" content="${esc(T)}">
-<meta property="og:description" content="${esc(D)}">
-<meta property="og:url" content="${SITE_URL}p/${s.n}/">
-<meta property="og:site_name" content="mashari3">
+${ogTags(T, D, SITE_URL + 'p/' + s.n + '/')}
 ${ldFor(s, T, D)}
 <style>${CSS}</style>
 </head>
@@ -463,6 +459,7 @@ function renderIndex(site, list, pkgs = []) {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1B3A">
 <title>${site.title || 'mashari3'} — ${site.tagline || 'صفحات المشاريع'}</title>
+${ogTags((site.title || 'mashari3') + ' — ' + (site.tagline || 'صفحات المشاريع'), 'كل الخدمات اللي بتشتغل لوحدها في مكان واحد، بسعرها وطريقة طلبها على تيليجرام.', SITE_URL)}
 <meta name="description" content="فهرس المشاريع: صفحة لكل مشروع بسعره وطريقة طلبه على تيليجرام.">
 <link rel="canonical" href="${SITE_URL}">
 <style>${CSS}${IDXCSS}</style>
@@ -694,6 +691,24 @@ const feedLive = (n) => !isGated(n) || LIVE_ROWS.has(String(n));
    الشرط: الرسالة لازم تكون من الدورة الحالية للصف. صف يومي = النهاردة.
    صف أسبوعي/شهري = مش أقدم من دورته + يوم. أي رفض بيطبع سطر في اللوج بالصف
    والختم اللي لقاه والتاريخ اللي كان عايزه، ومابيسكتش. */
+/* كارت المشاركة: صورة واحدة للموقع كله (scripts/og-card.py بيولّدها).
+   ليه: كل صفحة كانت بتشارك على فيسبوك وواتساب من غير صورة، فاللينك بيبان ناقص. */
+const OG_IMG = SITE_URL + 'og.png';
+const OG_ALT = 'مشاريع — خدمات بتشتغل لوحدها وتوصلك على تيليجرام';
+const ogTags = (title, desc, url, type = 'website') => `<meta property="og:type" content="${type}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:site_name" content="mashari3">
+<meta property="og:image" content="${OG_IMG}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${OG_ALT}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${OG_IMG}">`;
+
 const GUARD = { publish: new Map(), refuse: new Map() };
 const LIVE_DIR = join(ROOT, 'data', 'live');
 const fsx = await import('node:fs');
@@ -944,6 +959,7 @@ function renderHub(h, list, running = new Set()) {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1B3A">
 <title>${esc(h.name)} — ${grp.length} خدمة | mashari3</title>
+${ogTags(h.name + ' — ' + grp.length + ' خدمة', h.desc || ('خدمات ' + h.name + ' في mashari3، بسعرها وطريقة طلبها على تيليجرام.'), SITE_URL + 'g/' + h.id + '/')}
 <meta name="description" content="${esc(h.lead)}">
 <link rel="canonical" href="${url}">
 <meta name="robots" content="index,follow">
@@ -1053,7 +1069,9 @@ for (const k of pkgs) {
   const rows = k.members.map((p) => `<a class="fee" href="../../p/${p.n}/" style="text-decoration:none;color:inherit"><span class="lbl">${p.n} · ${p.brand || p.name}</span><span class="val">${p.price} جنيه</span></a>`).join('');
   const html = `<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B1B3A">
-<title>${k.title} | باقة ${k.count} خدمة</title><meta name="description" content="${k.count} خدمة في باقة واحدة بسعر ${k.price} جنيه في الشهر."><link rel="canonical" href="${SITE_URL}s/${k.id}/"><style>${CSS}</style></head>
+<title>${k.title} | باقة ${k.count} خدمة</title><meta name="description" content="${k.count} خدمة في باقة واحدة بسعر ${k.price} جنيه في الشهر."><link rel="canonical" href="${SITE_URL}s/${k.id}/">
+${ogTags(k.title + ' | باقة ' + k.count + ' خدمة', k.count + ' خدمة في باقة واحدة بسعر ' + k.price + ' جنيه في الشهر.', SITE_URL + 's/' + k.id + '/', 'product')}
+<style>${CSS}</style></head>
 <body><header class="top"><div class="top-in"><a class="brand" href="../../"><span class="seal">${ic(k.icon || 'spark', 20)}</span><span><span class="brand-t">${k.title}</span><span class="brand-s">باقة ${k.count} خدمة على تيليجرام</span></span></a><a class="pill" href="#price">${k.price.toLocaleString('en-US')} جنيه شهرياً</a></div></header>
 <main class="wrap" id="top">
 ${pkgSellable ? `<div class="trial">${ic('info', 16)}<div><b>الدفع بتحويل على فودافون كاش</b><span>مفيش دفع أونلاين بكارت. بتحوّل، وبتكتب كودك في ملاحظات التحويل، والتفعيل بعد المراجعة مش تلقائي.</span></div></div>` : `<div class="warn">${ic('shield', 18)}<span>الباقة دي لسه مش مفتوحة للاشتراك: مفيش دفع بيتم عليها دلوقتي، والسعر المكتوب هو سعرها لما تفتح.</span></div>`}
