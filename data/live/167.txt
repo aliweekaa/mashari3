@@ -1,4 +1,4 @@
-رادار الأمن السيبراني — 2026-12-13
+رادار الأمن السيبراني — 2026-12-14
 
 قاعدة CISA فيها 1,826 ثغرات مستغلة فعلاً، آخر واحدة اتضافت 2026-12-11.
 أكتر الجهات المتأثرة: Cisco 8 · Microsoft 7 · Linux 5 · Mitel 5.
@@ -8,4 +8,4 @@
 2) JetBrains TeamCity — CVE-2026-136858 · اتضافت 2026-12-10
 3) Fortinet FortiAnalyzer and FortiManager — CVE-2026-147577 · اتضافت 2026-12-10
 اكتبها بلغة بسيطة: حدّث البرنامج، ومتفتحش لينك من حد مش عارفه.
-المصدر: CISA Known Exploited Vulnerabilities — آخر تشغيل 2026-12-13 06:15 UTC
+المصدر: CISA Known Exploited Vulnerabilities — آخر تشغيل 2026-12-14 06:15 UTC
