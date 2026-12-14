@@ -132,7 +132,9 @@ try {
 const rowsFingerprint = out.map((r) => r.n + ':' + r.status + ':' + (r.lastOk ? 'ok' : 'x')).join('|');
 const rowsHash = (() => { let h = 0; for (const ch of rowsFingerprint) { h = (h * 31 + ch.charCodeAt(0)) | 0; } return h; })();
 snap.rowsHash = rowsHash;
-const WATCH = ['ok', 'failed', 'running', 'needs_source', 'stopped_approval', 'displayOfferLive', 'displayOfferLastFullDay', 'guardClosed', 'heldClosed', 'rowsHash'];
+/* 14 ديسمبر: بوابة التغيير كانت بتقارن أرقام بس. لما «آخر يوم كامل» اتنقل من 12 إلى 13 بنفس الرقم 82،
+   البوابة قالت «مفيش تغيير» والملف كان هيفضل يقول 12-12 — تاريخ غلط جوه رقم صح. التاريخ والنص بقوا جزء من المقارنة. */
+const WATCH = ['ok', 'failed', 'running', 'needs_source', 'stopped_approval', 'displayOfferLive', 'displayOfferLastFullDay', 'displayOfferLastFullDayDate', 'displayOfferLastFullDayNote', 'guardClosed', 'heldClosed', 'rowsHash'];
 const diffs = prev ? WATCH.filter((k) => JSON.stringify(prev[k]) !== JSON.stringify(snap[k])).map((k) => `${k}: ${JSON.stringify(prev[k])} → ${JSON.stringify(snap[k])}`) : ['أول تشغيل — مفيش نسخة سابقة'];
 console.error('change: ' + (diffs.length ? 'yes — ' + diffs.join(' · ') : 'no'));
 
