@@ -1007,7 +1007,7 @@ ${ogTags(h.name + ' — ' + grp.length + ' خدمة', h.desc || ('خدمات ' +
 <body>
 <header class="cat-head">
   <div class="wrap2">
-    <a class="cat-seal" href="../../" style="text-decoration:none">${ic('spark', 22)}</a>
+    <a class="cat-seal" href="../../" style="text-decoration:none" aria-label="الرئيسية — كل الخدمات" title="الرئيسية — كل الخدمات">${ic('spark', 22)}</a>
     <h1>${esc(h.name)}</h1>
     <p>${esc(h.lead)}</p>
     <p style="opacity:.85">${esc(h.who)}</p>
