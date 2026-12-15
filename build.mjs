@@ -253,11 +253,6 @@ function render(s) {
     /* 2026-12-15: «من سنة واحدة مختلفة» جملة مش مظبوطة (الصفة ما بتوافقش «سنة واحدة»، و«مختلفة»
        مش ليها معنى لما السنة واحدة). بنصلّحها هنا على الصفحة، والتصليح في نص الصف نفسه متسجل
        في patches/row-192-message-years.md وينزل مع أول نشر مسموح. */
-    const fixYears = (x) => String(x)
-      .replace(/من\s+سنة\s+واحدة\s+مختلفة/, 'من سنة')
-      .replace(/من\s+سنتين\s+مختلفة/, 'من سنتين')
-      .replace(/من\s+(\d+)\s+سنين\s+مختلفة/, 'من $1 سنين')
-      .replace(/من\s+(\d+)\s+سنة\s+مختلفة/, 'من $1 سنة');
     const liveRaw = LIVEP && Array.isArray(LIVEP.lines)
       ? (LIVEP.lines.map((l) => String(l).trim()).find((l) => /^جمعت\s/.test(l)) || null)
       : null;
@@ -301,7 +296,7 @@ function render(s) {
   const naSteps = '<li><b>الصفحة دي وصف للخدمة</b> — مفيش اشتراك مفتوح دلوقتي.</li><li><b>مفيش اشتراك متاح</b> — المصدر اللي الخدمة بتقرا منه مش متاح لنا من مصدر مسموح.</li><li><b>لو المصدر بقى متاح</b> — الاشتراك بيفتح، وبيوصلك نفس شكل الرسالة اللي فوق.</li>';
   const closedSteps = na ? naSteps : mm ? '<li><b>الصفحة دي وصف للخدمة</b> — مفيش اشتراك مفتوح دلوقتي.</li><li><b>الاشتراك بيفتح</b> — لما الخدمة تطلّع الرسالة الموصوفة فوق.</li><li><b>وقتها بيوصلك نفس شكل الرسالة</b> — اللي فوق، والسعر زي ما هو.</li>' : '<li><b>الصفحة دي وصف للخدمة</b> — مفيش اشتراك مفتوح دلوقتي.</li><li><b>الاشتراك بيفتح لوحده</b> — مع أول نتيجة حقيقية من المصدر.</li><li><b>وقتها بيوصلك نفس شكل الرسالة</b> — اللي فوق، والسعر زي ما هو.</li>';
   const fees = s.fees.map((f) => { const v = f.l === 'الدفع' ? (verified ? 'فودافون كاش' : 'بالطلب من البوت على تيليجرام') : f.v; return `<div class="fee"><span class="lbl">${f.l}${f.s ? `<small>${f.s}</small>` : ''}</span><span class="val">${v}</span></div>`; }).join('');
-  const msgs = LIVEP && LIVEP.lines ? LIVEP.lines.map((l) => `<div class="line"><span class="dot"></span><span>${esc(l)}</span></div>`).join('') : (s.sample || []).map((m) => `<div class="line"><span class="dot"></span><span><b>${m.t}</b>${m.d ? `<small>${m.d}</small>` : ''}</span></div>`).join('');
+  const msgs = LIVEP && LIVEP.lines ? LIVEP.lines.map((l) => `<div class="line"><span class="dot"></span><span>${esc(String(s.n) === '192' ? fixYears(l) : l)}</span></div>`).join('') : (s.sample || []).map((m) => `<div class="line"><span class="dot"></span><span><b>${m.t}</b>${m.d ? `<small>${m.d}</small>` : ''}</span></div>`).join('');
   const ctaP = String(s.ctaP || '').replace(/^ابعت على واتساب/, 'افتح البوت على تيليجرام');
   /* سطر الساعة في الفوتر بيعيد الميعاد اللي فوق، وصف السعر بيقول نفس الجملة، فبيتشال. */
   const foot = s.foot.filter((f) => f.i !== 'clock').map((f) => `<div class="row">${ic(f.i)}<span>${f.t.replace('الطلب والدفع بيتفق عليهم على واتساب', 'الطلب من البوت على تيليجرام، والدفع بيتفق عليه بعد الطلب')}</span></div>`).join('');
@@ -750,6 +745,14 @@ const ogTags = (title, desc, url, type = 'website') => `<meta property="og:type"
 <meta name="twitter:image" content="${OG_IMG}">`;
 
 const GUARD = { publish: new Map(), refuse: new Map() };
+/* 2026-12-15: «من سنة واحدة مختلفة» جملة مش مظبوطة (الصفة ما بتوافقش «سنة واحدة»، و«مختلفة»
+   مالهاش معنى لما السنة واحدة). التصليح هنا للعرض على الصفحة بس — الأرقام زي ما هي.
+   التصليح في نص الصف نفسه (كود الوركر) متسجل في patches/row-192-message-years.md. */
+const fixYears = (x) => String(x)
+  .replace(/من\s+سنة\s+واحدة\s+مختلفة/, 'من سنة')
+  .replace(/من\s+سنتين\s+مختلفة/, 'من سنتين')
+  .replace(/من\s+(\d+)\s+سنين\s+مختلفة/, 'من $1 سنين')
+  .replace(/من\s+(\d+)\s+سنة\s+مختلفة/, 'من $1 سنة');
 const LIVE_DIR = join(ROOT, 'data', 'live');
 const fsx = await import('node:fs');
 try { fsx.mkdirSync(LIVE_DIR, { recursive: true }); } catch {}
