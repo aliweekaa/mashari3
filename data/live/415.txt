@@ -1,13 +1,13 @@
-إطلاقات جديدة — 2026-12-14
+إطلاقات جديدة — 2026-12-15
 
 المنتجات: 40 · في آخر 7 أيام: 40 · أقدم: 0 · مجموعهم 40.
 عليها بيانات تواصل: 0 · من غير اسم مؤسس: 0.
 المنصات: Hacker News 40.
 أحدث الإطلاقات:
-1) LLM-bench-diff – Zero-dep Python CLI for LLM diffs and cost scorecards — Hacker News · 5UM-AN · نزل قبل مفيش يوم
-2) AI Slop Machine, a satirical browser clicker game — Hacker News · atakmim · نزل قبل مفيش يوم
-3) Planckstar Agents – memory for AI agents that you can open in 3D — Hacker News · mihistoria148 · نزل قبل مفيش يوم
-4) AGY MPM Kit – Guardrails, hooks, and isolated review for coding agents — Hacker News · iceraven · نزل قبل مفيش يوم
-الأكثر تفاعل: A robot that physically operate an iPhone بـ15 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
+1) CausalDamper – Zero-dep CLI for AI-agent PR churn and abandonment — Hacker News · Integrityo · نزل قبل مفيش يوم
+2) FPGAtor – browser-based Verilog/VHDL FPGA toolchain — Hacker News · mmaly · نزل قبل مفيش يوم
+3) Gremlins – Go mutation testing that a coding agent can run end to end — Hacker News · k3rn31 · نزل قبل مفيش يوم
+4) Come and Pull the Toilet Paper — Hacker News · iRockTJ · نزل قبل مفيش يوم
+الأكثر تفاعل: SVG that boots Linux بـ26 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
 راسل المؤسس في أول أسبوعين: بعدها بيبقى عنده مورّدين وأدوات واختياراته اتقفلت.
-المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-14 08:00 بتوقيت القاهرة
+المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-15 08:00 بتوقيت القاهرة
