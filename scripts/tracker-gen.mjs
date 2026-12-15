@@ -2,7 +2,7 @@
    Counts are per SERVICE: a test row is not a service, and a shard row (kind "shard",
    of "<service>") belongs to its service and must not be counted twice.
    Exclusions are printed, so a number can be checked by whoever reads it. */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const src = process.argv[2] || '/tmp/reg.json';
@@ -68,6 +68,20 @@ let dailyDays = {};
 try { dailyDays = JSON.parse(readFileSync(DAILY, 'utf8')).days || {}; } catch { dailyDays = {}; }
 const todayCairo = cairoDate();
 const liveOffer = ok.filter((r) => r.page === 'cta').length;
+/* 15 ديسمبر 2026: صفحة ممكن تعرض نتيجة متحققة بتاريخها ومتبيعش (صف وقع ومعه نتيجة قديمة).
+   الأرقام دي بتتقاس من الـHTML المبني، مش من السجل — نفس قاعدة رقم العرض. */
+let resultPages = 0, datedPages = 0, resultNotSellable = 0;
+try {
+  for (const d of readdirSync(pagesDir + '/p', { withFileTypes: true })) {
+    if (!d.isDirectory()) continue;
+    let h = '';
+    try { h = readFileSync(pagesDir + '/p/' + d.name + '/index.html', 'utf8'); } catch { continue; }
+    const hasResult = h.includes('آخر رسالة فعلية') || h.includes('رسالة حقيقية');
+    const hasCta = h.includes('class="sticky"');
+    if (hasResult) { resultPages++; if (!hasCta) resultNotSellable++; }
+    if (h.includes('آخر تحقق:')) datedPages++;
+  }
+} catch {}
 const seenToday = dailyDays[todayCairo] ? Number(dailyDays[todayCairo].max) || 0 : 0;
 if (!dailyDays[todayCairo] || liveOffer > seenToday) {
   dailyDays[todayCairo] = { max: Math.max(liveOffer, seenToday), at: new Date().toISOString().slice(0, 16) + 'Z', basis: 'عدد صفحات العرض المتقاس من البناء في التشغيل ده' };
@@ -103,6 +117,9 @@ const snap = {
   displayOffer: liveOffer,
   rowsHash: 0,
   displayOfferLive: liveOffer,
+  displayResult: resultPages,
+  displayResultDated: datedPages,
+  displayResultNotSellable: resultNotSellable,
   displayOfferLastFullDay: lastFull ? Number(dailyDays[lastFull].max) : null,
   displayOfferLastFullDayDate: lastFull,
   displayOfferLastFullDayNote: lastFull
@@ -118,7 +135,7 @@ const snap = {
   excludedNote: excluded.length ? `استُثنى ${excluded.length} صف اختبار (${excluded.map((r) => r.n).join('، ')})` : '',
   merged: shards.length ? `اتضم ${shards.length} صف شق لخدمته (${shards.map((r) => r.n + '→' + r.of).join('، ')})` : '',
 };
-const typ = ' as { fetchedAt: string; source: string; rows: number; running: number; ok: number; failed: number; needs_source: number; stopped_approval: number; thin: number; heldClosed: number; sellable: number; displayOffer: number; displayOfferLive: number; displayOfferLastFullDay: number | null; displayOfferLastFullDayDate: string | null; displayOfferLastFullDayNote: string; guardClosed: number; pageMissing: number; displayOfferBasis: string; purchasable: number; purchasableBasis: string; excluded: number; excludedNote: string; merged: string };';
+const typ = ' as { fetchedAt: string; source: string; rows: number; running: number; ok: number; failed: number; needs_source: number; stopped_approval: number; thin: number; heldClosed: number; sellable: number; displayOffer: number; displayOfferLive: number; displayResult: number; displayResultDated: number; displayResultNotSellable: number; displayOfferLastFullDay: number | null; displayOfferLastFullDayDate: string | null; displayOfferLastFullDayNote: string; guardClosed: number; pageMissing: number; displayOfferBasis: string; purchasable: number; purchasableBasis: string; excluded: number; excludedNote: string; merged: string };';
 
 /* الفرق بيتقاس قبل الكتابة: النشر بيحصل بس لما رقم يتغيّر فعلاً، مش عشان الساعة بقت 23:00. */
 let prev = null;
@@ -134,7 +151,7 @@ const rowsHash = (() => { let h = 0; for (const ch of rowsFingerprint) { h = (h 
 snap.rowsHash = rowsHash;
 /* 14 ديسمبر: بوابة التغيير كانت بتقارن أرقام بس. لما «آخر يوم كامل» اتنقل من 12 إلى 13 بنفس الرقم 82،
    البوابة قالت «مفيش تغيير» والملف كان هيفضل يقول 12-12 — تاريخ غلط جوه رقم صح. التاريخ والنص بقوا جزء من المقارنة. */
-const WATCH = ['ok', 'failed', 'running', 'needs_source', 'stopped_approval', 'displayOfferLive', 'displayOfferLastFullDay', 'displayOfferLastFullDayDate', 'displayOfferLastFullDayNote', 'guardClosed', 'heldClosed', 'rowsHash'];
+const WATCH = ['ok', 'failed', 'running', 'needs_source', 'stopped_approval', 'displayOfferLive', 'displayOfferLastFullDay', 'displayOfferLastFullDayDate', 'displayOfferLastFullDayNote', 'displayResult', 'displayResultDated', 'displayResultNotSellable', 'guardClosed', 'heldClosed', 'rowsHash'];
 const diffs = prev ? WATCH.filter((k) => JSON.stringify(prev[k]) !== JSON.stringify(snap[k])).map((k) => `${k}: ${JSON.stringify(prev[k])} → ${JSON.stringify(snap[k])}`) : ['أول تشغيل — مفيش نسخة سابقة'];
 console.error('change: ' + (diffs.length ? 'yes — ' + diffs.join(' · ') : 'no'));
 
