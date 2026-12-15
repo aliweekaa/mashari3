@@ -245,6 +245,18 @@ function render(s) {
   const bot = 'https://t.me/mashari3na_bot?start=' + encodeURIComponent(s.n);
   const sellable = !na && feedLive(s.n) && !GUARD.refuse.has(String(s.n));
   const LIVEP = GUARD.publish.get(String(s.n)) || null;
+  /* 2026-12-15: السطر «جمعت 4 دراسات في تدريب الذاكرة والتركيز، من 3 سنين مختلفة» كان نص ثابت
+     مكتوب بالإيد في data/p-191-200.json، وبيتعرض على صفحة عامة كإنه رقم من البيانات — وهو رقم غلط.
+     بقى يتولد من سطر الرسالة الحقيقية نفسه (الصف 192 بيولّده من عدده الفعلي)، ولو مفيش رسالة
+     حقيقية بيتشال السطر خالص بدل ما يتقال غلط. */
+  if (String(s.n) === '192' && Array.isArray(s.features)) {
+    const liveCount = LIVEP && Array.isArray(LIVEP.lines)
+      ? (LIVEP.lines.map((l) => String(l).trim()).find((l) => /^جمعت\s/.test(l)) || null)
+      : null;
+    s = { ...s, features: s.features.map((f, i) => (i === 1 ? (liveCount ? { ...f, d: liveCount } : null) : f)).filter(Boolean) };
+    if (!liveCount) console.log('192: السطر الرقمي اتشال — مفيش رسالة حقيقية تتولد منها الأرقام');
+    else console.log('192: السطر الرقمي اتولد من الرسالة: ' + liveCount);
+  }
   const orderHref = sellable ? (bot || wa) : '#price';
   const orderIc = sellable ? (bot ? ic('tg', 18) : ic('wa', 18)) : ic('clock', 18);
   const orderLbl = sellable ? (bot ? 'ابدأ من البوت على تيليجرام' : 'اطلب على واتساب') : 'الاشتراك لسه مش مفتوح';
