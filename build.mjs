@@ -412,8 +412,13 @@ ${sellable ? `<div class="sticky"><div class="sticky-in"><span class="p"><small>
 
 const IDXCSS = `
 .why{margin:10px 4px 0;font-size:.8rem;color:var(--mut);line-height:1.9}
-.cat-head{background:var(--navy);color:#fff;padding:30px 0 26px}
-.cat-head .wrap2{max-width:880px;margin:0 auto;padding:0 16px}
+/* حارس عرض: الهيدر كان بيطلع أفقي على الموبايل لما أي عنصر جوّاه يبقى أعرض من الشاشة.
+   min-width:0 على الحاوية، وwrap للكلام الطويل، ومنع أي عنصر إنه يفرض عرضه على الصفحة. */
+body{overflow-x:clip}
+.cat-head{background:var(--navy);color:#fff;padding:30px 0 26px;overflow-x:clip}
+.cat-head .wrap2{max-width:880px;margin:0 auto;padding:0 16px;min-width:0}
+.cat-head h1,.cat-head p{overflow-wrap:anywhere}
+.cat-count,.cat-head .pill{max-width:100%}
 .cat-seal{width:46px;height:46px;border-radius:14px;background:var(--gold);color:var(--navy);display:grid;place-items:center;box-shadow:0 6px 18px rgba(200,162,74,.35);margin-bottom:14px}
 .cat-head h1{font-size:1.45rem;margin:0 0 8px;font-weight:800;line-height:1.4}
 .cat-head p{margin:0;color:#CBD3E4;font-size:.92rem;line-height:1.75;max-width:34rem}
@@ -428,8 +433,8 @@ main.cat{max-width:880px;margin:0 auto;padding:22px 16px 64px}
 .pn{font-size:.72rem;font-weight:800;color:var(--gold2);letter-spacing:.04em}
 .pt{font-size:1.02rem;font-weight:800;line-height:1.45}
 .pp{font-size:.86rem;color:var(--mut);line-height:1.75}
-.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
-.pprice{background:var(--soft);color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:800}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);flex-wrap:wrap;min-width:0}
+.pprice{background:var(--soft);color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:800;max-width:100%;overflow-wrap:anywhere}
 .pgo{color:var(--gold2);font-weight:800;font-size:.8rem;white-space:nowrap}
 .cat-foot{margin:26px 0 0;font-size:.76rem;color:var(--mut);line-height:1.9;text-align:center}
 .catcta{display:flex;flex-direction:column;gap:10px;background:linear-gradient(150deg,#0B1B3A,#17325F);color:#fff;border-radius:18px;padding:16px 18px;margin:0 0 20px;box-shadow:0 10px 26px rgba(11,27,58,.18)}
@@ -439,8 +444,8 @@ main.cat{max-width:880px;margin:0 auto;padding:22px 16px 64px}
 .catcta.end{margin:24px 0 0}
 .searchbar{display:none;position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(11,27,58,.06);padding:10px 0;margin:0 0 14px}
 html.js .searchbar{display:block}
-.searchbar .in{max-width:880px;margin:0 auto;padding:0 16px;display:flex;gap:8px;align-items:center}
-.searchbar input{flex:1;font:inherit;font-size:.95rem;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy)}
+.searchbar .in{max-width:880px;margin:0 auto;padding:0 16px;display:flex;gap:8px;align-items:center;min-width:0}
+.searchbar input{flex:1;min-width:0;font:inherit;font-size:.95rem;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy)}
 .searchbar input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .searchbar .clr{display:none;font:inherit;font-size:.8rem;font-weight:700;border:1px solid var(--line);background:var(--soft);color:var(--navy);border-radius:12px;padding:11px 12px;cursor:pointer}
 .search-count{display:none;max-width:880px;margin:0 auto;padding:0 16px 4px;font-size:.78rem;font-weight:700;color:var(--mut)}
