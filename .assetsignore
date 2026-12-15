@@ -1,0 +1,17 @@
+# ملفات مش جزء من الموقع المنشور.
+# المشروع Direct Upload (مش مبني من الريبو)، فكل ملف هنا بيتحط في الجذر بيتنشر للعامة
+# على mashari3.pages.dev. الملفات دي داخلية: تشغيل، مصدر، وبيانات.
+# اتأكدت ١٥ ديسمبر إن RUNBOOK.md وCOMPLETENESS.md وbuild.mjs وdata/*.json
+# كانوا مفتوحين للعامة (HTTP 200) — البوابة دي بتقفلهم.
+*.md
+build.mjs
+registry-rate.mjs
+verify-preview.py
+scripts/
+data/
+docs/
+lib/
+.gitignore
+package.json
+package-lock.json
+node_modules/
