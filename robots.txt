@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mashari3.pages.dev/sitemap.xml
+Sitemap: https://aliweekaa.github.io/mashari3/sitemap.xml
