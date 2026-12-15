@@ -30,7 +30,7 @@ if [ "${DRY:-0}" = 1 ]; then echo "DRY: وقفت قبل النشر"; exit 0; fi
 # النشر من مجلد عام بس. المشروع Direct Upload، فأي ملف في الجذر بيتنشر للعامة —
 # واتأكدنا ١٥ ديسمبر إن RUNBOOK.md وbuild.mjs وdata/*.json كانوا مفتوحين على الدومين.
 STAGE="$W/public"; mkdir -p "$STAGE"
-for item in index.html p g s robots.txt sitemap.xml sitemap-index.xml og.png; do
+for item in index.html p g s robots.txt sitemap.xml sitemap-index.xml og.png _redirects; do
   [ -e "$item" ] && cp -a "$item" "$STAGE"/
 done
 for f in *.html *.txt *.png *.svg *.ico *.webmanifest; do
