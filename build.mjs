@@ -250,9 +250,18 @@ function render(s) {
      بقى يتولد من سطر الرسالة الحقيقية نفسه (الصف 192 بيولّده من عدده الفعلي)، ولو مفيش رسالة
      حقيقية بيتشال السطر خالص بدل ما يتقال غلط. */
   if (String(s.n) === '192' && Array.isArray(s.features)) {
-    const liveCount = LIVEP && Array.isArray(LIVEP.lines)
+    /* 2026-12-15: «من سنة واحدة مختلفة» جملة مش مظبوطة (الصفة ما بتوافقش «سنة واحدة»، و«مختلفة»
+       مش ليها معنى لما السنة واحدة). بنصلّحها هنا على الصفحة، والتصليح في نص الصف نفسه متسجل
+       في patches/row-192-message-years.md وينزل مع أول نشر مسموح. */
+    const fixYears = (x) => String(x)
+      .replace(/من\s+سنة\s+واحدة\s+مختلفة/, 'من سنة')
+      .replace(/من\s+سنتين\s+مختلفة/, 'من سنتين')
+      .replace(/من\s+(\d+)\s+سنين\s+مختلفة/, 'من $1 سنين')
+      .replace(/من\s+(\d+)\s+سنة\s+مختلفة/, 'من $1 سنة');
+    const liveRaw = LIVEP && Array.isArray(LIVEP.lines)
       ? (LIVEP.lines.map((l) => String(l).trim()).find((l) => /^جمعت\s/.test(l)) || null)
       : null;
+    const liveCount = liveRaw ? fixYears(liveRaw) : null;
     s = { ...s, features: s.features.map((f, i) => (i === 1 ? (liveCount ? { ...f, d: liveCount } : null) : f)).filter(Boolean) };
     if (!liveCount) console.log('192: السطر الرقمي اتشال — مفيش رسالة حقيقية تتولد منها الأرقام');
     else console.log('192: السطر الرقمي اتولد من الرسالة: ' + liveCount);
