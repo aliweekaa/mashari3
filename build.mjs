@@ -334,7 +334,7 @@ ${ldFor(s, T, D)}
   <div class="card">
     <div class="msg"><div class="mh">${ic('wa', 15)}<b>${s.sampleHead}</b><span>· ${LIVEP ? LIVEP.when : s.sampleWhen}</span></div>${msgs}</div>
     <p class="src">${LIVEP ? 'دي آخر رسالة وصلت من التشغيل، بتاريخها. الأرقام من المصدر مش مكتوبة بالإيد.' : s.sampleNote}</p>
-    ${LIVEP && LIVEP.stale ? `<p class="src" style="border:1px solid #E4C97E;background:#FFF8E5;border-radius:12px;padding:10px 12px;margin-top:8px"><b>الأرقام دي من آخر تشغيل ناجح بتاريخ ${esc(LIVEP.stamp)}</b> — مش من النهاردة. عرض حقيقي ومتحقق، ومكتوب جنبه تاريخه عشان مايتقريش كإنه رقم النهاردة.</p>` : ''}
+    ${LIVEP && LIVEP.stale ? `<p class="src" style="border:1px solid #E4C97E;background:#FFF8E5;border-radius:12px;padding:10px 12px;margin-top:8px"><b>آخر تحقق: ${esc(arDate(LIVEP.stamp))}</b> — الأرقام دي من آخر تشغيل ناجح بتاريخ ${esc(LIVEP.stamp)}، مش من النهاردة. عرض حقيقي ومتحقق، ومكتوب جنبه تاريخه عشان مايتقريش كإنه رقم النهاردة.</p>` : ''}
     ${sampleCaption}
   </div>` : ''}
   ${na ? '' : `<h2 class="h2" id="price">السعر <span class="rule"></span> <small>بالجنيه المصري</small></h2>
@@ -589,6 +589,10 @@ const H406 = (() => {
    المصدر: /registry بتاع المشغّل — الصف اللي status=running و lastOk=true بس هو اللي بيفتح الاشتراك.
    لو الطلب فشل، القائمة بتفضل فاضية والصفحات المحجوزة بتفضل مقفولة (ناحية الأمان). */
 const LIVE_ROWS = new Set();
+/* 15 ديسمبر 2026 — حكم علي: «الصفحة بتتقفل في حالة واحدة بس: مفيش عرض متحقق خالص».
+   الصف اللي وقع النهاردة ومعه نتيجة قديمة متحققة بيعرضها بتاريخها، والاشتراك يفضل مقفول عليه
+   لحد ما بينجح في الدورة الحالية (LIVE_ROWS هي بوابة البيع، وHELD_ROWS للعرض بس). */
+const HELD_ROWS = new Set();
 const REG = new Map();
 try {
   const r = await fetch('https://ops-runner.resttime-pilot.workers.dev/registry', { cache: 'no-store' });
@@ -596,6 +600,7 @@ try {
     const j = await r.json();
     for (const row of (j.table || [])) REG.set(String(row.n), row);
     for (const row of (j.table || [])) if (row.status === 'running' && row.lastOk) LIVE_ROWS.add(String(row.n));
+    for (const row of (j.table || [])) if (row.status === 'running' && !row.lastOk) HELD_ROWS.add(String(row.n));
     /* لقطة للسجل: أول نجاح لكل صف ومعدّل التغيّر. بتتكتب في data/registry-history.jsonl
        وبتتكومّت مع البناء. لو الكتابة فشلت، البناء بيكمّل — السجل مش شرط للصفحات. */
     try {
@@ -741,7 +746,7 @@ const freshEnough = (n, day) => {
   const ageDays = Math.round((Date.parse(todayCairo) - Date.parse(day)) / 86400000);
   return ageDays <= Math.ceil(every / 1440) + 1;
 };
-const guardTargets = [...LIVE_ROWS].filter((n) => n !== '406' && !CLOSED[n]);
+const guardTargets = [...new Set([...LIVE_ROWS, ...HELD_ROWS])].filter((n) => n !== '406' && !CLOSED[n]);
 for (const n of Object.keys(CLOSED)) if (LIVE_ROWS.has(n)) console.log('GUARD CLOSED-BY-REASON ' + n + ' | page closed, reason on the page');
 /* 406 هو الصف اللي الموقع كله بيقوده — نفس الحارس، من غير استثناء.
    نسخة محفوظة من غير تاريخ متحقَّق = نفس العيب، فالرفض بيطبع سطر والصفحة بتتقفل. */
@@ -804,6 +809,14 @@ const guardWorker = async () => {
 await Promise.all(Array.from({ length: 8 }, guardWorker));
 console.log('GUARD SUMMARY | publish ' + GUARD.publish.size + ' | refuse ' + GUARD.refuse.size + ' | closed-by-reason ' + Object.keys(CLOSED).length);
 const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/* «2026-12-06» -> «6 ديسمبر 2026»: التاريخ يتقري بالعربي على الصفحة، مش ISO. */
+const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const arDate = (st) => {
+  const m = String(st || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return String(st || '');
+  const d = Number(m[3]), mo = Number(m[2]) - 1;
+  return d + ' ' + (AR_MONTHS[mo] || '') + ' ' + m[1];
+};
 // يرسم نص الرسالة كما هو حرفياً: كل سطر في عنصر مستقل باتجاهه، والروابط معزولة LTR بلون مميز. مفيش أي تغيير في النص نفسه.
 const mail406 = (txt) => String(txt).split('\n').map((line) => {
   const h = esc(line).replace(/(https?:\/\/[^\s<]+)/g, (u) => `<a class="lk" href="${u}">${u}</a>`);
