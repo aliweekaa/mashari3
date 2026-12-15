@@ -27,6 +27,22 @@ if [ "${DRY:-0}" = 1 ]; then echo "DRY: وقفت قبل النشر"; exit 0; fi
 [ "${CONFIRM:-}" = yes ] || { echo "RED: محتاج CONFIRM=yes من كلمة علي قبل النشر"; exit 1; }
 [ -s "$TOKF" ] || { echo "RED: مفيش توكن في CLOUDFLARE_API_TOKEN_FILE"; exit 1; }
 
+# النشر من مجلد عام بس. المشروع Direct Upload، فأي ملف في الجذر بيتنشر للعامة —
+# واتأكدنا ١٥ ديسمبر إن RUNBOOK.md وbuild.mjs وdata/*.json كانوا مفتوحين على الدومين.
+STAGE="$W/public"; mkdir -p "$STAGE"
+for item in index.html p g s robots.txt sitemap.xml sitemap-index.xml og.png; do
+  [ -e "$item" ] && cp -a "$item" "$STAGE"/
+done
+for f in *.html *.txt *.png *.svg *.ico *.webmanifest; do
+  [ -e "$f" ] || continue; [ "$f" = index.html ] && continue
+  cp -a "$f" "$STAGE"/ 2>/dev/null
+done
+PUB=$(find "$STAGE" -type f | wc -l)
+LEAK=$(find "$STAGE" -type f \( -name '*.md' -o -name '*.mjs' -o -name '*.py' \) | wc -l)
+echo "public files: $PUB · internal leaked into stage: $LEAK"
+[ "$LEAK" = 0 ] || { echo "RED: internal files in the public stage"; exit 1; }
+
+cd "$STAGE" || exit 1
 CLOUDFLARE_API_TOKEN="$(cat "$TOKF")" CLOUDFLARE_ACCOUNT_ID="$ACCOUNT" \
   npx --yes wrangler@3.112.0 pages deploy . --project-name="$PROJECT" --branch=main --commit-dirty=true 2>&1 | tail -6 \
   || { echo "RED: wrangler deploy failed"; exit 1; }
