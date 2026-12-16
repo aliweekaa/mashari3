@@ -1221,3 +1221,34 @@ console.log('index.html', Buffer.byteLength(indexHtml), 'bytes; sitemap URLs:', 
 // rebuild trigger: 2026-12-06 10:45 EET — Jooble مصر وصل للحمولة (254 إعلان مصري)، والصفحة بتتبع /r/406 فبتتحدّث مع البناء.
 
 // rebuild trigger: 2026-12-07 07:25 EET — the scheduled run did not fire, so this commit triggers the build and 406 follows today's payload.
+
+/* 404 حقيقية — 16 ديسمبر 2026.
+   أي مسار مش موجود كان بيرجّع 200 بنفس بايتات الرئيسية، فجوجل كان بيشوف
+   روابط مكررة بلا نهاية وsoft 404 لكل مسار وهمي.
+   Cloudflare Pages بيسلّم 404.html تلقائيًا لو الملف موجود في جذر المخرجات. */
+{
+  const hubs = [...new Set(projects.map((p) => hubOf(p.n)).filter(Boolean))];
+  const links = hubs.map((h) => '<li><a href="/g/' + h.id + '/">' + esc(h.name) + '</a></li>').join('');
+  const css = ':root{--navy:#0B1B3A;--navy2:#17325F;--gold:#C8A24A;--paper:#F6F4EE;--ink:#14213D;--mut:#5B6478;--line:#E4DCC9}'
+    + '*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8}'
+    + '.wrap{max-width:640px;margin:0 auto;padding:40px 20px 64px}'
+    + '.card{background:linear-gradient(150deg,var(--navy),var(--navy2));color:#fff;border-radius:18px;padding:28px 22px;box-shadow:0 12px 30px rgba(11,27,58,.22)}'
+    + '.k{display:inline-block;font-size:.72rem;font-weight:700;color:var(--gold);border:1px solid rgba(200,162,74,.42);background:rgba(200,162,74,.13);border-radius:999px;padding:4px 12px;margin-bottom:14px}'
+    + 'h1{margin:0 0 10px;font-size:1.5rem;line-height:1.4}p{margin:0 0 8px;color:#D6DCEA;font-size:.92rem}'
+    + 'a.btn{display:inline-flex;align-items:center;justify-content:center;margin-top:16px;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:700;border-radius:12px;padding:12px 18px}'
+    + 'h2{margin:26px 0 10px;font-size:1.05rem;color:var(--navy)}ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}'
+    + 'li a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--navy);font-size:.9rem}'
+    + 'small{display:block;margin-top:22px;color:var(--mut);font-size:.78rem}';
+  const body = '<div class="card"><span class="k">404</span><h1>الصفحة دي مش موجودة</h1>'
+    + '<p>اللينك اللي فتحته مش على الموقع. ممكن يكون قديم، أو فيه غلطة في الحروف.</p>'
+    + '<p>مفيش حاجة اتلغي — الخدمات كلها زي ما هي من الصفحة الرئيسية.</p>'
+    + '<a class="btn" href="/">افتح الصفحة الرئيسية</a></div>'
+    + '<h2>أقسام الموقع</h2><ul>' + links + '</ul>'
+    + '<small>لو إنت صاحب الموقع وشايف الصفحة دي على لينك المفروض يكون شغال، ده عيب في الموقع نفسه.</small>';
+  const html = '<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
+    + '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+    + '<meta name="robots" content="noindex,follow">\n<title>الصفحة مش موجودة | مشاريع</title>\n'
+    + '<style>' + css + '</style>\n</head>\n<body>\n<div class="wrap">' + body + '</div>\n</body>\n</html>\n';
+  writeFileSync(join(ROOT, '404.html'), html);
+  console.log('404.html written');
+}
