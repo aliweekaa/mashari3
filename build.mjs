@@ -122,6 +122,7 @@ a{color:inherit}
 /* ---------------- icons ---------------- */
 
 const P = {
+  layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
   users: '<circle cx="9" cy="8" r="2.5"/><circle cx="16.4" cy="9.6" r="2"/><path d="M4.5 19.2c0-2.7 2-4.6 4.5-4.6s4.5 1.9 4.5 4.6"/><path d="M14.8 19.2c0-2 1.2-3.4 2.9-3.4s2.7 1.2 2.7 3.4"/>',
   mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M4.2 7.2l7.8 5.6 7.8-5.6"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.4V12l3 1.9"/>',
