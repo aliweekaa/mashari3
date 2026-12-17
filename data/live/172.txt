@@ -9,4 +9,4 @@
 4) Hut-hzf/ung220z-tool — 8,214 نجمة · MIT · ung220z-tool 是一个针对 UNG220Z，另含中兴/烽火/华为/九联多厂商适配、固件指纹识别与分家族排障建议的一键凭据提取工具，
 5) alesha-pro/llm.asm — 7,209 نجمة · MIT · Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving A
 اختار واحدة وجربها بنفسك قبل ما تنشر، والرخصة الحرة مش معناها إنها مجانية في الاستضافة.
-المصدر: GitHub search API (created:>30d, license:mit) — آخر تشغيل 2026-12-13 07:46 بتوقيت القاهرة
+المصدر: GitHub search API (created:>30d, license:mit) — آخر تشغيل 2026-12-13 05:46 UTC
