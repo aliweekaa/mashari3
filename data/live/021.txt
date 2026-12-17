@@ -1,9 +1,9 @@
-مراقب تحديثات سياسات المنصات — 2026-12-16 20:31 UTC
+مراقب تحديثات سياسات المنصات — 2026-12-17 04:30 UTC
 
-اتغيرت 1 صفحة من 4:
-- أسئلة Telegram: أول الجديد: «If you log out and in again, you will lose all your Secret Chats.»
+اتغيرت 2 صفحة من 4:
+- سياسة محتوى YouTube: أول الجديد: «Nasza platforma to miejsce, w którym zachęcamy do dzielenia się różnymi poglądami.»
+  https://www.youtube.com/howyoutubeworks/policies/community-guidelines/
+- أسئلة Telegram: أول الجديد: «Q: Is Telegram a “very large online platform” according to the EU Digital Services Act?»
   https://telegram.org/faq
 
-صفحات رجعت نسخة مختلفة النهاردة واتجاهلت: سياسة محتوى YouTube
-
-المصدر: 4 صفحات سياسات رسمية — آخر فحص 2026-12-16 20:31 UTC
+المصدر: 4 صفحات سياسات رسمية — آخر فحص 2026-12-17 04:30 UTC
