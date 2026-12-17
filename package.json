@@ -1,0 +1,8 @@
+{
+  "name": "mashari3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:live": "node test/mashari3-live-check.mjs --links"
+  }
+}

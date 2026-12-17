@@ -44,6 +44,35 @@ LEAK=$(find "$STAGE" -type f \( -name '*.md' -o -name '*.mjs' -o -name '*.py' \)
 echo "public files: $PUB · internal leaked into stage: $LEAK"
 [ "$LEAK" = 0 ] || { echo "RED: internal files in the public stage"; exit 1; }
 
+# ---------- فحص الحي + رجوع تلقائي ----------
+# النسخة السابقة لازم تتقرا قبل النشر، عشان لو الفحص فشل نرجع لها.
+prev_deployment() {
+  CLOUDFLARE_API_TOKEN="$(cat "$TOKF")" CF_ACCT="$ACCOUNT" CF_PROJ="$PROJECT" \
+  node --input-type=module -e '
+    const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CF_ACCT}/pages/projects/${process.env.CF_PROJ}/deployments?per_page=25`, { headers: { Authorization: "Bearer " + process.env.CLOUDFLARE_API_TOKEN } });
+    const j = await r.json();
+    const prod = (j.result || []).filter((d) => d.environment === "production");
+    process.stdout.write(prod.length ? prod[0].id : "");
+  ' 2>/dev/null
+}
+
+rollback_to() {
+  CLOUDFLARE_API_TOKEN="$(cat "$TOKF")" CF_ACCT="$ACCOUNT" CF_PROJ="$PROJECT" CF_DEP="$1" \
+  node --input-type=module -e '
+    const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CF_ACCT}/pages/projects/${process.env.CF_PROJ}/deployments/${process.env.CF_DEP}/rollback`, { method: "POST", headers: { Authorization: "Bearer " + process.env.CLOUDFLARE_API_TOKEN } });
+    const j = await r.json();
+    if (!j.success) { console.error(JSON.stringify(j.errors || j).slice(0, 300)); process.exit(1); }
+    process.stdout.write("rolled back to " + process.env.CF_DEP);
+  '
+}
+
+run_live_check() {
+  ( cd "$W/r" && BASE="$SITE" node test/mashari3-live-check.mjs --links )
+}
+
+PREV_DEP=$(prev_deployment)
+echo "النسخة الحالية قبل النشر: ${PREV_DEP:-غير معروفة}"
+
 cd "$STAGE" || exit 1
 CLOUDFLARE_API_TOKEN="$(cat "$TOKF")" CLOUDFLARE_ACCOUNT_ID="$ACCOUNT" \
   npx --yes wrangler@3.112.0 pages deploy . --project-name="$PROJECT" --branch=main --commit-dirty=true 2>&1 | tail -6 \
@@ -52,12 +81,38 @@ CLOUDFLARE_API_TOKEN="$(cat "$TOKF")" CLOUDFLARE_ACCOUNT_ID="$ACCOUNT" \
 sleep 20
 echo "live: $(curl -s -o /dev/null -w '%{http_code}' "$SITE") $SITE"
 
-# فحص الحي بعد النشر — مش اختياري. لو صفحة أو رابط اتكسر، النشر بيتسجل فشل ظاهر.
+# فحص الحي بعد النشر — مش اختياري، ومعه رجوع تلقائي.
 # السكربت في نسخة الريبو ($W/r) مش في الـstage، ومش بيتنشر.
 echo "فحص الحي: كل صفحات الـsitemap وكل رابط داخلي"
-if ( cd "$W/r" && BASE="$SITE" node test/mashari3-live-check.mjs --links ); then
-  echo "GREEN: كل الصفحات والروابط سليمة"
+CHECK_OK=1
+if [ "${LIVE_CHECK_FORCE_FAIL:-0}" = 1 ]; then
+  echo "تنبيه: LIVE_CHECK_FORCE_FAIL=1 — الفحص هيفشل عمدًا لاختبار مسار الرجوع"
 else
-  echo "RED: فحص الحي فشل بعد النشر — الصفحة أو الرابط المكسور مذكور فوق. الموقع منشور بالنسخة دي، فالتصحيح = نشر تاني بعد الإصلاح."
+  run_live_check && CHECK_OK=0
+fi
+
+if [ "$CHECK_OK" = 0 ]; then
+  echo "GREEN: كل الصفحات والروابط سليمة — مفيش رجوع"
+  exit 0
+fi
+
+echo "RED: فحص الحي فشل بعد النشر"
+if [ -z "$PREV_DEP" ]; then
+  echo "!!! تحذير شديد: مفيش نسخة سابقة معروفة، فمفيش رجوع تلقائي. الموقع منشور وفيه كسر ومحتاج تدخل بشري فورًا."
+  exit 1
+fi
+
+echo "رجوع تلقائي إلى النسخة السابقة $PREV_DEP ..."
+if ! rollback_to "$PREV_DEP"; then
+  echo "!!! تحذير شديد: الرجوع نفسه فشل. الموقع منشور بالنسخة المكسورة ومحتاج تدخل بشري فورًا."
+  exit 1
+fi
+echo "اتعمل رجوع. إعادة الفحص بعد ٢٠ ثانية ..."
+sleep 20
+if run_live_check; then
+  echo "GREEN بعد الرجوع: الموقع رجع سليم على النسخة $PREV_DEP. النشر الجديد اترفض."
+  exit 3
+else
+  echo "!!! تحذير شديد: بعد الرجوع الفحص لسه فاشل. الموقع محتاج تدخل بشري فورًا."
   exit 1
 fi
