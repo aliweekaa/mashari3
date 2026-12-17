@@ -97,7 +97,7 @@ overstated it by 35 on 11 Dec 2026 (82 claimed, 47 real).
 
 ## البناء والنشر
 
-- المولّد: `node build.mjs` (من غير أي اعتماديات). بيقرا `data/p-*.json` و `data/projects.json`
+- المولّد: `node build.mjs` (من غير أي اعتماديات). بيقرا `data/p-*.json` و `data/featured.json` (وبيكتب `data/projects.json` كفهرس عام)
   ويكتب `index.html` و `p/NNN/index.html` و `s/<id>/index.html` و `sitemap.xml` و `robots.txt`
   في جذر الريبو.
 - النشر: GitHub Actions (`.github/workflows/build.yml`) بيبني ويكوميت الناتج على `main`،

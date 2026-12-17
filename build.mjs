@@ -891,7 +891,7 @@ const mail406 = (txt) => String(txt).split('\n').map((line) => {
   return `<div class="ln">${h}</div>`;
 }).join('');
 
-const main = JSON.parse(readFileSync(join(ROOT, 'data', 'projects.json'), 'utf8'));
+const main = JSON.parse(readFileSync(join(ROOT, 'data', 'featured.json'), 'utf8'));
 const site = main.site || {};
 const packages = main.packages || [];
 const projects = [...(main.projects || [])];
@@ -899,6 +899,22 @@ for (const f of readdirSync(join(ROOT, 'data')).filter((x) => /^p-.*\.json$/.tes
   projects.push(...(JSON.parse(readFileSync(join(ROOT, 'data', f), 'utf8')).projects || []));
 }
 projects.sort((a, b) => String(a.n).localeCompare(String(b.n)));
+
+/* فهرس عام ثابت: كل الصفوف بسعرها في ملف واحد على /data/projects.json.
+   المستهلك الخارجي (تحديث أسعار البوت) بيقرا الملف ده بدل ما يقرا الرئيسية.
+   نفس الشكل القديم: site و packages و projects، ومفيش أي حقل داخلي. */
+{
+  const PUBLIC = ['n','name','brand','title','sub','desc','icon','art','price','priceWhy','kicker','h1','lead','stats','problemTitle','problem','sampleTitle','sampleChip','sampleHead','sampleWhen','sample','sampleNote','featuresTitle','features','who','steps','fees','totalL','warn','ctaH','ctaP','foot','disc','wa'];
+  const index = {
+    site,
+    packageDiscount: main.packageDiscount ?? 0,
+    packages,
+    count: projects.length,
+    generatedAt: new Date().toISOString(),
+    projects: projects.map((p) => Object.fromEntries(PUBLIC.filter((k) => k in p).map((k) => [k, p[k]]))),
+  };
+  writeFileSync(join(ROOT, 'data', 'projects.json'), JSON.stringify(index));
+}
 
 /* ---------------- input guard ----------------
    data/row-inputs.json declares, per row, the kind of file the customer sends.

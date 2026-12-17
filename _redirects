@@ -6,6 +6,7 @@
 /build.mjs / 302
 /registry-rate.mjs / 302
 /verify-preview.py / 302
+/data/projects.json 200
 /data/* / 302
 /scripts/* / 302
 /docs/* / 302
