@@ -7,6 +7,10 @@ import { fileURLToPath } from 'node:url';
    الافتراضي هو GitHub Pages. نشر تاني (Cloudflare Pages مثلًا) بيبني بنفس الكود
    وعنوان مختلف من غير ما يتغيّر أي محتوى: SITE_URL=https://mashari3.pages.dev/ node build.mjs */
 const SITE_URL = process.env.SITE_URL || 'https://mashari3.pages.dev/';
+/* تحقق Google Search Console: بيتقرا من متغير بيئة، ولو فاضي مفيش سطر بيتكتب (ولا سطر فاضي).
+   الاستخدام: GOOGLE_SITE_VERIFICATION=<المحتوى> node build.mjs */
+const GVERIFY = (process.env.GOOGLE_SITE_VERIFICATION || '').trim();
+const verifyTag = () => (GVERIFY ? `<meta name="google-site-verification" content="${esc(GVERIFY)}">\n` : '');
 
 /* ---------------- shared look: waraak tokens ---------------- */
 
@@ -323,7 +327,7 @@ function render(s) {
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+${verifyTag()}<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1B3A">
 <title>${esc(T)}</title>
 <meta name="description" content="${esc(D)}">
@@ -512,7 +516,7 @@ function renderIndex(site, list, pkgs = []) {
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+${verifyTag()}<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1B3A">
 <title>${site.title || 'mashari3'} — ${site.tagline || 'صفحات المشاريع'}</title>
 ${ogTags((site.title || 'mashari3') + ' — ' + (site.tagline || 'صفحات المشاريع'), 'كل الخدمات اللي بتشتغل لوحدها في مكان واحد، بسعرها وطريقة طلبها على تيليجرام.', SITE_URL)}
@@ -1054,7 +1058,7 @@ function renderHub(h, list, running = new Set()) {
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+${verifyTag()}<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1B3A">
 <title>${esc(h.name)} — ${grp.length} خدمة | mashari3</title>
 ${ogTags(h.name + ' — ' + grp.length + ' خدمة', h.desc || ('خدمات ' + h.name + ' في mashari3، بسعرها وطريقة طلبها على تيليجرام.'), SITE_URL + 'g/' + h.id + '/')}
@@ -1175,7 +1179,7 @@ for (const k of pkgs) {
       { '@type': 'ListItem', position: 2, name: k.title, item: `${SITE_URL}s/${k.id}/` } ] },
   ] });
   const html = `<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B1B3A">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">${verifyTag()}<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B1B3A">
 <title>${k.title} | باقة ${k.count} خدمة</title><meta name="description" content="${k.count} خدمة في باقة واحدة بسعر ${k.price} جنيه في الشهر."><link rel="canonical" href="${SITE_URL}s/${k.id}/">
 ${ogTags(k.title + ' | باقة ' + k.count + ' خدمة', k.count + ' خدمة في باقة واحدة بسعر ' + k.price + ' جنيه في الشهر.', SITE_URL + 's/' + k.id + '/', 'product')}
 <script type="application/ld+json">${pkgLd}</script>
