@@ -62,7 +62,7 @@ rollback_to() {
     const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CF_ACCT}/pages/projects/${process.env.CF_PROJ}/deployments/${process.env.CF_DEP}/rollback`, { method: "POST", headers: { Authorization: "Bearer " + process.env.CLOUDFLARE_API_TOKEN } });
     const j = await r.json();
     if (!j.success) { console.error(JSON.stringify(j.errors || j).slice(0, 300)); process.exit(1); }
-    process.stdout.write("rolled back to " + process.env.CF_DEP);
+    process.stdout.write("rolled back to " + process.env.CF_DEP + "\n");
   '
 }
 
