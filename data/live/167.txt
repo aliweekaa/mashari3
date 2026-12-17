@@ -8,4 +8,4 @@
 2) Apple Multiple Products — CVE-2022-26771 · اتضافت 2026-12-16
 3) Google Chromium — CVE-2024-3157 · اتضافت 2026-12-16
 اكتبها بلغة بسيطة: حدّث البرنامج، ومتفتحش لينك من حد مش عارفه.
-المصدر: CISA Known Exploited Vulnerabilities — آخر تشغيل 2026-12-17 06:15 UTC
+المصدر: CISA Known Exploited Vulnerabilities — آخر تشغيل 2026-12-17 08:15 بتوقيت القاهرة

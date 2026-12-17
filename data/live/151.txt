@@ -7,4 +7,4 @@
 3) Is your son an open source AI hacker? — 1,149 نقطة و200 تعليق
 الأداة اللي عليها نقاش مش إعجاب بس: I am curious about the anti-AI motivations — 262.6 تعليق لكل 100 نقطة.
 متوسط نقاط أدوات الأسبوع 740 نقطة، فاختار اللي فوق المتوسط واكتب عنه.
-المصدر: Hacker News Algolia (tags=story, points>20, آخر 7 أيام) — آخر تشغيل 2026-12-13 05:00 UTC
+المصدر: Hacker News Algolia (tags=story, points>20, آخر 7 أيام) — آخر تشغيل 2026-12-13 07:00 بتوقيت القاهرة

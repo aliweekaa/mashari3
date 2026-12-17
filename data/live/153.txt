@@ -7,4 +7,4 @@
 3) «GPT-6.3 Astra» — حوّلها لحكاية من شغلك، مش نصيحة عامة
 النمط اللي بيكسب الأسبوع ده: تجربة شخصية — 6 من أعلى 10 بوستات.
 أعلى نقاش: r/Hacker News — 2,083 صوت و1,005 تعليق.
-المصدر: Hacker News top.json (t=week) لـ r/Entrepreneur وr/marketing وr/smallbusiness — آخر تشغيل 2026-12-13 05:46 UTC
+المصدر: Hacker News top.json (t=week) لـ r/Entrepreneur وr/marketing وr/smallbusiness — آخر تشغيل 2026-12-13 07:46 بتوقيت القاهرة
