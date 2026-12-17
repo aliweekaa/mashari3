@@ -37,6 +37,8 @@ for f in *.html *.txt *.png *.svg *.ico *.webmanifest; do
   [ -e "$f" ] || continue; [ "$f" = index.html ] && continue
   cp -a "$f" "$STAGE"/ 2>/dev/null
 done
+# الفهرس العام الوحيد المسموح من data/: كل الصفوف بسعرها، حقول الصفحة بس.
+if [ -e data/projects.json ]; then mkdir -p "$STAGE/data"; cp -a data/projects.json "$STAGE/data"/; fi
 PUB=$(find "$STAGE" -type f | wc -l)
 LEAK=$(find "$STAGE" -type f \( -name '*.md' -o -name '*.mjs' -o -name '*.py' \) | wc -l)
 echo "public files: $PUB · internal leaked into stage: $LEAK"
