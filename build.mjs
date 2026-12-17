@@ -9,8 +9,15 @@ import { fileURLToPath } from 'node:url';
 const SITE_URL = process.env.SITE_URL || 'https://mashari3.pages.dev/';
 /* تحقق Google Search Console: بيتقرا من متغير بيئة، ولو فاضي مفيش سطر بيتكتب (ولا سطر فاضي).
    الاستخدام: GOOGLE_SITE_VERIFICATION=<المحتوى> node build.mjs */
-const GVERIFY = (process.env.GOOGLE_SITE_VERIFICATION || '').trim();
-const verifyTag = () => (GVERIFY ? `<meta name="google-site-verification" content="${esc(GVERIFY)}">\n` : '');
+let _gverify = null;
+const googleVerify = () => {
+  if (_gverify !== null) return _gverify;
+  const env = (process.env.GOOGLE_SITE_VERIFICATION || '').trim();
+  if (env) { _gverify = env; return _gverify; }
+  try { _gverify = readFileSync(join(ROOT, 'data', 'google-verify.txt'), 'utf8').trim(); } catch { _gverify = ''; }
+  return _gverify;
+};
+const verifyTag = () => { const v = googleVerify(); return v ? `<meta name="google-site-verification" content="${esc(v)}">\n` : ''; };
 
 /* ---------------- shared look: waraak tokens ---------------- */
 
