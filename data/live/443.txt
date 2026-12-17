@@ -1,13 +1,12 @@
 أدوات ذكاء اصطناعي — 2026-12-17
 
-الأدوات: 30 · فيها نسخة مجانية: 6 · بسعر معلن على صفحتها: 2 من 12 · مجموعهم 30.
-المهام: 8 مهام · متوسط السعر 5 دولار شهرياً · محدّثة في آخر 7 أيام: 30.
-أكثر المهام: عام 14 · الأتمتة 4 · الفيديو 3 · المحادثة والنماذج 3.
-أرخص أداة مدفوعة: PayTree – All your payment links, AI invoicing, and budget in one place بـ4 دولار شهرياً · من صفحة الأداة.
+الأدوات: 30 · فيها نسخة مجانية: 5 · بسعر معلن على صفحتها: 0 من 12 · مجموعهم 30.
+المهام: 9 مهام · متوسط السعر 0 دولار شهرياً (من 0 بسعر معلن) · محدّثة في آخر 7 أيام: 30.
+أكثر المهام: عام 14 · المحادثة والنماذج 3 · البحث والمعرفة 3 · الأتمتة 3.
 أحدث التحديثات:
-1) Help AI agents find the right investors — الأتمتة · السعر مش معلن في المصدر · فيها نسخة مجانية · من صفحة الأداة
-2) Chinese companies hunt for access to AI chips in cat-and-mouse game with US — عام · السعر مش معلن في المصدر · مش معلن في المصدر
-3) Ireland 'extremely exposed' to risks of AI bubble – ESRI — عام · السعر مش معلن في المصدر · مش معلن في المصدر
-4) Hundreds of parliamentary speeches likely written with AI, analysis finds — الصوت · السعر مش معلن في المصدر · فيها نسخة مجانية · من صفحة الأداة
+1) We swept 5 registries to audit 57 iGaming and prediction-market AI endpoints — عام · السعر مش معلن في المصدر · فيها نسخة مجانية · من صفحة الأداة
+2) Meta bringing AI token budgets in January to rein in costs — عام · السعر مش معلن في المصدر · مش معلن في المصدر
+3) OmniMetric – open-source check for what changed in a converted 3D model — المحادثة والنماذج · السعر مش معلن في المصدر · مش معلن في المصدر
+4) Unity Catalog: Open, Multimodal Catalog for Data, AI and Context — الكتابة · السعر مش معلن في المصدر · مش معلن في المصدر
 جرّب الأداة في مهمة واحدة حقيقية قبل ما تشترك سنوياً: معظم الأدوات بتنجح في العرض وبتحتاج شغل يدوي في الشغل اليومي.
-المصدر: HN Algolia (Show HN) — آخر تشغيل 2026-12-17 08:30 بتوقيت القاهرة
+المصدر: HN Algolia (Show HN) — آخر تشغيل 2026-12-17 09:30 بتوقيت القاهرة
