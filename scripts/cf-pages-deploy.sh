@@ -51,3 +51,13 @@ CLOUDFLARE_API_TOKEN="$(cat "$TOKF")" CLOUDFLARE_ACCOUNT_ID="$ACCOUNT" \
 
 sleep 20
 echo "live: $(curl -s -o /dev/null -w '%{http_code}' "$SITE") $SITE"
+
+# فحص الحي بعد النشر — مش اختياري. لو صفحة أو رابط اتكسر، النشر بيتسجل فشل ظاهر.
+# السكربت في نسخة الريبو ($W/r) مش في الـstage، ومش بيتنشر.
+echo "فحص الحي: كل صفحات الـsitemap وكل رابط داخلي"
+if ( cd "$W/r" && BASE="$SITE" node test/mashari3-live-check.mjs --links ); then
+  echo "GREEN: كل الصفحات والروابط سليمة"
+else
+  echo "RED: فحص الحي فشل بعد النشر — الصفحة أو الرابط المكسور مذكور فوق. الموقع منشور بالنسخة دي، فالتصحيح = نشر تاني بعد الإصلاح."
+  exit 1
+fi
