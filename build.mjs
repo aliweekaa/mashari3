@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 /* عنوان الموقع اللي بيتكتب في canonical و og:url والـ sitemap والـ robots.
    الافتراضي هو GitHub Pages. نشر تاني (Cloudflare Pages مثلًا) بيبني بنفس الكود
    وعنوان مختلف من غير ما يتغيّر أي محتوى: SITE_URL=https://mashari3.pages.dev/ node build.mjs */
-const SITE_URL = process.env.SITE_URL || 'https://aliweekaa.github.io/mashari3/';
+const SITE_URL = process.env.SITE_URL || 'https://mashari3.pages.dev/';
 
 /* ---------------- shared look: waraak tokens ---------------- */
 
