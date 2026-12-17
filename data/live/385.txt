@@ -1,12 +1,12 @@
-قراءات الخبراء — 2026-12-06
+قراءات الخبراء — 2026-12-17
 
-المواد: 40 · مفتوحة: 40 · مدفوعة: 0 · مجموعهم 40 · وقت القراءة الكلي 268 دقيقة.
-التقسيم: ai 10 · discuss 9 · mcp 4 · pytorch 2.
+المواد: 40 · مفتوحة: 40 · مدفوعة: 0 · مجموعهم 40 · وقت القراءة الكلي 270 دقيقة.
+التقسيم: discuss 7 · ai 5 · typescript 2 · community 2.
 أحدث المواد:
-1) I Wanted to Build Something Using AI... So I Made a Ninja Game That Learns From You — Puneet Kumar Mishra · ai · 5 دقايق قراءة · نزل قبل يوم واحد
-2) I Built a Programming Language with Inline Assembly in 5 Hours (On a $150 Phone). Here’s How H-Code Works. — Harun - solo dev · c · 3 دقايق قراءة · نزل قبل يوم واحد
-3) What was your win this week? — Jess Lee · weeklyretro · دقيقة واحدة قراءة · نزل قبل يومين
-4) Her AI Studio's year-end fundraiser is live, and we'd love your help! — Jess Lee · ai · دقيقتين قراءة · نزل قبل يومين
-في 6 مواد أطول من 12 دقيقة — دي اللي تستاهل وقت مخصص، مش قراءة على الماشي.
+1) The Third Cup: Less Is More — xulingfeng · discuss · 11 دقيقة قراءة · نزل قبل مفيش يوم
+2) The Third Cup Has a New Door: Now on GitHub ☕ — xulingfeng · discuss · 4 دقايق قراءة · نزل قبل يوم واحد
+3) What Happens When 1,000 People Show Up? — Lauren Lee👩🏼‍💻 · codenewbie · 5 دقايق قراءة · نزل قبل يوم واحد
+4) I Hit 10,000 Followers and 50,000 Reads! 🎉 — Akhouri Anmol Kumar · community · دقيقتين قراءة · نزل قبل يوم واحد
+في 7 مواد أطول من 12 دقيقة — دي اللي تستاهل وقت مخصص، مش قراءة على الماشي.
 اختار مصدرين تتابعهم بجد بدل عشرة بتقرأ عناوينهم: الأفكار اللي بتتكسب من الفلتر مش من الكم.
-المصدر: dev.to API (top=7) — آخر تشغيل 2026-12-06 09:30 بتوقيت القاهرة
+المصدر: dev.to API (top=7) — آخر تشغيل 2026-12-17 10:00 بتوقيت القاهرة
