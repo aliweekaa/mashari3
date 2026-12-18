@@ -7,6 +7,9 @@ set -uo pipefail
 PROJECT=mashari3
 SITE='https://mashari3.pages.dev/'
 TOKF="${CLOUDFLARE_API_TOKEN_FILE:-}"
+GIT_TOK="${GIT_TOK:-/home/sandbox/.vault/github-aliweekaa-mashari3-push-token-7cdebb/password}"
+# مسارات الناتج المبني فقط. مفيش git add -A: أي ملف عابر أو سر ممكن يتسرب للريبو.
+BUILT_PATHS="data/live data/page-lastmod.json data/registry-history.jsonl data/projects.json p g s index.html sitemap.xml sitemap-index.xml robots.txt prices.html"
 ACCOUNT="${CLOUDFLARE_ACCOUNT_ID:-31119fa103f4dec8919f4107018093e1}"
 W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 
@@ -93,7 +96,67 @@ fi
 
 if [ "$CHECK_OK" = 0 ]; then
   echo "GREEN: كل الصفحات والروابط سليمة — مفيش رجوع"
+
+# ---------- مزامنة نسخة GitHub Pages + التحقق إن النسختين اتغيروا مع بعض ----------
+# النشر على Cloudflare بيبني في نسخة مؤقتة، وGitHub Pages بيخدم من الريبو. من غير
+# الخطوة دي، أي نص حي بيتجدد وقت البناء بيظهر على واحد ويفضل قديم على التاني.
+sync_pages_copy() {
+  [ -s "$GIT_TOK" ] || { echo "!!! نشر ناقص: مفيش توكن GitHub في $GIT_TOK — مش قادر أرفع الناتج المبني"; return 1; }
+  cd "$W/r" || return 1
+  git add $BUILT_PATHS 2>/dev/null
+  if git diff --cached --quiet; then
+    echo "الريبو مطابق للناتج المبني — مفيش حاجة تترفع"
+    PUSHED=0
+    return 0
+  fi
+  git -c user.email=agent@instinct.local -c user.name="Instinct agent" \
+      commit -q -m "deploy: publish the built output so both copies move together ($(date -u +%Y-%m-%dT%H:%MZ))" \
+      || { echo "!!! نشر ناقص: الكوميت فشل"; return 1; }
+  git -c credential.helper="!f() { echo username=x-access-token; echo password=\$(cat $GIT_TOK); }; f" \
+      push origin HEAD:main \
+      || { echo "!!! نشر ناقص: الـpush اترفض — مفيش force ومفيش amend. النسختين هيفضلوا مختلفين لحد ما حد يحل التعارض."; return 1; }
+  echo "اترفع $(git rev-parse --short HEAD) — GitHub Pages هيبني منه"
+  PUSHED=1
+  return 0
+}
+
+two_copies_agree() {
+  BASE_A="$SITE" BASE_B="https://aliweekaa.github.io/mashari3" node --input-type=module -e '
+    const a = process.env.BASE_A.replace(/\/+$/, ""), b = process.env.BASE_B.replace(/\/+$/, "");
+    const norm = (h) => h.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ")
+      .replace(/https?:\/\/[^\s"\x27]+/g, "URL").replace(/\s+/g, " ").trim();
+    const pages = ["/p/406/", "/p/154/", "/p/050/"];
+    let bad = 0;
+    for (const p of pages) {
+      const t = Date.now();
+      const [x, y] = await Promise.all([fetch(a + p + "?cb=" + t), fetch(b + p + "?cb=" + t)]);
+      const [hx, hy] = await Promise.all([x.text(), y.text()]);
+      const same = norm(hx) === norm(hy);
+      console.log(`  ${p} ${same ? "same" : "DIFF"}`);
+      if (!same) bad++;
+    }
+    process.exit(bad ? 1 : 0);
+  '
+}
+
+echo "مزامنة نسخة GitHub Pages ..."
+if ! sync_pages_copy; then
+  echo "!!! تحذير: Cloudflare منشور والنسخة التانية مش متزامنة. ده نشر ناقص مش نجاح."
+  exit 4
+fi
+if [ "${PUSHED:-1}" = 1 ]; then
+  echo "انتظار بناء GitHub Pages (٩٠ ثانية) ثم مقارنة النسختين ..."
+  sleep 90
+else
+  echo "مفيش push جديد — مقارنة النسختين فورًا ..."
+fi
+if two_copies_agree; then
+  echo "GREEN: النسختين متطابقتين — الاتنين اتحركوا في نفس الدورة"
   exit 0
+else
+  echo "!!! نشر ناقص: النسختين لسه مختلفين بعد ٩٠ ثانية. Cloudflare محدّث وGitHub Pages لأ — أسوأ من الاتنين قدام."
+  exit 4
+fi
 fi
 
 echo "RED: فحص الحي فشل بعد النشر"
