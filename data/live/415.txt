@@ -1,13 +1,13 @@
-إطلاقات جديدة — 2026-12-17
+إطلاقات جديدة — 2026-12-18
 
 المنتجات: 40 · في آخر 7 أيام: 40 · أقدم: 0 · مجموعهم 40.
 عليها بيانات تواصل: 0 · من غير اسم مؤسس: 0.
 المنصات: Hacker News 40.
 أحدث الإطلاقات:
-1) Deployz – Deploy your SaaS in your customers' AWS accounts — Hacker News · spreadr · نزل قبل مفيش يوم
-2) AgentOps-10D – 10d production multi-agent swarm telemetry (30.9k rows) — Hacker News · Integrityo · نزل قبل مفيش يوم
-3) CodeRAG – Ask questions about any GitHub repo with line citations — Hacker News · Abhinav2005 · نزل قبل مفيش يوم
-4) Audio map tour covering history of the oil industry in Houston — Hacker News · cognitivefilms · نزل قبل مفيش يوم
-الأكثر تفاعل: I'm 80 and built a wisdom playground with AI بـ218 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
+1) My Wealth – Multi-Currency Net Worth and Portfolio Tracker — Hacker News · russlan · نزل قبل مفيش يوم
+2) A zero-allocation reverse proxy and load balancer in Zig — Hacker News · floatdrop · نزل قبل مفيش يوم
+3) SQLite's canonical JavaScript/WASM now builds without Emscripten — Hacker News · sgbeal · نزل قبل مفيش يوم
+4) Host Headroom – Will one more agent fit on this machine? — Hacker News · ben-greenspring · نزل قبل مفيش يوم
+الأكثر تفاعل: Kitten Red – compression ratios close to zlib -9, LZ4-like decode speed بـ64 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
 راسل المؤسس في أول أسبوعين: بعدها بيبقى عنده مورّدين وأدوات واختياراته اتقفلت.
-المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-17 08:00 بتوقيت القاهرة
+المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-18 08:00 بتوقيت القاهرة
