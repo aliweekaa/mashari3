@@ -112,6 +112,23 @@ sync_pages_copy() {
   git -c user.email=agent@instinct.local -c user.name="Instinct agent" \
       commit -q -m "deploy: publish the built output so both copies move together ($(date -u +%Y-%m-%dT%H:%MZ))" \
       || { echo "!!! نشر ناقص: الكوميت فشل"; return 1; }
+  # الـAction بيبني ويحوّل كوميت مع كل push، فالنسخة المحلية ممكن تكون ورا.
+  # بنعمل rebase لكوميتنا الجديد فوق الريموت — ده مش force ولا amend لتاريخ موجود.
+  if ! git fetch -q origin main; then
+    echo "!!! نشر ناقص: مش قادر أجيب origin/main"
+    return 1
+  fi
+  if ! git rebase -q origin/main; then
+    # التعارض في ملفات الناتج المبني: بناخد نسختنا (اللي اتنشرت فعلًا على Cloudflare)
+    git checkout --theirs -- $BUILT_PATHS 2>/dev/null
+    git add $BUILT_PATHS 2>/dev/null
+    if ! git -c core.editor=true rebase --continue >/dev/null 2>&1; then
+      git rebase --abort >/dev/null 2>&1
+      echo "!!! نشر ناقص: تعارض مش في ملفات الناتج — مش هفرض ومش هعمل amend. حد يحل التعارض بإيده."
+      return 1
+    fi
+    echo "اتحل تعارض في ملفات الناتج لصالح النسخة المنشورة"
+  fi
   git -c credential.helper="!f() { echo username=x-access-token; echo password=\$(cat $GIT_TOK); }; f" \
       push origin HEAD:main \
       || { echo "!!! نشر ناقص: الـpush اترفض — مفيش force ومفيش amend. النسختين هيفضلوا مختلفين لحد ما حد يحل التعارض."; return 1; }
