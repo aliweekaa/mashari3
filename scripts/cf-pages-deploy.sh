@@ -138,11 +138,19 @@ sync_pages_copy() {
 }
 
 two_copies_agree() {
-  BASE_A="$SITE" BASE_B="https://aliweekaa.github.io/mashari3" node --input-type=module -e '
+  # نقارن الصفحات اللي اتغيّرت فعلًا في النشر ده + ٤٠٦ دايمًا.
+  # عيّنة ثابتة مش كفاية: مرة غيّرت نص صفحة ٣٩٨ والعيّنة (٤٠٦/١٥٤/٠٥٠) قالت same
+  # والنسخة التانية كانت لسه قديمة.
+  CHANGED=$(git -C "$W/r" show --name-only --pretty=format: HEAD 2>/dev/null \
+    | grep -E '^p/[0-9]+/index\.html$' | sed -E 's#^p/([0-9]+)/index\.html$#/p/\1/#' | head -5 | tr '\n' ' ')
+  [ -n "$CHANGED" ] || CHANGED="/p/406/"
+  case "$CHANGED" in *"/p/406/"*) ;; *) CHANGED="$CHANGED /p/406/" ;; esac
+  echo "  صفحات المقارنة:$CHANGED"
+  PAGES="$CHANGED" BASE_A="$SITE" BASE_B="https://aliweekaa.github.io/mashari3" node --input-type=module -e '
     const a = process.env.BASE_A.replace(/\/+$/, ""), b = process.env.BASE_B.replace(/\/+$/, "");
     const norm = (h) => h.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ")
       .replace(/https?:\/\/[^\s"\x27]+/g, "URL").replace(/\s+/g, " ").trim();
-    const pages = ["/p/406/", "/p/154/", "/p/050/"];
+    const pages = process.env.PAGES.trim().split(/\s+/).filter(Boolean);
     let bad = 0;
     for (const p of pages) {
       const t = Date.now();
@@ -176,6 +184,7 @@ for attempt in 1 2 3; do
   echo "المحاولة $attempt: النسختين لسه مختلفين — بستنى بناء GitHub Pages"
 done
 echo "!!! نشر ناقص: النسختين مختلفين. Cloudflare محدّث والنسخة التانية لأ — أسوأ من الاتنين قدام."
+echo "ملاحظة: GitHub Pages بياخد لحد ٣ دقايق يبني. أعد الفحص بعد دقيقتين قبل أي تصرف — لو فضل مختلف يبقى عيب حقيقي."
 exit 4
 fi
 
