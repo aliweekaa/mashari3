@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "check:live": "node test/mashari3-live-check.mjs --links",
-    "check:sitemap": "node scripts/sitemap-check.mjs"
+    "check:sitemap": "node scripts/sitemap-check.mjs",
+    "check:ops": "node scripts/ops-watchdog.mjs"
   }
 }
