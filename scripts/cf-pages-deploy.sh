@@ -162,18 +162,21 @@ if ! sync_pages_copy; then
   exit 4
 fi
 if [ "${PUSHED:-1}" = 1 ]; then
-  echo "انتظار بناء GitHub Pages (٩٠ ثانية) ثم مقارنة النسختين ..."
-  sleep 90
+  echo "انتظار بناء GitHub Pages ثم مقارنة النسختين (حتى ٣ محاولات × ٣٠ ثانية) ..."
 else
   echo "مفيش push جديد — مقارنة النسختين فورًا ..."
 fi
-if two_copies_agree; then
-  echo "GREEN: النسختين متطابقتين — الاتنين اتحركوا في نفس الدورة"
-  exit 0
-else
-  echo "!!! نشر ناقص: النسختين لسه مختلفين بعد ٩٠ ثانية. Cloudflare محدّث وGitHub Pages لأ — أسوأ من الاتنين قدام."
-  exit 4
-fi
+for attempt in 1 2 3; do
+  if [ "${PUSHED:-1}" = 1 ]; then sleep 30; fi
+  if two_copies_agree; then
+    echo "GREEN: النسختين متطابقتين — الاتنين اتحركوا في نفس الدورة"
+    exit 0
+  fi
+  [ "${PUSHED:-1}" = 1 ] || break
+  echo "المحاولة $attempt: النسختين لسه مختلفين — بستنى بناء GitHub Pages"
+done
+echo "!!! نشر ناقص: النسختين مختلفين. Cloudflare محدّث والنسخة التانية لأ — أسوأ من الاتنين قدام."
+exit 4
 fi
 
 echo "RED: فحص الحي فشل بعد النشر"
