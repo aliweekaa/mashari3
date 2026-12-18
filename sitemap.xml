@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mashari3.pages.dev/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://mashari3.pages.dev/g/ops/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://mashari3.pages.dev/g/store/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://mashari3.pages.dev/g/compare/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://mashari3.pages.dev/g/news/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mashari3.pages.dev/g/b2b/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://mashari3.pages.dev/g/freelance/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://mashari3.pages.dev/g/realestate/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://mashari3.pages.dev/g/markets/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://mashari3.pages.dev/g/compare/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mashari3.pages.dev/g/data/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://mashari3.pages.dev/g/freelance/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://mashari3.pages.dev/g/markets/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://mashari3.pages.dev/g/news/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://mashari3.pages.dev/g/ops/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://mashari3.pages.dev/g/realestate/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://mashari3.pages.dev/g/store/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mashari3.pages.dev/g/travel/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mashari3.pages.dev/p/001/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mashari3.pages.dev/p/002/</loc><lastmod>2026-12-17</lastmod></url>
@@ -194,7 +194,7 @@
   <url><loc>https://mashari3.pages.dev/p/181/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mashari3.pages.dev/p/182/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://mashari3.pages.dev/p/183/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://mashari3.pages.dev/p/184/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://mashari3.pages.dev/p/184/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://mashari3.pages.dev/p/185/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mashari3.pages.dev/p/186/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mashari3.pages.dev/p/187/</loc><lastmod>2026-12-17</lastmod></url>
@@ -506,4 +506,5 @@
   <url><loc>https://mashari3.pages.dev/p/498/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mashari3.pages.dev/p/499/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mashari3.pages.dev/p/500/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://mashari3.pages.dev/s/ops/</loc></url>
 </urlset>
