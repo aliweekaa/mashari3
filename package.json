@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check:live": "node test/mashari3-live-check.mjs --links"
+    "check:live": "node test/mashari3-live-check.mjs --links",
+    "check:sitemap": "node scripts/sitemap-check.mjs"
   }
 }

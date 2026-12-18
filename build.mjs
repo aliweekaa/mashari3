@@ -1237,8 +1237,36 @@ ${pkgSellable ? `<div class="sticky"><div class="sticky-in"><span class="p"><sma
 const indexHtml = renderIndex(site, projects, pkgs);
 writeFileSync(join(ROOT, 'index.html'), indexHtml, 'utf8');
 rememberPage('index', indexHtml);
-const crawlUrls = [SITE_URL, ...HUBS.map((h) => `${SITE_URL}g/${h.id}/`), ...projects.filter(p => p.n).map(p => `${SITE_URL}p/${p.n}/`)];
+/* الـsitemap بيتولّد من الصفحات المبنية نفسها ناقص اللي عليها noindex — مش من قايمة مكتوبة.
+   قايمة بإيد بتتباعد: النهاردة ٥٠٦ من ٥٠٧، وبكرة ٥٠٦ من ٥١٥ ومحدش بيلاحظ. */
+function builtPages(root) {
+  const out = [];
+  const walk = (dir, rel) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      if (e.name === 'node_modules' || e.name === '.git') continue;
+      const full = join(dir, e.name);
+      if (e.isDirectory()) walk(full, rel + e.name + '/');
+      else if (e.name === 'index.html') {
+        const html = readFileSync(full, 'utf8');
+        if (!/<meta[^>]+name=["']robots["'][^>]*noindex/i.test(html)) out.push(rel);
+      }
+    }
+  };
+  walk(root, '/');
+  return out.sort();
+}
+const ORIGIN = SITE_URL.replace(/\/+$/, '');
+const pagePaths = builtPages(ROOT);
+const crawlUrls = pagePaths.map((p) => ORIGIN + p);
 if (new Set(crawlUrls).size !== crawlUrls.length) throw new Error('Duplicate sitemap URL');
+/* الحارس: كل صفحة مبنية قابلة للفهرسة لازم تكون في الـsitemap، ومفيش loc بيوعد بصفحة مش موجودة. */
+{
+  const locs = crawlUrls.length;
+  if (locs !== pagePaths.length) throw new Error(`sitemap has ${locs} URLs but ${pagePaths.length} indexable pages were built`);
+  const missing = pagePaths.filter((p) => !crawlUrls.includes(ORIGIN + p));
+  if (missing.length) throw new Error('sitemap is missing built pages: ' + missing.slice(0, 5).join(' '));
+  console.log('sitemap covers every indexable built page:', locs);
+}
 const lastmodFor = (url) => {
   const hubM = url.match(/\/g\/([a-z0-9]+)\/$/);
   const id = url === SITE_URL ? 'index' : hubM ? ('hub-' + hubM[1]) : (url.match(/\/p\/([0-9]{3})\/$/) || [])[1];
