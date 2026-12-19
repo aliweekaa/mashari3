@@ -1,13 +1,13 @@
-إطلاقات جديدة — 2026-12-18
+إطلاقات جديدة — 2026-12-19
 
 المنتجات: 40 · في آخر 7 أيام: 40 · أقدم: 0 · مجموعهم 40.
 عليها بيانات تواصل: 0 · من غير اسم مؤسس: 0.
 المنصات: Hacker News 40.
 أحدث الإطلاقات:
-1) My Wealth – Multi-Currency Net Worth and Portfolio Tracker — Hacker News · russlan · نزل قبل مفيش يوم
-2) A zero-allocation reverse proxy and load balancer in Zig — Hacker News · floatdrop · نزل قبل مفيش يوم
-3) SQLite's canonical JavaScript/WASM now builds without Emscripten — Hacker News · sgbeal · نزل قبل مفيش يوم
-4) Host Headroom – Will one more agent fit on this machine? — Hacker News · ben-greenspring · نزل قبل مفيش يوم
-الأكثر تفاعل: Kitten Red – compression ratios close to zlib -9, LZ4-like decode speed بـ64 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
+1) Repoweight Context Diff – which files made your repo heavier in tokens — Hacker News · mflaxtech · نزل قبل مفيش يوم
+2) Bare-metal Ring-0 Rust LLM engine on Nvidia or B70 (no Linux, no CUDA) — Hacker News · sub_net · نزل قبل مفيش يوم
+3) Nightdrive — Hacker News · lunarcave · نزل قبل مفيش يوم
+4) Spec-hint – ~160-token rule to calibrate Model Size x Reasoning Effort — Hacker News · epoko77 · نزل قبل مفيش يوم
+الأكثر تفاعل: Assert – A new way to review software بـ9 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
 راسل المؤسس في أول أسبوعين: بعدها بيبقى عنده مورّدين وأدوات واختياراته اتقفلت.
-المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-18 08:00 بتوقيت القاهرة
+المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-19 08:00 بتوقيت القاهرة

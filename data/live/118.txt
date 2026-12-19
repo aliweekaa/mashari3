@@ -1,15 +1,15 @@
-الوظايف عن بعد — 2026-12-18
+الوظايف عن بعد — 2026-12-19
 
-الوظايف المرصودة: 100 · نزلت في آخر 2 يوم: 10 · 65 شركة · 21 تخصص.
-أكتر التخصصات طلباً: programming 29 · sales 26 · customer support 16 · marketing 12 · exec 6.
-أكتر شركة بتنشر: NVIDIA بـ5 إعلان.
-منهم 22 معلنة راتب · متوسط أعلى راتب 187,794 دولار.
+الوظايف المرصودة: 99 · نزلت في آخر 2 يوم: 17 · 64 شركة · 22 تخصص.
+أكتر التخصصات طلباً: programming 26 · sales 24 · customer support 16 · marketing 9 · exec 7.
+أكتر شركة بتنشر: ClickHouse بـ6 إعلان.
+منهم 22 معلنة راتب · متوسط أعلى راتب 181,587 دولار.
 أحدث الوظايف:
-1) RA Regulatory Lead (Regulatory Consultant in Argentina) — Syneos Health · customer support · ‪2026-12-17‬
-2) SDE II Frontend (Contract) — Netomi · programming · ‪2026-12-17‬
-3) Service Operations Lead — Valsoft Corporation · programming · ‪2026-12-17‬
-4) Senior Software Engineer (UI/UX) — FinStrat Management · design · ‪2026-12-17‬
-5) Senior Frontend Engineer (React — FinStrat Management · programming · ‪2026-12-17‬
-6) Senior Deal Desk Manager — ClickHouse · programming · ‪2026-12-17‬
+1) Project Manager - Business Strategy (CONTRACT) — Intermedia · exec · ‪2026-12-18‬
+2) Licensing Coordinator (Contractor) — Duolingo · sales · ‪2026-12-18‬
+3) Senior Manager, AI-Enabled Operations — Tilt · programming · ‪2026-12-18‬
+4) Solutions Architect - United Kingdom — ClickHouse · customer support · ‪2026-12-18‬
+5) Commercial Solutions Architect - United Kingdom — ClickHouse · customer support · ‪2026-12-18‬
+6) Solutions Architect - Sweden — ClickHouse · customer support · ‪2026-12-18‬
 الرواتب بالدولار زي ما الشركة كتبتها — مش كل إعلان بيعلن راتب، والمبلغ مش مضمون.
-المصدر: RemoteOK (وظايف عن بعد) — آخر تشغيل ‪2026-12-18 09:00 بتوقيت القاهرة‬
+المصدر: RemoteOK (وظايف عن بعد) — آخر تشغيل ‪2026-12-19 09:00 بتوقيت القاهرة‬
