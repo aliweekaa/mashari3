@@ -1,0 +1,14 @@
+{
+ "incidents": [
+  {
+   "date": "2026-12-19",
+   "error_at": "2026-12-19T07:01:11.623Z",
+   "error": "sub is not defined",
+   "action": "redeploy",
+   "version": "56bfe510-9a4f-49f6-a891-ff8dbd03cea0",
+   "result": "deployed, not verified",
+   "detected_at": "2026-12-19T07:06:13Z",
+   "note": "first real incident the watchdog caught; same error as 2026-12-18 morning. Written after the run: the watchdog wrote its state in the temp clone and it was removed before pushing, so these values are copied from that run output."
+  }
+ ]
+}
