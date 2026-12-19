@@ -1,8 +1,8 @@
-أرشيف القصص والدروس — 2026-12-12
+أرشيف القصص والدروس — 2026-12-19
 
 6 قصص فشل أو إغلاق على Hacker News في آخر 90 يوم (بأكتر من 30 نقطة).
 درس واحد ظهر في العناوين: التسويق 1.
 أقوى قصة في كل درس:
 1) التسويق — «The GPU Black Market That Washington Can't Shut Down» بـ 37 نقطة
 5 قصص السبب فيها مش واضح من العنوان — دي محتاجة تفتحها قبل ما تكتب منها.
-المصدر: Hacker News Algolia (postmortem / shut down / failed startup / startup failure، آخر 90 يوم) — آخر تشغيل 2026-12-12 11:01 بتوقيت القاهرة
+المصدر: Hacker News Algolia (postmortem / shut down / failed startup / startup failure، آخر 90 يوم) — آخر تشغيل 2026-12-19 11:15 بتوقيت القاهرة
