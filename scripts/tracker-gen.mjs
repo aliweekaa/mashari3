@@ -33,6 +33,14 @@ const build = readFileSync(pagesDir + '/build.mjs', 'utf8');
 const block = build.split('const CLOSED = {')[1].split('\n};')[0];
 const closed = {};
 for (const m of block.matchAll(/'(\d{3})':\s*"([^"]*)"/g)) closed[m[1]] = m[2];
+/* خريطة تانية للقفل: صفحة بتوثّق اللي المصدر بينشره، والبيع مقفول عليها لسبب مكتوب في الصفحة
+   نفسها (مفيش مواعيد تقديم، مفيش سعر وحدة...). الخريطة دي كانت مش مقروءة هنا، فالصفوف السبعة
+   اللي فيها كانوا بيسقطوا من التجميع: ٨٦ + ٢١ + ٠ = ١٠٧ والإجمالي ١١٤. */
+const nosaleBlock = build.split('const NOSALE = {')[1].split('\n};')[0];
+const nosale = {};
+for (const m of nosaleBlock.matchAll(/'(\d{3})':\s*"([^"]*)"/g)) nosale[m[1]] = m[2];
+const bothMaps = Object.keys(nosale).filter((n) => closed[n]);
+if (bothMaps.length) throw new Error('RED: صف في خريطتي القفل مع بعض: ' + bothMaps.join('، '));
 
 /* A page that shows the offer is a page a visitor can act on. The registry says the run
    succeeded; the built HTML says whether the page shows the offer or a closure notice.
@@ -52,7 +60,7 @@ const out = list.map((x) => ({
   n: x.n, name: x.name, status: x.status, reason: x.reason || '', every: x.every || 0,
   lastRun: x.lastRun || null, lastOk: x.lastOk === true, firstOk: x.firstOk || null,
   thin: !!x.thin, lastError: x.lastError || '',
-  heldClosed: !!closed[x.n], closedReason: closed[x.n] || '',
+  heldClosed: !!closed[x.n], nosale: !!nosale[x.n], closedReason: closed[x.n] || nosale[x.n] || '',
   page: x.lastOk ? pageState(x.n) : 'not-ok',
 })).sort((a, b) => a.n.localeCompare(b.n));
 
@@ -70,18 +78,43 @@ const todayCairo = cairoDate();
 const liveOffer = ok.filter((r) => r.page === 'cta').length;
 /* 15 ديسمبر 2026: صفحة ممكن تعرض نتيجة متحققة بتاريخها ومتبيعش (صف وقع ومعه نتيجة قديمة).
    الأرقام دي بتتقاس من الـHTML المبني، مش من السجل — نفس قاعدة رقم العرض. */
-let resultPages = 0, datedPages = 0, resultNotSellable = 0;
+/* التاريخ بيتقاس من محتوى الصفحة مش من شكل التسمية: صفحات كتير بتعرض وقتها تحت تسمية تانية
+   («بتاريخها» بدل «آخر تحقق:»)، فعدّ التسمية كان بيطلع صفر وده بيقول «كل النتائج حديثة» وهو غلط. */
+let resultPages = 0, resultToday = 0, datedPages = 0, resultUndated = 0, resultNotSellable = 0;
 try {
   for (const d of readdirSync(pagesDir + '/p', { withFileTypes: true })) {
     if (!d.isDirectory()) continue;
     let h = '';
     try { h = readFileSync(pagesDir + '/p/' + d.name + '/index.html', 'utf8'); } catch { continue; }
     const hasResult = h.includes('آخر رسالة فعلية') || h.includes('رسالة حقيقية');
-    const hasCta = h.includes('class="sticky"');
-    if (hasResult) { resultPages++; if (!hasCta) resultNotSellable++; }
-    if (h.includes('آخر تحقق:')) datedPages++;
+    if (!hasResult) continue;
+    resultPages++;
+    if (!h.includes('class="sticky"')) resultNotSellable++;
+    const txt = h.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ');
+    const m = txt.match(/(\d{4}-\d{2}-\d{2})/);
+    if (!m) resultUndated++;
+    else if (m[1] === todayCairo) resultToday++;
+    else datedPages++;
   }
 } catch {}
+/* كل صف نجح لازم يقع في مجموعة واحدة بس، والمجموعات لازم تجمع الإجمالي. ده الفحص اللي
+   كان ناقص: ٨٦ + ٢١ + ٠ كانوا بيتكتبوا كأنهم ١١٤، والفرق سبع صفوف في خريطة قفل تانية. */
+const bucketOf = (r) => r.page === 'cta' ? 'offer'
+  : r.heldClosed ? 'held'
+  : nosale[r.n] ? 'nosale'
+  : r.page === 'guard' ? 'guard'
+  : r.page === 'missing' ? 'missing'
+  : 'unclassified';
+const buckets = { offer: 0, held: 0, nosale: 0, guard: 0, missing: 0, unclassified: 0 };
+for (const r of ok) buckets[bucketOf(r)]++;
+const bucketed = buckets.offer + buckets.held + buckets.nosale + buckets.guard + buckets.missing;
+if (buckets.unclassified || bucketed !== ok.length) {
+  const loose = ok.filter((r) => bucketOf(r) === 'unclassified').map((r) => r.n + '(' + r.page + ')');
+  throw new Error(`RED: تجميع الصفحات مش مطابق — المجموعات ${bucketed} والإجمالي ${ok.length}`
+    + (loose.length ? `؛ صفوف مش مصنّفة: ${loose.join('، ')}` : ''));
+}
+console.error('split: offer ' + buckets.offer + ' + held ' + buckets.held + ' + nosale ' + buckets.nosale
+  + ' + guard ' + buckets.guard + ' + missing ' + buckets.missing + ' = ' + bucketed + ' of ' + ok.length);
 const seenToday = dailyDays[todayCairo] ? Number(dailyDays[todayCairo].max) || 0 : 0;
 if (!dailyDays[todayCairo] || liveOffer > seenToday) {
   dailyDays[todayCairo] = { max: Math.max(liveOffer, seenToday), at: new Date().toISOString().slice(0, 16) + 'Z', basis: 'عدد صفحات العرض المتقاس من البناء في التشغيل ده' };
@@ -112,12 +145,15 @@ const snap = {
   needs_source: out.filter((r) => r.status === 'needs_source').length,
   thin: out.filter((r) => r.thin).length,
   stopped_approval: out.filter((r) => r.status === 'stopped_approval').length,
-  heldClosed: ok.filter((r) => r.heldClosed).length,
+  heldClosed: buckets.held,
+  nosale: buckets.nosale,
   sellable: ok.filter((r) => r.page === 'cta').length,
   displayOffer: liveOffer,
   rowsHash: 0,
   displayOfferLive: liveOffer,
   displayResult: resultPages,
+  displayResultToday: resultToday,
+  displayResultUndated: resultUndated,
   displayResultDated: datedPages,
   displayResultNotSellable: resultNotSellable,
   displayOfferLastFullDay: lastFull ? Number(dailyDays[lastFull].max) : null,
@@ -126,8 +162,9 @@ const snap = {
     ? `آخر يوم كامل (${lastFull}): أعلى عدد صفحات عرضت العرض في اليوم ده، اتقاس ${dailyDays[lastFull].at}`
       + (gapDays.length ? ` · مفيش سجل لـ${gapDays.length} يوم قبل كده (${gapDays.join('، ')}) — ومش معمّر برقم يوم تاني` : '')
     : 'مفيش يوم كامل متسجل لسه — أول رقم هيتسجل بعد ما يوم قاهرة يخلص',
-  guardClosed: ok.filter((r) => r.page === 'guard' && !r.heldClosed).length,
-  pageMissing: ok.filter((r) => r.page === 'missing').length,
+  guardClosed: buckets.guard,
+  pageMissing: buckets.missing,
+  closedByDesign: buckets.held + buckets.nosale,
   displayOfferBasis: 'متقاس من صفحة الخدمة اللي اتبنت: فيها زرار الشراء ولا لأ — مش من سجل التشغيل',
   purchasable: 0,
   purchasableBasis: 'الدفع تحويل فودافون كاش والتفعيل بعد مراجعة بإيد علي — مفيش صفحة بتكمل شراء لوحدها (مراجعة 10 ديسمبر 2026)',
@@ -135,7 +172,7 @@ const snap = {
   excludedNote: excluded.length ? `استُثنى ${excluded.length} صف اختبار (${excluded.map((r) => r.n).join('، ')})` : '',
   merged: shards.length ? `اتضم ${shards.length} صف شق لخدمته (${shards.map((r) => r.n + '→' + r.of).join('، ')})` : '',
 };
-const typ = ' as { fetchedAt: string; source: string; rows: number; running: number; ok: number; failed: number; needs_source: number; stopped_approval: number; thin: number; heldClosed: number; sellable: number; displayOffer: number; displayOfferLive: number; displayResult: number; displayResultDated: number; displayResultNotSellable: number; displayOfferLastFullDay: number | null; displayOfferLastFullDayDate: string | null; displayOfferLastFullDayNote: string; guardClosed: number; pageMissing: number; displayOfferBasis: string; purchasable: number; purchasableBasis: string; excluded: number; excludedNote: string; merged: string };';
+const typ = ' as { fetchedAt: string; source: string; rows: number; running: number; ok: number; failed: number; needs_source: number; stopped_approval: number; thin: number; heldClosed: number; nosale: number; closedByDesign: number; sellable: number; displayOffer: number; displayOfferLive: number; displayResult: number; displayResultToday: number; displayResultUndated: number; displayResultDated: number; displayResultNotSellable: number; displayOfferLastFullDay: number | null; displayOfferLastFullDayDate: string | null; displayOfferLastFullDayNote: string; guardClosed: number; pageMissing: number; displayOfferBasis: string; purchasable: number; purchasableBasis: string; excluded: number; excludedNote: string; merged: string };';
 
 /* الفرق بيتقاس قبل الكتابة: النشر بيحصل بس لما رقم يتغيّر فعلاً، مش عشان الساعة بقت 23:00. */
 let prev = null;
@@ -151,7 +188,7 @@ const rowsHash = (() => { let h = 0; for (const ch of rowsFingerprint) { h = (h 
 snap.rowsHash = rowsHash;
 /* 14 ديسمبر: بوابة التغيير كانت بتقارن أرقام بس. لما «آخر يوم كامل» اتنقل من 12 إلى 13 بنفس الرقم 82،
    البوابة قالت «مفيش تغيير» والملف كان هيفضل يقول 12-12 — تاريخ غلط جوه رقم صح. التاريخ والنص بقوا جزء من المقارنة. */
-const WATCH = ['ok', 'failed', 'running', 'needs_source', 'stopped_approval', 'displayOfferLive', 'displayOfferLastFullDay', 'displayOfferLastFullDayDate', 'displayOfferLastFullDayNote', 'displayResult', 'displayResultDated', 'displayResultNotSellable', 'guardClosed', 'heldClosed', 'rowsHash'];
+const WATCH = ['ok', 'failed', 'running', 'needs_source', 'stopped_approval', 'displayOfferLive', 'displayOfferLastFullDay', 'displayOfferLastFullDayDate', 'displayOfferLastFullDayNote', 'displayResult', 'displayResultToday', 'displayResultUndated', 'displayResultDated', 'nosale', 'closedByDesign', 'displayResultNotSellable', 'guardClosed', 'heldClosed', 'rowsHash'];
 const diffs = prev ? WATCH.filter((k) => JSON.stringify(prev[k]) !== JSON.stringify(snap[k])).map((k) => `${k}: ${JSON.stringify(prev[k])} → ${JSON.stringify(snap[k])}`) : ['أول تشغيل — مفيش نسخة سابقة'];
 console.error('change: ' + (diffs.length ? 'yes — ' + diffs.join(' · ') : 'no'));
 
