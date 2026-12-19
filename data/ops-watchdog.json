@@ -8,7 +8,15 @@
    "version": "56bfe510-9a4f-49f6-a891-ff8dbd03cea0",
    "result": "deployed, not verified",
    "detected_at": "2026-12-19T07:06:13Z",
-   "note": "first real incident the watchdog caught; same error as 2026-12-18 morning. Written after the run: the watchdog wrote its state in the temp clone and it was removed before pushing, so these values are copied from that run output."
+   "note": "first real incident the watchdog caught; same error as 2026-12-18 morning. Written after the run: the watchdog wrote its state in the temp clone and it was removed before pushing, so these values are copied from that run output.",
+   "root_cause": {
+    "where": "subscriber-runner subscriber/worker.mjs:2619 (deployed bundle f8784ec9 line 10620)",
+    "line": "const srcUse = await enrichPool(env, srcMerged, sub.field);",
+    "why": "sub is declared by the loop header two lines below (for (const sub of subs)); at the enrich line it does not exist yet. ReferenceError, nothing catches it inside /run, so the request returns 500 and ops-runner records only the message.",
+    "why_0700Z": "runDue returns early when no subscriber is due. Ali's own number is the admin exemption and its hour is 9, so the first cycle with a due subscriber is 09:00 Cairo = 07:00Z. Every other hour never reaches the line.",
+    "fix": "the enrich moved inside the loop and uses the loop variable (sub.field); deployed as version 45496787-a841-4130-9625-279c5310689b",
+    "test": "/tmp/opstest/morning.test.mjs — ReferenceError at worker.mjs:2619:51 before, runs to completion after"
+   }
   }
  ]
 }
