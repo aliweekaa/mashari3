@@ -1,9 +1,9 @@
-مراقب تحديثات سياسات المنصات — 2026-12-18 21:30 UTC
+مراقب تحديثات سياسات المنصات — 2026-12-19 04:30 UTC
 
-اتغيرت 2 صفحة من 4:
-- سياسة محتوى YouTube: أول الجديد: «إنّ منصتنا هي مكان يتم فيه تشجيع مجموعة واسعة من وجهات النظر، حيث نرحّب بالاختلاف والنقا ش.»
-  https://www.youtube.com/howyoutubeworks/policies/community-guidelines/
-- أسئلة Telegram: أول الجديد: «Q: How do I send a request under the TAKE IT DOWN Act?»
+اتغيرت 1 صفحة من 4:
+- أسئلة Telegram: أول الجديد: «If you log out and in again, you will lose all your Secret Chats.»
   https://telegram.org/faq
 
-المصدر: 4 صفحات سياسات رسمية — آخر فحص 2026-12-18 21:30 UTC
+صفحات رجعت نسخة مختلفة النهاردة واتجاهلت: سياسة محتوى TikTok
+
+المصدر: 4 صفحات سياسات رسمية — آخر فحص 2026-12-19 04:30 UTC
