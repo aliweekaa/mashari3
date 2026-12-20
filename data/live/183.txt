@@ -1,13 +1,13 @@
-أداء المحتوى — 2026-12-12
+أداء المحتوى — 2026-12-19
 
-راجعت 25 بوست على Lobsters، متوسط 31 نقطة للبوست.
+راجعت 25 بوست على Lobsters، متوسط 36 نقطة للبوست.
 التاجات اللي بتجيب أعلى متوسط، كررها:
-1) c++ — بوستين بمتوسط 86.5 نقطة و13.5 تعليق
-2) plt — بوستين بمتوسط 72.5 نقطة و9.5 تعليق
-3) lisp — بوستين بمتوسط 59.5 نقطة و6 تعليق
+1) web — بوستين بمتوسط 111 نقطة و14 تعليق
+2) culture — 3 بوستات بمتوسط 68 نقطة و15.3 تعليق
+3) compilers — بوستين بمتوسط 38 نقطة و13.5 تعليق
 أقوى البوستات:
-1) «jank is being renamed to ClojureNative» — 118 نقطة و12 تعليق · c++، clojure، compilers، lisp، plt
-2) «Hundreds of papers report randomly generated numbers as data» — 76 نقطة و8 تعليق · science
-3) «Servo 0.9.0 (or November in Servo)» — 76 نقطة و1 تعليق · browsers، release، rust
-اكتب الأسبوع الجاي في «c++»، هو أعلى متوسط نقاط في التصدير.
-المصدر: lobste.rs hottest.json (score, comment_count, tags) — آخر تشغيل 2026-12-12 18:00 بتوقيت القاهرة
+1) «Magnolia, a free post-quantum CA operated in Europe» — 211 نقطة و27 تعليق · cryptography، merkle-trees، web
+2) «The irony behind Anna's Archive shutdown» — 173 نقطة و22 تعليق · culture
+3) «What code looks like when you're blind» — 98 نقطة و19 تعليق · a11y
+اكتب الأسبوع الجاي في «web»، هو أعلى متوسط نقاط في التصدير.
+المصدر: lobste.rs hottest.json (score, comment_count, tags) — آخر تشغيل 2026-12-19 18:00 بتوقيت القاهرة
