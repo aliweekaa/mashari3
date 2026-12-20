@@ -1,10 +1,10 @@
-بنك الأفكار والخطافات — أسبوع 2026-12-13
+بنك الأفكار والخطافات — أسبوع 2026-12-20
 
-راجعت 46 بوست من 1 مجتمعات، أعلى 10 فيهم جايبين 15,495 صوت.
+راجعت 44 بوست من 1 مجتمعات، أعلى 10 فيهم جايبين 23,661 صوت.
 طلعت 20 فكرة سكريبت. أقواهم تلاتة:
-1) «GitHub Sponsors took a $1k fee on a $1k donation» — ابدأ بالرقم في أول 3 ثواني، وبعدين احكي إزاي وصلت له
-2) «Dario Amodei wants to destroy open LLMs through the TRACE Act?» — جاوب في الفيديو، ومتجاوبش في العنوان
-3) «GPT-6.3 Astra» — حوّلها لحكاية من شغلك، مش نصيحة عامة
-النمط اللي بيكسب الأسبوع ده: تجربة شخصية — 6 من أعلى 10 بوستات.
-أعلى نقاش: r/Hacker News — 2,083 صوت و1,005 تعليق.
-المصدر: Hacker News top.json (t=week) لـ r/Entrepreneur وr/marketing وr/smallbusiness — آخر تشغيل 2026-12-13 05:46 UTC
+1) «The end of Anna's Archive» — حوّلها لحكاية من شغلك، مش نصيحة عامة
+2) «Internet Friends» — حوّلها لحكاية من شغلك، مش نصيحة عامة
+3) «Researcher releases iOS zero-day after no response from Apple» — حوّلها لحكاية من شغلك، مش نصيحة عامة
+النمط اللي بيكسب الأسبوع ده: تجربة شخصية — 10 من أعلى 10 بوستات.
+أعلى نقاش: r/Hacker News — 1,701 صوت و1,478 تعليق.
+المصدر: Hacker News top.json (t=week) لـ r/Entrepreneur وr/marketing وr/smallbusiness — آخر تشغيل 2026-12-20 07:45 بتوقيت القاهرة

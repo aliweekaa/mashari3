@@ -1,13 +1,13 @@
-إطلاقات جديدة — 2026-12-19
+إطلاقات جديدة — 2026-12-20
 
 المنتجات: 40 · في آخر 7 أيام: 40 · أقدم: 0 · مجموعهم 40.
 عليها بيانات تواصل: 0 · من غير اسم مؤسس: 0.
 المنصات: Hacker News 40.
 أحدث الإطلاقات:
-1) Repoweight Context Diff – which files made your repo heavier in tokens — Hacker News · mflaxtech · نزل قبل مفيش يوم
-2) Bare-metal Ring-0 Rust LLM engine on Nvidia or B70 (no Linux, no CUDA) — Hacker News · sub_net · نزل قبل مفيش يوم
-3) Nightdrive — Hacker News · lunarcave · نزل قبل مفيش يوم
-4) Spec-hint – ~160-token rule to calibrate Model Size x Reasoning Effort — Hacker News · epoko77 · نزل قبل مفيش يوم
-الأكثر تفاعل: Assert – A new way to review software بـ9 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
+1) Soundloom – Relaxing and Focus Sounds — Hacker News · codetrips_root · نزل قبل مفيش يوم
+2) CodeRAG – Ask questions about any GitHub repo with line citations — Hacker News · Abhinav2005 · نزل قبل مفيش يوم
+3) CapyRun – Turn plain-language tasks into local, sandboxed AI apps — Hacker News · yanguango · نزل قبل مفيش يوم
+4) Social Booster Up – 45 free creator tools — Hacker News · SocialBoosterUp · نزل قبل مفيش يوم
+الأكثر تفاعل: ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip بـ37 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
 راسل المؤسس في أول أسبوعين: بعدها بيبقى عنده مورّدين وأدوات واختياراته اتقفلت.
-المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-19 08:00 بتوقيت القاهرة
+المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-20 08:00 بتوقيت القاهرة
