@@ -1,4 +1,4 @@
-تبادل النشرات — 2026-12-13
+تبادل النشرات — 2026-12-20
 
 لقيت 40 موضوع عن النشرات البريدية على 32 موقع.
 أقوى المرشحين للتبادل:
@@ -8,4 +8,4 @@
 4) upstart.me — موضوعين بمتوسط 186 نقطة · أقواهم: «Upstart – Find newsletters to promote your business or side projects»
 5) katsnyderux.com — موضوع واحد بمتوسط 340 نقطة · أقواهم: «I don’t want to sign up for your newsletter (2018)»
 ابعت لواحد بس منهم الأول: kill-the-newsletter.com، وقوله عدد مشتركينك ومعدل الفتح، واقترح تبادل توصية واحد.
-المصدر: Hacker News Algolia (query=newsletter، points>30) — آخر تشغيل 2026-12-13 17:00 بتوقيت القاهرة
+المصدر: Hacker News Algolia (query=newsletter، points>30) — آخر تشغيل 2026-12-20 17:00 بتوقيت القاهرة
