@@ -917,7 +917,7 @@ projects.sort((a, b) => String(a.n).localeCompare(String(b.n)));
   // prices.html: نفس عقد الصفحة القديمة (a.pcard + b.pt + span.pprice) لكل الصفوف،
   // عشان محدث الأسعار يقرا 495 بدل ما يقرا كروت الرئيسية (بقت مجموعات وباقات).
   const cards = projects.map((p) => `<a class="pcard" href="p/${p.n}/"><b class="pt">${esc(p.name || p.title || '')}</b><span class="pprice">${esc(p.price || '')}</span></a>`).join('\n');
-  writeFileSync(join(ROOT, 'prices.html'), `<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>فهرس الأسعار</title></head><body>\n${cards}\n</body></html>\n`);
+  writeFileSync(join(ROOT, 'prices.html'), `<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>فهرس الأسعار</title><meta name="description" content="فهرس أسعار كل المشاريع: اسم المشروع وسعره الشهري، صفحة واحدة يقراها محدّث الأسعار."><link rel="canonical" href="${SITE_URL}prices"></head><body>\n${cards}\n</body></html>\n`);
 }
 
 /* ---------------- input guard ----------------
