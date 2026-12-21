@@ -46,12 +46,17 @@ if (bothMaps.length) throw new Error('RED: صف في خريطتي القفل م�
    succeeded; the built HTML says whether the page shows the offer or a closure notice.
    The freshness guard closes a page whose stored message is not from the current cycle, and
    that closure is invisible in the registry — so the page count is read from the page. */
-const CTA = 'ابدأ من البوت على تيليجرام';
-const GUARD = 'الخدمة دي لسه مش مفتوحة للاشتراك';
+/* ٢١ ديسمبر ٢٠٢٦: المفتاح بقى فعل الزائر مش نص الزرار. قبل كده كان بيتعرّف على جملة
+   «ابدأ من البوت على تيليجرام»، ولما الزرار اتغيّر لكود الخدمة المباشر (البند ٨) الجملة
+   اختفت من ٨٦ صفحة، والصفحات اللي بتتباع كلها اتقريت «مقفولة» والرقم طلع غلط.
+   المقياس الصح: صفحة فيها عدّاد الشراء بيفتح البوت على الخدمة دي = صفحة الزائر يقدر يعمل عليها حاجة. */
+const CTA = 'workers.dev/buy?svc=';
+const CTA_ALT = 't.me/mashari3na_bot?start=';
+const GUARD = 'لسه مش مفتوحة للاشتراك';
 const pageState = (n) => {
   let t = '';
   try { t = readFileSync(pagesDir + '/p/' + n + '/index.html', 'utf8'); } catch { return 'missing'; }
-  if (t.includes(CTA)) return 'cta';
+  if (t.includes(CTA) || t.includes(CTA_ALT)) return 'cta';
   if (t.includes(GUARD)) return 'guard';
   return 'closed';
 };
@@ -105,16 +110,18 @@ const bucketOf = (r) => r.page === 'cta' ? 'offer'
   : r.page === 'guard' ? 'guard'
   : r.page === 'missing' ? 'missing'
   : 'unclassified';
-const buckets = { offer: 0, held: 0, nosale: 0, guard: 0, missing: 0, unclassified: 0 };
-for (const r of ok) buckets[bucketOf(r)]++;
-const bucketed = buckets.offer + buckets.held + buckets.nosale + buckets.guard + buckets.missing;
+// 'closed' بقى مجموعة صريحة: صفحة موجودة وبتقول «مفيش دفع» — مش صف مجهول.
+const bucketOf2 = (r) => { const b = bucketOf(r); return b === 'unclassified' && r.page === 'closed' ? 'closed' : b; };
+const buckets = { offer: 0, held: 0, nosale: 0, guard: 0, closed: 0, missing: 0, unclassified: 0 };
+for (const r of ok) buckets[bucketOf2(r)]++;
+const bucketed = buckets.offer + buckets.held + buckets.nosale + buckets.guard + buckets.closed + buckets.missing;
 if (buckets.unclassified || bucketed !== ok.length) {
-  const loose = ok.filter((r) => bucketOf(r) === 'unclassified').map((r) => r.n + '(' + r.page + ')');
+  const loose = ok.filter((r) => bucketOf2(r) === 'unclassified').map((r) => r.n + '(' + r.page + ')');
   throw new Error(`RED: تجميع الصفحات مش مطابق — المجموعات ${bucketed} والإجمالي ${ok.length}`
     + (loose.length ? `؛ صفوف مش مصنّفة: ${loose.join('، ')}` : ''));
 }
 console.error('split: offer ' + buckets.offer + ' + held ' + buckets.held + ' + nosale ' + buckets.nosale
-  + ' + guard ' + buckets.guard + ' + missing ' + buckets.missing + ' = ' + bucketed + ' of ' + ok.length);
+  + ' + guard ' + buckets.guard + ' + closed ' + buckets.closed + ' + missing ' + buckets.missing + ' = ' + bucketed + ' of ' + ok.length);
 const seenToday = dailyDays[todayCairo] ? Number(dailyDays[todayCairo].max) || 0 : 0;
 if (!dailyDays[todayCairo] || liveOffer > seenToday) {
   dailyDays[todayCairo] = { max: Math.max(liveOffer, seenToday), at: new Date().toISOString().slice(0, 16) + 'Z', basis: 'عدد صفحات العرض المتقاس من البناء في التشغيل ده' };
