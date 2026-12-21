@@ -246,6 +246,17 @@ button,.btn,a.btn,.pill,.tab{ display:inline-flex; align-items:center; justify-c
 input,select,textarea{ font-size:16px; min-height:48px; }
 .pn,.pgo,.cat-foot,.cat-count,.search-count,.pn-note,.pnote{ font-size:14px !important; line-height:1.7; }
 
+/* The search field carries its own magnifier inside the field; the browser's native
+   search decoration was standing outside it as a stray box. */
+.searchbar input[type="search"]{
+  padding-inline-start:44px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235B6478' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg>");
+  background-repeat:no-repeat; background-position:left 14px center; background-size:18px 18px;
+}
+.searchbar input[type="search"]::-webkit-search-decoration,
+.searchbar input[type="search"]::-webkit-search-cancel-button,
+.searchbar input[type="search"]::-webkit-search-results-button{ -webkit-appearance:none; appearance:none; display:none; }
+
 </style>
 </head>
 <body>
