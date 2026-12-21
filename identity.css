@@ -1,3 +1,13 @@
+/* mashari3 — type: Alexandria (text 400, bold 600) and IBM Plex Mono (index numbers
+   400/600). Two real weights only; the 700 instance renders the same ink as 600, so it
+   is not shipped. */
+@font-face{font-family:"Alexandria";font-style:normal;font-weight:400;font-display:swap;src:url("/Alexandria-arabic-400.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41;}
+@font-face{font-family:"Alexandria";font-style:normal;font-weight:400;font-display:swap;src:url("/Alexandria-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215;}
+@font-face{font-family:"Alexandria";font-style:normal;font-weight:600;font-display:swap;src:url("/Alexandria-arabic-600.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41;}
+@font-face{font-family:"Alexandria";font-style:normal;font-weight:600;font-display:swap;src:url("/Alexandria-latin-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+2074,U+20AC,U+2122;}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/IBMPlexMono-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url("/IBMPlexMono-latin-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
+
 /* ============================================================================
    mashari3 — visual identity drawn from the subject: a printed catalogue of
    ready-to-sell services (495 rows, each with its number, its price, its order
@@ -16,8 +26,8 @@
 @font-face{font-family:"Alexandria";font-style:normal;font-weight:400;font-display:swap;src:url("/Alexandria-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215;}
 @font-face{font-family:"Alexandria";font-style:normal;font-weight:600;font-display:swap;src:url("/Alexandria-arabic-600.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41;}
 @font-face{font-family:"Alexandria";font-style:normal;font-weight:600;font-display:swap;src:url("/Alexandria-latin-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+2074,U+20AC,U+2122;}
-@font-face{font-family:"Alexandria";font-style:normal;font-weight:700;font-display:swap;src:url("/Alexandria-arabic-700.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41;}
-@font-face{font-family:"Alexandria";font-style:normal;font-weight:700;font-display:swap;src:url("/Alexandria-latin-700.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+2074,U+20AC,U+2122;}
+@font-face{font-family:"Alexandria";font-style:normal;font-weight:600;font-display:swap;src:url("/Alexandria-arabic-700.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41;}
+@font-face{font-family:"Alexandria";font-style:normal;font-weight:600;font-display:swap;src:url("/Alexandria-latin-700.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+2074,U+20AC,U+2122;}
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/IBMPlexMono-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url("/IBMPlexMono-latin-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
 
