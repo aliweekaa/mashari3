@@ -285,7 +285,9 @@ function render(s) {
   const orderIc = sellable ? (bot ? ic('tg', 18) : ic('wa', 18)) : ic('clock', 18);
   const orderLbl = sellable ? (bot ? 'اطلب الخدمة' : 'اطلب على واتساب') : (demoRow ? 'مثال — بيانات تجريبية' : 'لسه مش متاح للاشتراك');
   const mm = CLOSED[String(s.n)] || NOSALE[String(s.n)] || GUARD.refuse.get(String(s.n)) || null;
-  const closedNote = mm ? '<p class="src" style="margin-top:8px">' + mm + '</p>' : '<p class="src" style="margin-top:8px">الخدمة دي لسه مش متاح للاشتراك: المصدر مارجّعش نتيجة حقيقية لسه. الصفحة دي وصف للخدمة، والاشتراك بيفتح لوحده مع أول نتيجة، ومفيش أي دفع بيتم دلوقتي.</p>';
+  /* 21 ديسمبر 2026 (قرار main): صفحة من غير مسار شراء مالهاش لازمة في نتايج البحث. بتفضل
+     منشورة كوصف صادق، بس بـnoindex وشارة «قريبًا» بلا زرار، وبتطلع من الـsitemap تلقائيًا. */
+  const closedNote = '<p class="src" style="margin-top:8px"><b>قريبًا —</b> ' + (mm || 'الخدمة دي لسه مش متاح للاشتراك: المصدر مارجّعش نتيجة حقيقية لسه. الصفحة دي وصف للخدمة، والاشتراك بيفتح لوحده مع أول نتيجة، ومفيش أي دفع بيتم دلوقتي.') + '</p>';
   const orderNote = !sellable ? (demoRow ? '<p class="src" style="margin-top:8px">الخدمة دي شغالة ببيانات تجريبية معلّمة (مش بياناتك)، فمفيش شراء عليها. الزرار اللي فوق للعرض بس — الخدمة بتفتح للبيع لما بياناتك الحقيقية تتوصل.</p>' : closedNote) : (!bot ? '' : '<p class="src" style="margin-top:8px">الزرار بيفتح البوت على الخدمة دي نفسها بسعرها وخطواتها. لو فتحته بإيدك، ابعت <span dir="ltr">/start ' + s.n + '</span> — والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>');
   const schedStat = s.stats.find((x) => x.s.indexOf('موعد الرسالة') >= 0) || null;
   const schedLine = schedStat ? `<p class="sched-note">${ic('clock', 16)} موعد الرسالة: <b>${s.schedNote406 || schedStat.b + ' بتوقيت القاهرة'}</b></p>` : '';
@@ -354,7 +356,7 @@ ${verifyTag()}<meta name="viewport" content="width=device-width,initial-scale=1,
 <title>${esc(T)}</title>
 <meta name="description" content="${esc(D)}">
 <link rel="canonical" href="${SITE_URL}p/${s.n}/">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="${sellable ? 'index,follow' : 'noindex,follow'}">
 ${ogTags(T, D, SITE_URL + 'p/' + s.n + '/')}
 ${ldFor(s, T, D)}
 <style>${CSS}</style>
