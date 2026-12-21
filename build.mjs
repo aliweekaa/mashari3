@@ -257,7 +257,12 @@ function render(s) {
      البوت بيقرا الوسم ده من /start <رقم> (نفس المسار اللي بيقرا p/NNN وs/<id>). */
   /* 21 ديسمبر 2026: زرار «اطلب الخدمة» بيمر على عدّادنا الأول (/buy) وبعدها البوت بيستقبل
      رقم الخدمة نفسه في start — فالزائر مايكتبش رقم ولا يدوّر. العدّاد مش تفعيل ومش دفع. */
-  const bot = 'https://ops-runner.resttime-pilot.workers.dev/buy?svc=' + encodeURIComponent(s.n);
+  /* 21 ديسمبر 2026 (بند ٨): الزرار يفتح البوت بالخدمة نفسها في الـpayload مباشرة.
+     قبل كده كان بيمر على عدّادنا (/buy) ويعمل 302 — والتليجرام ممكن يضيّع الـstart
+     في الطريق، فالبوت يرجع للافتراضي 406. العدّاد بقى نداء منفصل عند الضغط. */
+  const botDirect = 'https://t.me/mashari3na_bot?start=' + encodeURIComponent(s.n);
+  const botCount = 'https://ops-runner.resttime-pilot.workers.dev/buy?svc=' + encodeURIComponent(s.n);
+  const bot = botDirect;
   /* صف شغال على بيانات تجريبية معلّمة مش بيتباع: مفيش زرار شراء عليه، والزرار المعروض
      مكتوب عليه «مثال». الحكم من رسالة الصف نفسها (فيها الوسم) مش من قايمة. */
   const LIVEP = GUARD.publish.get(String(s.n)) || null;
@@ -287,6 +292,8 @@ function render(s) {
   }
   const orderHref = sellable ? (bot || wa) : '#price';
   const orderIc = sellable ? (bot ? ic('tg', 18) : ic('wa', 18)) : ic('clock', 18);
+  /* العدّاد بيتنادى عند الضغط، والتنقّل بيكمّل على لينك البوت المباشر. */
+  const orderBeacon = sellable && bot ? ` onclick="try{fetch('${botCount}',{mode:'no-cors',keepalive:true})}catch(e){}"` : '';
   const orderLbl = sellable ? (bot ? 'اطلب الخدمة' : 'اطلب على واتساب') : (demoRow ? 'مثال — بيانات تجريبية' : 'لسه مش متاح للاشتراك');
   const mm = CLOSED[String(s.n)] || NOSALE[String(s.n)] || GUARD.refuse.get(String(s.n)) || null;
   /* 21 ديسمبر 2026 (قرار main): صفحة من غير مسار شراء مالهاش لازمة في نتايج البحث. بتفضل
@@ -383,7 +390,7 @@ ${ldFor(s, T, D)}
     <p>${s.lead}</p>
     ${s.srcNames ? `<p class="src-names" dir="ltr">${s.srcNames}</p>` : ''}
     <div class="stats">${stats}</div>
-    ${na ? `<p class="src" style="margin-top:8px">${na}</p>` : `<div class="cta-row" style="margin-top:14px"><a class="btn btn-gold" href="${orderHref}">${orderIc} ${orderLbl}</a></div>${orderNote}`}
+    ${na ? `<p class="src" style="margin-top:8px">${na}</p>` : `<div class="cta-row" style="margin-top:14px"><a class="btn btn-gold" href="${orderHref}"${orderBeacon}>${orderIc} ${orderLbl}</a></div>${orderNote}`}
   </section>
   ${schedLine}
   ${disclosure}
@@ -438,16 +445,16 @@ ${ldFor(s, T, D)}
     <p>التفعيل بيحصل بمراجعة بشرية — بنستهدفه خلال ساعتين في أوقات العمل (٩ صباحًا – ١٢ منتصف الليل)، ولو حوّلت برّه الأوقات دي التفعيل بيتم أول حاجة الصبح.</p>
     <p>تلغي في أي وقت، من غير أي رسوم.</p>
     <p class="src">للاشتراك: دوس الزرار اللي تحت (بيبعت كود الخدمة معاه)، أو ابعت <span dir="ltr">/start ${s.n}</span> بإيدك — هيوريك الخدمة والسعر، والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>
-    <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}">${orderIc} ${orderLbl}</a>
+    <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}"${orderBeacon}>${orderIc} ${orderLbl}</a>
     <p class="src" style="margin-top:10px">لو حصلت مشكلة في التحويل وعايز تكلم حد: <a href="https://wa.me/201023329497">واتساب</a> — المحادثة بتفتح فاضية، وانت اللي بتكتب رسالتك وتدوس إرسال.</p>` : verified ? `<div class="fee"><span class="lbl">فودافون كاش<small>رقم المحفظة بيوصلك في أول رسالة من البوت</small></span><span class="val">فودافون كاش</span></div>
     <p class="src">اكتب كودك في ملاحظات التحويل، والتفعيل بعد المراجعة مش تلقائي.</p>
     <p class="src">السعر شهري وبيتجدد كل شهر. تلغي في أي وقت من غير رسوم بأمر /pause من البوت.</p>
     <p class="src">للاشتراك افتح البوت على تيليجرام — الزرار اللي تحت.</p>
-    <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}">${orderIc} ${orderLbl}</a>` : `<div class="fee"><span class="lbl">فودافون كاش<small>رقم المحفظة بيوصلك في أول رسالة من البوت</small></span><span class="val">فودافون كاش</span></div>
+    <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}"${orderBeacon}>${orderIc} ${orderLbl}</a>` : `<div class="fee"><span class="lbl">فودافون كاش<small>رقم المحفظة بيوصلك في أول رسالة من البوت</small></span><span class="val">فودافون كاش</span></div>
     <p>حوّل ${s.price} جنيه على رقم المحفظة اللي بيوصلك في أول رسالة من البوت، وابعت صورة التحويل في المحادثة.</p>
     <p>التفعيل خلال ساعتين في مواعيد العمل (٩ صباحًا – ١٢ منتصف الليل)، ولو حوّلت برّه الأوقات دي التفعيل بيتم أول حاجة الصبح.</p>
     <p>تلغي في أي وقت، من غير أي رسوم. ولو عايز تدفع بكارت، قول ده في المحادثة وهنبلّغك أول ما يبقى متاح.</p>
-    <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}">${orderIc} ${orderLbl}</a>
+    <a class="btn btn-gold" style="margin-top:10px" href="${orderHref}"${orderBeacon}>${orderIc} ${orderLbl}</a>
     <p class="src">السعر شهري وبيتجدد كل شهر. تلغي في أي وقت من غير رسوم بأمر /pause من البوت.</p>`}
   </div>`}
 ${s.n === '406' ? problemHtml + '\n' : ''}  <h2 class="h2">إزاي تبدأ <span class="rule"></span></h2>
@@ -456,11 +463,11 @@ ${s.n === '406' ? problemHtml + '\n' : ''}  <h2 class="h2">إزاي تبدأ <sp
   ${relBlock(s)}
   ${na ? '' : `<section class="cta-card">
     <h2>${s.ctaH}</h2><p>${ctaP}</p>
-    <div class="cta-row"><a class="btn btn-gold" href="${orderHref}">${orderIc} ${orderLbl}</a>${sellable ? `<a class="btn btn-ghost" href="#price">${ic('wallet', 18)} السعر والدفع</a>` : ''}</div>
+    <div class="cta-row"><a class="btn btn-gold" href="${orderHref}"${orderBeacon}>${orderIc} ${orderLbl}</a>${sellable ? `<a class="btn btn-ghost" href="#price">${ic('wallet', 18)} السعر والدفع</a>` : ''}</div>
   </section>`}
   <footer class="foot">${foot.replace('الطلب والدفع على واتساب، ومفيش تطبيق ينزل.', bot ? 'الطلب والتسليم على تيليجرام.' : 'الطلب على واتساب، والتسليم على تيليجرام.')}<div class="disc">${sellable ? s.disc.replace('إنستاباي أو كاش', 'فودافون كاش').replace('مفيش دفع جوه الصفحة.', 'الدفع بتحويل على المحفظة، والتفعيل بعد المراجعة.') : s.disc.replace('إنستاباي أو كاش', 'فودافون كاش').replace('مفيش دفع جوه الصفحة.', 'مفيش اشتراك مفتوح على الخدمة دي دلوقتي، ومفيش أي دفع بيتم.').replace('السعر بالجنيه المصري وبيتحصّل شهرياً مقدم عن طريق فودافون كاش.', '')}</div></footer>
 </main>
-${sellable ? `<div class="sticky"><div class="sticky-in"><span class="p"><small>الاشتراك الشهري</small><b>${s.price} جنيه</b></span><a class="btn btn-gold" href="${orderHref}">${orderIc} ${orderLbl}</a></div></div>` : ''}
+${sellable ? `<div class="sticky"><div class="sticky-in"><span class="p"><small>الاشتراك الشهري</small><b>${s.price} جنيه</b></span><a class="btn btn-gold" href="${orderHref}"${orderBeacon}>${orderIc} ${orderLbl}</a></div></div>` : ''}
 </body>
 </html>
 `;
