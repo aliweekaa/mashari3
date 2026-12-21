@@ -858,6 +858,13 @@ const guardWorker = async () => {
       const row = REG.get(n) || {};
       if (row.lastRun) { st = { day: dayCairo(row.lastRun), when: dayCairo(row.lastRun), from: 'registry' }; }
     }
+    /* 21 ديسمبر 2026: صف لسه ماشي أول مرة ومفيش له رسالة موثّقة بتاريخ — كان بيكسر البيلد
+       على st.day. مفيش تاريخ = مفيش عرض متحقق = نفس مسار «مفيش رسالة» بالظبط. */
+    if (!st) {
+      GUARD.refuse.set(n, 'الخدمة دي لسه مش متاح للاشتراك: مفيش رسالة موثّقة بتاريخ من المصدر لسه، فالصفحة مش بتعرض أرقام مش متأكدين منها. بتفتح أول ما أول رسالة توصل بتاريخها.');
+      console.error('GUARD REFUSE ' + n + ' | no stamp (' + src + ') | wanted ' + todayCairo + ' | page closed');
+      continue;
+    }
     if (!text) {
       GUARD.refuse.set(n, 'الخدمة دي لسه مش متاح للاشتراك: الرسالة مش راجعة من المصدر دلوقتي، فالصفحة مش بتعرض أرقام مش متأكدين منها. بتفتح أول ما ترجع.');
       console.error('GUARD REFUSE ' + n + ' | no message (' + src + ') | wanted ' + todayCairo + ' | page closed');
