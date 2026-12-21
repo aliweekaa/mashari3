@@ -254,9 +254,17 @@ function render(s) {
   /* 406 بيتطلب من البوت على تيليجرام: الزرار بيفتح البوت، والبوت هو اللي بيسجّل الطلب. */
   /* 13 ديسمبر 2026: الزرار بياخد معرّف الخدمة معاه، والبوت بيفتح عليها بالسعر والخطوات.
      البوت بيقرا الوسم ده من /start <رقم> (نفس المسار اللي بيقرا p/NNN وs/<id>). */
-  const bot = 'https://t.me/mashari3na_bot?start=' + encodeURIComponent(s.n);
-  const sellable = !na && feedLive(s.n) && !GUARD.refuse.has(String(s.n)) && !NOSALE[String(s.n)];
+  /* 21 ديسمبر 2026: زرار «اطلب الخدمة» بيمر على عدّادنا الأول (/buy) وبعدها البوت بيستقبل
+     رقم الخدمة نفسه في start — فالزائر مايكتبش رقم ولا يدوّر. العدّاد مش تفعيل ومش دفع. */
+  const bot = 'https://ops-runner.resttime-pilot.workers.dev/buy?svc=' + encodeURIComponent(s.n);
+  /* صف شغال على بيانات تجريبية معلّمة مش بيتباع: مفيش زرار شراء عليه، والزرار المعروض
+     مكتوب عليه «مثال». الحكم من رسالة الصف نفسها (فيها الوسم) مش من قايمة. */
   const LIVEP = GUARD.publish.get(String(s.n)) || null;
+  /* الوسم مقروء من الصفحة نفسها: الـkicker أو خانة في الإحصاءات بتقول «بيانات تجريبية».
+     (رسالة الصف بتحمل الوسم في أول سطر، والـguard بيشيل أول سطر، فما ينفعش نقراه من السطور.) */
+  const demoRow = String(s.kicker || '').indexOf('بيانات تجريبية') === 0
+    || (Array.isArray(s.stats) && s.stats.some((x) => String((x && x.b) || '').indexOf('بيانات تجريبية') === 0));
+  const sellable = !na && feedLive(s.n) && !GUARD.refuse.has(String(s.n)) && !NOSALE[String(s.n)] && !demoRow;
   /* 2026-12-15: السطر «جمعت 4 دراسات في تدريب الذاكرة والتركيز، من 3 سنين مختلفة» كان نص ثابت
      مكتوب بالإيد في data/p-191-200.json، وبيتعرض على صفحة عامة كإنه رقم من البيانات — وهو رقم غلط.
      بقى يتولد من سطر الرسالة الحقيقية نفسه (الصف 192 بيولّده من عدده الفعلي)، ولو مفيش رسالة
@@ -275,10 +283,10 @@ function render(s) {
   }
   const orderHref = sellable ? (bot || wa) : '#price';
   const orderIc = sellable ? (bot ? ic('tg', 18) : ic('wa', 18)) : ic('clock', 18);
-  const orderLbl = sellable ? (bot ? 'ابدأ من البوت على تيليجرام' : 'اطلب على واتساب') : 'لسه مش متاح للاشتراك';
+  const orderLbl = sellable ? (bot ? 'اطلب الخدمة' : 'اطلب على واتساب') : (demoRow ? 'مثال — بيانات تجريبية' : 'لسه مش متاح للاشتراك');
   const mm = CLOSED[String(s.n)] || NOSALE[String(s.n)] || GUARD.refuse.get(String(s.n)) || null;
   const closedNote = mm ? '<p class="src" style="margin-top:8px">' + mm + '</p>' : '<p class="src" style="margin-top:8px">الخدمة دي لسه مش متاح للاشتراك: المصدر مارجّعش نتيجة حقيقية لسه. الصفحة دي وصف للخدمة، والاشتراك بيفتح لوحده مع أول نتيجة، ومفيش أي دفع بيتم دلوقتي.</p>';
-  const orderNote = !sellable ? closedNote : (!bot ? '' : '<p class="src" style="margin-top:8px">الزرار بيفتح البوت على الخدمة دي نفسها بسعرها وخطواتها. لو فتحته بإيدك، ابعت <span dir="ltr">/start ' + s.n + '</span> — والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>');
+  const orderNote = !sellable ? (demoRow ? '<p class="src" style="margin-top:8px">الخدمة دي شغالة ببيانات تجريبية معلّمة (مش بياناتك)، فمفيش شراء عليها. الزرار اللي فوق للعرض بس — الخدمة بتفتح للبيع لما بياناتك الحقيقية تتوصل.</p>' : closedNote) : (!bot ? '' : '<p class="src" style="margin-top:8px">الزرار بيفتح البوت على الخدمة دي نفسها بسعرها وخطواتها. لو فتحته بإيدك، ابعت <span dir="ltr">/start ' + s.n + '</span> — والرقم بيتطلب بعد كده لما تدوس «اشترك».</p>');
   const schedStat = s.stats.find((x) => x.s.indexOf('موعد الرسالة') >= 0) || null;
   const schedLine = schedStat ? `<p class="sched-note">${ic('clock', 16)} موعد الرسالة: <b>${s.schedNote406 || schedStat.b + ' بتوقيت القاهرة'}</b></p>` : '';
   /* الإحصاءات اللي بتعيد نفس عنوان ميزة تحت خلاص بقى تكرار؛ بتتشال والسطر بيفضل بعنصره. */
