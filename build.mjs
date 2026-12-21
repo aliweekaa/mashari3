@@ -1035,7 +1035,7 @@ const fill = (p) => ({
 /* No customer has paid on any page yet, so no message reaches anyone: every page states its cadence
    as the time after activation. Only rows whose automation is actually running carry a run-log link. */
 /* Rows whose automation is actually running today. The run log lives in Ali's tracker, never on a page. */
-const RUNNING = new Set(['003', '006', '018', '021', '048', '050', '366']); // 003 · 006: بيانات تجريبية معلَّمة 2026-12-21
+const RUNNING = new Set(['003', '006', '007', '018', '021', '048', '050', '366']); // 003 · 006 · 007: بيانات تجريبية معلَّمة 2026-12-21
 function honest(p) {
   const sched = (p.stats && p.stats[0] && p.stats[0].b) || '';
   const after = (t) => (t && sched && t.includes(sched) && !t.includes('بعد التفعيل') ? t.replace(sched, sched + ' بعد التفعيل') : t);
