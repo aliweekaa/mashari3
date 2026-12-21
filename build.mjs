@@ -333,7 +333,14 @@ function render(s) {
   const naSteps = '<li><b>الصفحة دي وصف للخدمة</b> — مفيش اشتراك مفتوح دلوقتي.</li><li><b>مفيش اشتراك متاح</b> — المصدر اللي الخدمة بتقرا منه مش متاح لنا من مصدر مسموح.</li><li><b>لو المصدر بقى متاح</b> — الاشتراك بيفتح، وبيوصلك نفس شكل الرسالة اللي فوق.</li>';
   const closedSteps = na ? naSteps : mm ? '<li><b>الصفحة دي وصف للخدمة</b> — مفيش اشتراك مفتوح دلوقتي.</li><li><b>الاشتراك بيفتح</b> — لما الخدمة تطلّع الرسالة الموصوفة فوق.</li><li><b>وقتها بيوصلك نفس شكل الرسالة</b> — اللي فوق، والسعر زي ما هو.</li>' : '<li><b>الصفحة دي وصف للخدمة</b> — مفيش اشتراك مفتوح دلوقتي.</li><li><b>الاشتراك بيفتح لوحده</b> — مع أول نتيجة حقيقية من المصدر.</li><li><b>وقتها بيوصلك نفس شكل الرسالة</b> — اللي فوق، والسعر زي ما هو.</li>';
   const fees = s.fees.map((f) => { const v = f.l === 'الدفع' ? (sellable ? 'فودافون كاش على 01023329497' : 'لسه مش مفتوح') : f.v; return `<div class="fee"><span class="lbl">${f.l}${f.s ? `<small>${f.s}</small>` : ''}</span><span class="val">${v}</span></div>`; }).join('');
-  const msgs = LIVEP && LIVEP.lines ? LIVEP.lines.map((l) => `<div class="line"><span class="dot"></span><span>${esc(String(s.n) === '192' ? fixYears(l) : l)}</span></div>`).join('') : (s.sample || []).map((m) => `<div class="line"><span class="dot"></span><span><b>${m.t}</b>${m.d ? `<small>${m.d}</small>` : ''}</span></div>`).join('');
+  /* 21 ديسمبر 2026: السطور اللي بتذكر آخر تشغيل صف تاني بتاخد data-run="<الصف>".
+     الصفحة بتقرا /runs وقت الفتح وبتحسب الختم من نفس المصدر — فنسختين اتبنوا في
+     وقتين مختلفين بيورّوا نفس الحقيقة، ومفيش «المرايا أحدث من الأساسية». */
+  const msgs = LIVEP && LIVEP.lines ? LIVEP.lines.map((l) => {
+    const t = String(s.n) === '192' ? fixYears(l) : l;
+    const runM = /^\s*-\s*(\d{3})\s/.exec(String(t));
+    return `<div class="line"><span class="dot"></span><span${runM ? ` data-run="${runM[1]}"` : ''}>${esc(t)}</span></div>`;
+  }).join('') : (s.sample || []).map((m) => `<div class="line"><span class="dot"></span><span><b>${m.t}</b>${m.d ? `<small>${m.d}</small>` : ''}</span></div>`).join('');
   const ctaP = String(s.ctaP || '').replace(/^ابعت على واتساب/, 'افتح البوت على تيليجرام');
   /* سطر الساعة في الفوتر بيعيد الميعاد اللي فوق، وصف السعر بيقول نفس الجملة، فبيتشال. */
   const foot = s.foot.filter((f) => f.i !== 'clock').map((f) => `<div class="row">${ic(f.i)}<span>${f.t.replace('الطلب والدفع بيتفق عليهم على واتساب', 'الطلب من البوت على تيليجرام، والدفع بيتفق عليه بعد الطلب')}</span></div>`).join('');
@@ -386,6 +393,25 @@ ${ldFor(s, T, D)}
   ${(!na && ((s.sample || []).length || LIVEP)) ? `<h2 class="h2">هيوصلك إيه <span class="rule"></span> <small>${LIVEP ? 'آخر رسالة فعلية' : s.sampleChip}</small></h2>
   <div class="card">
     <div class="msg"><div class="mh">${ic('wa', 15)}<b>${s.sampleHead}</b><span>· ${LIVEP ? LIVEP.when : s.sampleWhen}</span></div>${msgs}</div>
+    <p class="src" id="runs-live" hidden>سطور «آخر تشغيل» فوق بتتحدّث من السجل الحي وقت فتح الصفحة.</p>
+    <script>
+    (function () {
+      var els = [].slice.call(document.querySelectorAll('[data-run]'));
+      if (!els.length) return;
+      fetch('https://ops-runner.resttime-pilot.workers.dev/runs', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+        var runs = j.runs || {};
+        els.forEach(function (el) {
+          var iso = runs[el.getAttribute('data-run')];
+          var txt = el.textContent || '';
+          var stamp = iso ? new Date(iso).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : 'لسه ما اشتغلش';
+          var next = txt.replace(/(\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC|لسه ما اشتغلش)/, stamp);
+          if (next !== txt) el.textContent = next;
+        });
+        var note = document.getElementById('runs-live');
+        if (note) note.hidden = false;
+      }).catch(function () {});
+    })();
+    </script>
     <p class="src">${LIVEP ? 'دي آخر رسالة وصلت من التشغيل، بتاريخها. الأرقام من المصدر مش مكتوبة بالإيد.' : s.sampleNote}</p>
     ${LIVEP && LIVEP.stale ? `<p class="src" style="border:1px solid #E4C97E;background:#FFF8E5;border-radius:12px;padding:10px 12px;margin-top:8px"><b>آخر تحقق: ${esc(arDate(LIVEP.stamp))}</b> — الأرقام دي من آخر تشغيل ناجح بتاريخ ${esc(LIVEP.stamp)}، مش من النهاردة. عرض حقيقي ومتحقق، ومكتوب جنبه تاريخه عشان مايتقريش كإنه رقم النهاردة.</p>` : ''}
     ${sampleCaption}
