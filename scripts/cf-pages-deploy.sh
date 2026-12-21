@@ -9,7 +9,7 @@ SITE='https://mashari3.pages.dev/'
 TOKF="${CLOUDFLARE_API_TOKEN_FILE:-}"
 GIT_TOK="${GIT_TOK:-/home/sandbox/.vault/github-aliweekaa-mashari3-push-token-7cdebb/password}"
 # مسارات الناتج المبني فقط. مفيش git add -A: أي ملف عابر أو سر ممكن يتسرب للريبو.
-BUILT_PATHS="data/live data/page-lastmod.json data/registry-history.jsonl data/projects.json p g s index.html sitemap.xml sitemap-index.xml robots.txt prices.html"
+BUILT_PATHS="data/live data/page-lastmod.json data/registry-history.jsonl data/projects.json data/catalog.json p g s index.html sitemap.xml sitemap-index.xml robots.txt prices.html"
 ACCOUNT="${CLOUDFLARE_ACCOUNT_ID:-31119fa103f4dec8919f4107018093e1}"
 W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 

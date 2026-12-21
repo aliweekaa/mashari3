@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
    الافتراضي هو GitHub Pages. نشر تاني (Cloudflare Pages مثلًا) بيبني بنفس الكود
    وعنوان مختلف من غير ما يتغيّر أي محتوى: SITE_URL=https://mashari3.pages.dev/ node build.mjs */
 const SITE_URL = process.env.SITE_URL || 'https://mashari3.pages.dev/';
+const CATALOG = new Map(); // الخدمات القابلة للشراء، بتتكتب في data/catalog.json آخر البناء
 /* تحقق Google Search Console: بيتقرا من متغير بيئة، ولو فاضي مفيش سطر بيتكتب (ولا سطر فاضي).
    الاستخدام: GOOGLE_SITE_VERIFICATION=<المحتوى> node build.mjs */
 let _gverify = null;
@@ -265,6 +266,9 @@ function render(s) {
   const demoRow = String(s.kicker || '').indexOf('بيانات تجريبية') === 0
     || (Array.isArray(s.stats) && s.stats.some((x) => String((x && x.b) || '').indexOf('بيانات تجريبية') === 0));
   const sellable = !na && feedLive(s.n) && !GUARD.refuse.has(String(s.n)) && !NOSALE[String(s.n)] && !demoRow;
+  /* 21 ديسمبر 2026: قايمة الخدمات القابلة للشراء، للبوت. بتتولد من نفس قرار البيع
+     اللي بيبني الزرار، فمفيش قايمة تانية تتفرّع عن الموقع. */
+  if (sellable) CATALOG.set(String(s.n), { n: String(s.n), name: String(s.name || ''), price: Number(s.price) || 0 });
   /* 2026-12-15: السطر «جمعت 4 دراسات في تدريب الذاكرة والتركيز، من 3 سنين مختلفة» كان نص ثابت
      مكتوب بالإيد في data/p-191-200.json، وبيتعرض على صفحة عامة كإنه رقم من البيانات — وهو رقم غلط.
      بقى يتولد من سطر الرسالة الحقيقية نفسه (الصف 192 بيولّده من عدده الفعلي)، ولو مفيش رسالة
@@ -1321,6 +1325,10 @@ const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
   + crawlUrls.map(url => `  <url><loc>${esc(url)}</loc>${lastmodFor(url)}</url>`).join('\n')
   + '\n</urlset>\n';
 writeFileSync(join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
+/* قايمة الخدمات للبوت: من نفس قرار البيع، مش من قايمة مكتوبة بالإيد. */
+const catalogItems = [...CATALOG.values()].sort((a, b) => a.n.localeCompare(b.n));
+writeFileSync(join(ROOT, 'data/catalog.json'), JSON.stringify({ generatedAt: new Date().toISOString(), count: catalogItems.length, items: catalogItems }, null, 1) + '\n', 'utf8');
+console.log('catalog: ' + catalogItems.length + ' services');
 writeFileSync(LASTMOD_FILE, JSON.stringify(Object.fromEntries(Object.keys(LASTMOD).sort().map((k) => [k, LASTMOD[k]])), null, 1) + '\n', 'utf8');
 console.log('lastmod: pages changed this build', lastmodChanged, 'of', written);
 /* Second entry for Search Console: an index that points at sitemap.xml (diagnostic, same URLs). */
