@@ -982,7 +982,31 @@ projects.sort((a, b) => String(a.n).localeCompare(String(b.n)));
   // prices.html: نفس عقد الصفحة القديمة (a.pcard + b.pt + span.pprice) لكل الصفوف،
   // عشان محدث الأسعار يقرا 495 بدل ما يقرا كروت الرئيسية (بقت مجموعات وباقات).
   const cards = projects.map((p) => `<a class="pcard" href="p/${p.n}/"><b class="pt">${esc(p.name || p.title || '')}</b><span class="pprice">${esc(p.price || '')}</span></a>`).join('\n');
-  writeFileSync(join(ROOT, 'prices.html'), `<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>فهرس الأسعار</title><meta name="description" content="فهرس أسعار كل المشاريع: اسم المشروع وسعره الشهري، صفحة واحدة يقراها محدّث الأسعار."><link rel="canonical" href="${SITE_URL}prices"></head><body>\n${cards}\n</body></html>\n`);
+  /* ٢٢ ديسمبر ٢٠٢٦: الصفحة كانت كروت بس — صفر <h1> (MASHAR-H4-60). العنوان بقى h1 حقيقي
+     (عنوان الصفحة نفسه، مش اسم مشروع)، والوصف ظاهر في نص الصفحة مش في الميتا بس،
+     وعقد الكروت (a.pcard · b.pt · span.pprice) زي ما هو عشان محدّث الأسعار مايتكسرش. */
+  const pricesBody = `<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>فهرس الأسعار — كل المشاريع بأسعارها الشهرية | مشاريع</title><meta name="description" content="فهرس أسعار كل المشاريع: اسم المشروع وسعره الشهري، صفحة واحدة يقراها محدّث الأسعار."><link rel="canonical" href="${SITE_URL}prices"><style>
+body{margin:0;background:#F7F9FC;color:#101828;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.8}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:1.55rem;margin:0 0 6px}
+.lead{margin:0 0 22px;color:#475467;font-size:.95rem}
+.cards{display:grid;gap:8px}
+a.pcard{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff;border:1px solid #E4E7EC;border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit}
+a.pcard:hover{border-color:#C9A227}
+b.pt{font-weight:600;font-size:.95rem}
+span.pprice{color:#8a6d1f;font-weight:700;white-space:nowrap;font-size:.9rem}
+</style></head><body>
+<main>
+<h1>فهرس الأسعار</h1>
+<p class="lead">كل المشاريع المنشورة وأسعارها الشهرية في صفحة واحدة — ${projects.length} مشروع. اضغط أي مشروع تشوف صفحته، وسعره، وخطوات الاشتراك.</p>
+<div class="cards">
+${cards}
+</div>
+</main>
+</body></html>
+`;
+  writeFileSync(join(ROOT, 'prices.html'), pricesBody);
 }
 
 /* ---------------- input guard ----------------
