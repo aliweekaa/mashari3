@@ -523,11 +523,18 @@ function promiseOf(p) {
   return d;
 }
 
+// ٢١ ديسمبر ٢٠٢٦ (البند ٤): صف شغال على بيانات تجريبية لازم يبان على الكارت نفسه،
+// مش بعد ما الزائر يدوس ويلاقي «مثال».
+const isDemoRow = (p) => String((p && p.kicker) || '').indexOf('بيانات تجريبية') === 0
+  || (Array.isArray(p && p.stats) && p.stats.some((x) => String((x && x.b) || '').indexOf('بيانات تجريبية') === 0));
+
 function renderIndex(site, list, pkgs = []) {
   // لينك البوت من الرئيسية لازم يقول نيته: ?start=subscribe بيفتح مسار الاشتراك
   // (السعر، ثم رقم المحفظة)، بدل ما الزائر يوصل لصفحة START فاضية.
   const wa = 'https://t.me/mashari3na_bot?start=subscribe';
   const items = list.filter((p) => p && p.n).slice().sort((a, b) => String(a.n).localeCompare(String(b.n)));
+  /* الرقم اللي على الرئيسية لازم يعني حاجة: كام خدمة فعلًا ممكن حد يشتريها النهاردة. */
+  const sellableCount = items.filter((p) => !UNAVAILABLE[String(p.n)] && feedLive(String(p.n)) && !GUARD.refuse.has(String(p.n)) && !NOSALE[String(p.n)] && !isDemoRow(p)).length;
   const hubCards = HUBS.map((h) => {
     const grp = items.filter((p) => Number(p.n) >= h.a && Number(p.n) <= h.b);
     const open = grp.filter((p) => !UNAVAILABLE[String(p.n)]).length;
@@ -581,13 +588,13 @@ ${ogTags((site.title || 'mashari3') + ' — ' + (site.tagline || 'صفحات ا�
     <span class="cat-seal">${ic('spark', 22)}</span>
     <h1>${site.tagline || 'صفحات المشاريع'}</h1>
     <p>كل مشروع له صفحة واحدة: المشكلة، اللي بيوصل عليك، السعر بالجنيه، والطلب من البوت على تيليجرام.</p>
-    <span class="cat-count">${items.length} مشروع منشور</span>
+    <span class="cat-count">${items.length} مشروع منشور · ${sellableCount} خدمة متاحة للاشتراك</span>
   <a class="pill" style="margin-top:12px;display:inline-block" href="${wa}">${ic('tg', 16)} ابدأ من البوت على تيليجرام</a>
   </div>
 </header>
 <main class="cat">
   <div class="searchbar"><div class="in"><input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث في المجموعات…" aria-label="ابحث في المجموعات"><button class="clr" id="clr" type="button">مسح</button></div></div>
-  <p class="search-count" id="cnt">${items.length} خدمة</p>
+  <p class="search-count" id="cnt">${HUBS.length} مجموعة · ${items.length} خدمة · ${sellableCount} متاحة للاشتراك</p>
   <p class="empty" id="empty">مفيش خدمة بالاسم ده. جرّب كلمة أقصر، أو افتح البوت على تيليجرام وقلنا شغلك وإحنا نرشّح لك.</p>
   <section class="catcta">
     <div><b>عايز تبدأ؟</b><span>افتح البوت على تيليجرام، ابعت <span dir="ltr">/start</span> ورقمك اللي هتحوّل منه، ومجالك، والساعة اللي تحب تستلم فيها — وهناك تلاقي الخدمة المناسبة وسعرها قبل أي دفع.</span></div>
@@ -617,6 +624,7 @@ ${cards}
   var cards=[].slice.call(document.querySelectorAll('.pcard:not(.pk)'));
   var pkgs=document.getElementById('pkgs');
   var total=cards.length;
+  var idle=cnt.textContent;
   function norm(t){
     return String(t||'')
       .replace(/[\u064B-\u0652\u0640]/g,'')
@@ -635,7 +643,7 @@ ${cards}
       c.style.display = ok ? '' : 'none';
       if(ok) n++;
     });
-    cnt.textContent = v ? ('ظهر '+n+' من '+total+' خدمة') : (total+' خدمة');
+    cnt.textContent = v ? ('ظهر '+n+' من '+total+' بطاقة') : idle;
     if(pkgs) pkgs.style.display = v ? 'none' : '';
     empty.className = 'empty' + (n ? '' : ' on');
     clr.style.display = v ? 'block' : 'none';
@@ -1107,10 +1115,12 @@ function renderHub(h, list, running = new Set()) {
   const liveNow = grp.filter((p) => running.has(String(p.n))).length;
   const card = (p) => {
     const na = UNAVAILABLE[String(p.n)];
+    const dm = isDemoRow(p);
     return `  <a class="pcard hcard" href="../../p/${p.n}/">
+    ${dm ? '<span class="pn demo">بيانات تجريبية — مش للبيع</span>' : ''}
     <b class="pt">${esc(p.brand || p.name || p.n)}</b>
     <span class="pp">${esc(promiseOf(p))}</span>
-    <span class="prow"><span class="pprice">${na ? 'مش متاح للاشتراك' : esc(p.price || '—') + ' جنيه'}</span><span class="pgo">${running.has(String(p.n)) ? 'شغّالة النهاردة' : 'لسه مش شغّالة'} ←</span></span>
+    <span class="prow"><span class="pprice">${na ? 'مش متاح للاشتراك' : esc(p.price || '—') + ' جنيه'}</span><span class="pgo">${dm ? 'مثال — مش للبيع' : (running.has(String(p.n)) ? 'شغّالة النهاردة' : 'لسه مش شغّالة')} ←</span></span>
   </a>`;
   };
   const liveCards = grp.filter((p) => running.has(String(p.n))).map(card).join('\n');

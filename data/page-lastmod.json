@@ -1980,47 +1980,47 @@
   "date": "2026-12-21"
  },
  "hub-b2b": {
-  "hash": "912c47c880c239a71423cfce5c851f4f038b4d74",
-  "date": "2026-12-17"
+  "hash": "22f95cdd323a3f826ce2e2c76d323971f3050de4",
+  "date": "2026-12-21"
  },
  "hub-compare": {
-  "hash": "439f5ae7b669a4c5760cc75f74ebecad5e219ebe",
-  "date": "2026-12-17"
+  "hash": "74b80a481552498d6f5df379d2abfe143e77afae",
+  "date": "2026-12-21"
  },
  "hub-data": {
-  "hash": "d3ed57339c5486792036b02e9aa86277857845fb",
-  "date": "2026-12-19"
+  "hash": "f6e2fde474c88bb7b3095d2cf64b07b71a6e839f",
+  "date": "2026-12-21"
  },
  "hub-freelance": {
-  "hash": "4128b6215e22414294e30d13baeef678e5bc6020",
-  "date": "2026-12-17"
+  "hash": "518493476ab986f1ac27d705d58f209d615c6789",
+  "date": "2026-12-21"
  },
  "hub-markets": {
-  "hash": "eb59f683cf4d1050ee25b85a00f826658d57ee8b",
-  "date": "2026-12-17"
+  "hash": "278b290eb424238b1733bab6d051c8cfa945e963",
+  "date": "2026-12-21"
  },
  "hub-news": {
-  "hash": "6723cf27ab1be387a57f2b82cc3933ffc8f0ee93",
-  "date": "2026-12-17"
+  "hash": "d5209ae0d80293ddb758a952c1fbaa898666928b",
+  "date": "2026-12-21"
  },
  "hub-ops": {
-  "hash": "1453941b482b1ffc4e1121ed74ed68cb5d53cb84",
+  "hash": "a6efbdb3890ac0f17191178c02ac5b63dff046f5",
   "date": "2026-12-21"
  },
  "hub-realestate": {
-  "hash": "4d61b98b9b8817d6d414f91b151b842217070140",
-  "date": "2026-12-17"
+  "hash": "f94388a6e4c0ed92fbd5d16a3cbce2df4317f11a",
+  "date": "2026-12-21"
  },
  "hub-store": {
-  "hash": "f0222abe328b373664bd92870f85d5e56d8ac2d0",
-  "date": "2026-12-17"
+  "hash": "93dbf28fab7920e4571113803eeb1c31c488f35b",
+  "date": "2026-12-21"
  },
  "hub-travel": {
-  "hash": "7f48dadc6d274488c9bcde6be8e2ebb69624af6d",
-  "date": "2026-12-17"
+  "hash": "6e751307f659263defc0c1e2530865df8c4bbb5c",
+  "date": "2026-12-21"
  },
  "index": {
-  "hash": "a306d7a8a228ec0b6ff2b0dab0809a829f292cd4",
+  "hash": "f7e42008ecf68169518425df0d193ececacbba19",
   "date": "2026-12-21"
  }
 }
