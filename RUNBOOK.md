@@ -248,3 +248,16 @@ refusing to allow a Personal Access Token to create or update workflow ... witho
   ومتعملش واحد عشان سطر Sitemap.
 - الملكية URL-prefix على `https://aliweekaa.github.io/mashari3/`. ملكية domain مستحيلة
   على `github.io` لأن التحقق بالـDNS محتاج التحكم في النطاق نفسه.
+
+## رؤوس الأمان — المضيفان مش زي بعض (21 ديسمبر 2026)
+
+- **`mashari3.pages.dev` (canonical):** كل المسارات عليها `CSP` · `HSTS` · `XFO: DENY` · `nosniff` ·
+  `Referrer-Policy` · `Permissions-Policy`، من ملف `_headers` في جذر الريبو. القياس 21 ديسمبر:
+  **495/495 صفحة خدمة + 8/8 صفحات رئيسية/خاصة**.
+- **`aliweekaa.github.io/mashari3` (احتياطي):** **HSTS بس**، وصفر CSP وصفر XFO.
+  **ده حد في المنصة مش عيب فينا:** GitHub Pages مش بيدعم `_headers` ولا أي رأس مخصص.
+  أي فحص رؤوس لازم يذكر اسم المضيف، وإلا النتيجة تتقرا غلط (حصلت 21 ديسمبر: تقرير قال
+  «صفر رؤوس على 510 صفحة» وكان بيقيس الاحتياطي).
+- **`connect-src` مش `'self'` لوحده:** صفحات الخدمات بتجيب `https://ops-runner.resttime-pilot.workers.dev/runs`
+  وقت فتح الصفحة (سطور «آخر تشغيل»). لو المصدر ده اتغيّر، `connect-src` لازم يتغيّر معاه —
+  وإلا الرأس يكسر الصفحة.
