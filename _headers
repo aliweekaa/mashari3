@@ -1,0 +1,13 @@
+# رؤوس الأمان لكل المسارات — مكانها هنا مرة واحدة، مش في كل صفحة.
+# ٢١ ديسمبر ٢٠٢٦: الموقع كان بيخدم بصفر رؤوس أمان (لا CSP ولا HSTS ولا XFO).
+#
+# الـCSP مبني على اللي الصفحات بتستخدمه فعلًا: كل حاجة محلية، الستايل والسكربت جوّه
+# الصفحة نفسها، ونداء واحد لـops-runner (عدّاد الضغطات + أرقام التشغيل الحيّة).
+# مفيش خطوط ولا صور ولا سكربتات من أي دومين تاني. لو اتضاف مصدر جديد، يتضاف هنا.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://ops-runner.resttime-pilot.workers.dev; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
