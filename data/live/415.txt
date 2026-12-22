@@ -1,13 +1,13 @@
-إطلاقات جديدة — 2026-12-21
+إطلاقات جديدة — 2026-12-22
 
 المنتجات: 40 · في آخر 7 أيام: 40 · أقدم: 0 · مجموعهم 40.
 عليها بيانات تواصل: 0 · من غير اسم مؤسس: 0.
 المنصات: Hacker News 40.
 أحدث الإطلاقات:
-1) Nanosimulations.com - Public case to accelerate molecular manufacturing — Hacker News · hn-swe-lv1 · نزل قبل مفيش يوم
-2) PDForge – an offline PDF editor for Windows (no cloud, no subscription) — Hacker News · Jessogm · نزل قبل مفيش يوم
-3) Kotha – anonymous 1-on-1 chat in Rust, 2,500 users on 0.1 vCPU — Hacker News · alaminnna · نزل قبل مفيش يوم
-4) Pristine SDK – turn any OpenAPI spec into a pristine SDK — Hacker News · ubutler · نزل قبل مفيش يوم
-الأكثر تفاعل: A low-cost Frame.io replacement, pay-by-use (and the Future of SaaS) بـ5 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
+1) Spindle – A turntable wallpaper for macOS, written in Rust — Hacker News · lianstemp · نزل قبل مفيش يوم
+2) Looking back at 17 years of HN predictions — Hacker News · havemurci · نزل قبل مفيش يوم
+3) I checked 500 US brand websites for a way to reach a human — Hacker News · inoion · نزل قبل مفيش يوم
+4) Canvonce – one shared canvas where every stroke is recorded — Hacker News · canvonce · نزل قبل مفيش يوم
+الأكثر تفاعل: 600-1200x realtime TTS, 0.7 MB. Distilled KokoroTTS بـ99 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
 راسل المؤسس في أول أسبوعين: بعدها بيبقى عنده مورّدين وأدوات واختياراته اتقفلت.
-المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-21 08:00 بتوقيت القاهرة
+المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-22 08:01 بتوقيت القاهرة
