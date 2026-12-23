@@ -1,0 +1,860 @@
+{
+  "generated_at": "2026-12-23T12:24:34.070Z",
+  "date": "2026-12-23",
+  "timezone": "Africa/Cairo",
+  "product": "Mashari3 jobs free sample (@mashari3na_bot)",
+  "runtime_seconds": 65.2,
+  "collect": {
+    "engine": "/home/hatch/workspace/mashari3/job-engine",
+    "store": "/home/hatch/workspace/mashari3/job-engine/config/companies.store.all.json",
+    "boards_requested": 27,
+    "sources": [
+      {
+        "source": "greenhouse",
+        "company": "WPP Media",
+        "rows": 894,
+        "error": null,
+        "ms": 7631
+      },
+      {
+        "source": "greenhouse",
+        "company": "Cloudflare",
+        "rows": 547,
+        "error": null,
+        "ms": 4221
+      },
+      {
+        "source": "greenhouse",
+        "company": "Canonical",
+        "rows": 319,
+        "error": null,
+        "ms": 3380
+      },
+      {
+        "source": "arbeitnow",
+        "company": "Arbeitnow",
+        "rows": 200,
+        "error": null,
+        "ms": 3409
+      },
+      {
+        "source": "greenhouse",
+        "company": "Burson",
+        "rows": 180,
+        "error": null,
+        "ms": 3006
+      },
+      {
+        "source": "smartrecruiters",
+        "company": "Delivery Hero",
+        "rows": 100,
+        "error": null,
+        "ms": 548
+      },
+      {
+        "source": "jobicy",
+        "company": "Jobicy",
+        "rows": 100,
+        "error": null,
+        "ms": 1210
+      },
+      {
+        "source": "ashby",
+        "company": "Fal-Ai",
+        "rows": 55,
+        "error": null,
+        "ms": 799
+      },
+      {
+        "source": "greenhouse",
+        "company": "Tamara",
+        "rows": 47,
+        "error": null,
+        "ms": 858
+      },
+      {
+        "source": "workable",
+        "company": "Dubizzle",
+        "rows": 43,
+        "error": null,
+        "ms": 2515
+      },
+      {
+        "source": "wwr",
+        "company": "We Work Remotely (support)",
+        "rows": 40,
+        "error": null,
+        "ms": 1326
+      },
+      {
+        "source": "wwr",
+        "company": "We Work Remotely (sales/marketing)",
+        "rows": 40,
+        "error": null,
+        "ms": 3895
+      },
+      {
+        "source": "teamtailor",
+        "company": "Property Finder",
+        "rows": 39,
+        "error": null,
+        "ms": 1090
+      },
+      {
+        "source": "greenhouse",
+        "company": "Jumia",
+        "rows": 25,
+        "error": null,
+        "ms": 320
+      },
+      {
+        "source": "breezy",
+        "company": "EULER",
+        "rows": 20,
+        "error": null,
+        "ms": 589
+      },
+      {
+        "source": "himalayas",
+        "company": "Himalayas",
+        "rows": 20,
+        "error": null,
+        "ms": 573
+      },
+      {
+        "source": "remotive",
+        "company": "Remotive (marketing)",
+        "rows": 12,
+        "error": null,
+        "ms": 609
+      },
+      {
+        "source": "remotive",
+        "company": "Remotive (backend)",
+        "rows": 12,
+        "error": null,
+        "ms": 790
+      },
+      {
+        "source": "remotive",
+        "company": "Remotive (software engineer)",
+        "rows": 12,
+        "error": null,
+        "ms": 962
+      },
+      {
+        "source": "remotive",
+        "company": "Remotive (customer support)",
+        "rows": 12,
+        "error": null,
+        "ms": 777
+      },
+      {
+        "source": "remotive",
+        "company": "Remotive (accounting)",
+        "rows": 12,
+        "error": null,
+        "ms": 734
+      },
+      {
+        "source": "remotive",
+        "company": "Remotive (customer service)",
+        "rows": 12,
+        "error": null,
+        "ms": 971
+      },
+      {
+        "source": "remotive",
+        "company": "Remotive (sales)",
+        "rows": 12,
+        "error": null,
+        "ms": 927
+      },
+      {
+        "source": "remotive",
+        "company": "Remotive (finance)",
+        "rows": 12,
+        "error": null,
+        "ms": 803
+      },
+      {
+        "source": "smartrecruiters",
+        "company": "Homzmart",
+        "rows": 10,
+        "error": null,
+        "ms": 421
+      },
+      {
+        "source": "greenhouse",
+        "company": "Careem",
+        "rows": 7,
+        "error": null,
+        "ms": 766
+      },
+      {
+        "source": "smartrecruiters",
+        "company": "Namshi",
+        "rows": 6,
+        "error": null,
+        "ms": 838
+      },
+      {
+        "source": "lever",
+        "company": "Raya",
+        "rows": 6,
+        "error": null,
+        "ms": 875
+      },
+      {
+        "source": "ashby",
+        "company": "Noon",
+        "rows": 0,
+        "error": null,
+        "ms": 272
+      },
+      {
+        "source": "workable",
+        "company": "Swvl",
+        "rows": 0,
+        "error": null,
+        "ms": 514
+      },
+      {
+        "source": "greenhouse",
+        "company": "Rabbit",
+        "rows": 0,
+        "error": "HTTP 404",
+        "ms": 341
+      },
+      {
+        "source": "workable",
+        "company": "Vezeeta",
+        "rows": 0,
+        "error": null,
+        "ms": 885
+      },
+      {
+        "source": "workable",
+        "company": "Tabby",
+        "rows": 0,
+        "error": "HTTP 429",
+        "ms": 986
+      },
+      {
+        "source": "workable",
+        "company": "Sumerge",
+        "rows": 0,
+        "error": "HTTP 404",
+        "ms": 213
+      },
+      {
+        "source": "workable",
+        "company": "Foodics",
+        "rows": 0,
+        "error": "HTTP 0",
+        "ms": 0
+      },
+      {
+        "source": "workable",
+        "company": "Salla",
+        "rows": 0,
+        "error": "HTTP 0",
+        "ms": 0
+      },
+      {
+        "source": "workable",
+        "company": "Jahez",
+        "rows": 0,
+        "error": "HTTP 0",
+        "ms": 0
+      },
+      {
+        "source": "workable",
+        "company": "Ninja",
+        "rows": 0,
+        "error": "HTTP 0",
+        "ms": 0
+      },
+      {
+        "source": "workable",
+        "company": "Integrant",
+        "rows": 0,
+        "error": "HTTP 429",
+        "ms": 1056
+      },
+      {
+        "source": "smartrecruiters",
+        "company": "Khazna",
+        "rows": 0,
+        "error": null,
+        "ms": 1309
+      }
+    ],
+    "candidates": 2794,
+    "deduped": 2544,
+    "aggregators_used": true
+  },
+  "gates": {
+    "top_per_specialisation": 5,
+    "min_fit": 30,
+    "max_age_days": 120,
+    "max_per_company": 2,
+    "countries": "egypt, uae, saudi arabia, remote (per profile)"
+  },
+  "notes": {
+    "live": "Every delivered job was verified live at generation time (board still lists it or the employer page answered). Dead/unverifiable rows were skipped and counted, never padded in.",
+    "is_new": "is_new=true means first seen by the engine (absent from its ledger before this run); null means no ledger to compare against.",
+    "salary": "Salary is published in only ~1.7% of postings, so most rows have no salary_text. Nothing here guarantees a salary, an interview or a job.",
+    "counts": "A specialisation with count < top means that is all that matched and verified today. The real count is reported; it is never filled with fake, old or off-specialty jobs."
+  },
+  "specialisations": {
+    "marketing": {
+      "label_ar": "التسويق الرقمي",
+      "label_en": "Digital Marketing",
+      "profile": "profile.marketing.json",
+      "count": 5,
+      "matched_before_verify": 23,
+      "verified": 5,
+      "skipped_dead": 0,
+      "skipped_unverifiable": 0,
+      "jobs": [
+        {
+          "title": "Senior Performance Executive (Paid Media) - 1 Year Fixed Term Contract",
+          "company": "Burson",
+          "location": "Cairo, Cairo, Egypt",
+          "remote": false,
+          "score": 93,
+          "apply_url": "https://www.bursonglobal.com/careers/jobs?gh_jid=5507549008",
+          "url": "https://www.bursonglobal.com/careers/jobs?gh_jid=5507549008",
+          "posted_at": "2026-12-10T13:28:53.000Z",
+          "date_kind": "published",
+          "is_new": false,
+          "live": true,
+          "verify_method": "greenhouse job 5507549008 HTTP 200",
+          "source": "greenhouse",
+          "link_kind": "employer",
+          "salary_text": ""
+        },
+        {
+          "title": "Senior Associate, Social Media, Egypt",
+          "company": "WPP Media",
+          "location": "Cairo, Egypt",
+          "remote": false,
+          "score": 84,
+          "apply_url": "https://job-boards.greenhouse.io/wppmedia/jobs/5497446008",
+          "url": "https://job-boards.greenhouse.io/wppmedia/jobs/5497446008",
+          "posted_at": "2026-12-01T11:23:57.000Z",
+          "date_kind": "published",
+          "is_new": false,
+          "live": true,
+          "verify_method": "greenhouse job 5497446008 HTTP 200",
+          "source": "greenhouse",
+          "link_kind": "employer",
+          "salary_text": ""
+        },
+        {
+          "title": "Freelance Senior Account Executive - Social Media",
+          "company": "Burson",
+          "location": "Cairo, Cairo, Egypt",
+          "remote": false,
+          "score": 82,
+          "apply_url": "https://www.bursonglobal.com/careers/jobs?gh_jid=5466199008",
+          "url": "https://www.bursonglobal.com/careers/jobs?gh_jid=5466199008",
+          "posted_at": "2026-10-28T17:42:09.000Z",
+          "date_kind": "published",
+          "is_new": false,
+          "live": true,
+          "verify_method": "greenhouse job 5466199008 HTTP 200",
+          "source": "greenhouse",
+          "link_kind": "employer",
+          "salary_text": ""
+        },
+        {
+          "title": "Senior Associate, SEO, MENA",
+          "company": "WPP Media",
+          "location": "Cairo, Egypt",
+          "remote": false,
+          "score": 76,
+          "apply_url": "https://job-boards.greenhouse.io/wppmedia/jobs/5496218008",
+          "url": "https://job-boards.greenhouse.io/wppmedia/jobs/5496218008",
+          "posted_at": "2026-11-30T11:37:46.000Z",
+          "date_kind": "published",
+          "is_new": false,
+          "live": true,
+          "verify_method": "greenhouse job 5496218008 HTTP 200",
+          "source": "greenhouse",
+          "link_kind": "employer",
+          "salary_text": ""
+        },
+        {
+          "title": "Social Media Manager - Jumia (Full Time)",
+          "company": "Jumia",
+          "location": "Egypt",
+          "remote": false,
+          "score": 73,
+          "apply_url": "https://job-boards.eu.greenhouse.io/jumia/jobs/5077838101",
+          "url": "https://job-boards.eu.greenhouse.io/jumia/jobs/5077838101",
+          "posted_at": "2026-12-16T09:54:55.000Z",
+          "date_kind": "published",
+          "is_new": true,
+          "live": true,
+          "verify_method": "greenhouse job 5077838101 HTTP 200",
+          "source": "greenhouse",
+          "link_kind": "employer",
+          "salary_text": ""
+        }
+      ]
+    },
+    "backend": {
+      "label_ar": "تطوير البرمجيات (باك إند)",
+      "label_en": "Backend / Software Development",
+      "profile": "profile.backend.json",
+      "count": 5,
+      "matched_before_verify": 7,
+      "verified": 5,
+      "skipped_dead": 0,
+      "skipped_unverifiable": 0,
+      "jobs": [
+        {
+          "title": "Senior Data Engineer (m/f/d)",
+          "company": "Recare Deutschland GmbH",
+          "location": "Remote job",
+          "remote": true,
+          "score": 91,
+          "apply_url": "https://www.arbeitnow.com/jobs/companies/recare-deutschland-gmbh/remote-senior-data-engineer-berlin-482925",
+          "url": "https://www.arbeitnow.com/jobs/companies/recare-deutschland-gmbh/remote-senior-data-engineer-berlin-482925",
+          "posted_at": "2026-12-23T03:31:45.000Z",
+          "date_kind": "published",
+          "is_new": true,
+          "live": true,
+          "verify_method": "arbeitnow page HTTP 200",
+          "source": "arbeitnow",
+          "link_kind": "aggregator",
+          "salary_text": ""
+        },
+        {
+          "title": "Senior Site Reliability Engineer - Public Cloud",
+          "company": "Canonical",
+          "location": "Home Based - Americas; Home based - EMEA",
+          "remote": true,
+          "score": 91,
+          "apply_url": "https://job-boards.greenhouse.io/canonical/jobs/8476430",
+          "url": "https://job-boards.greenhouse.io/canonical/jobs/8476430",
+          "posted_at": "2026-12-11T14:39:36.000Z",
+          "date_kind": "published",
+          "is_new": false,
+          "live": true,
+          "verify_method": "greenhouse job 8476430 HTTP 200",
+          "source": "greenhouse",
+          "link_kind": "employer",
+          "salary_text": ""
+        },
+        {
+          "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+          "company": "Canonical",
+          "location": "Home based - Worldwide",
+          "remote": true,
+          "score": 85,
+          "apply_url": "https://job-boards.greenhouse.io/canonical/jobs/8456286",
+          "url": "https://job-boards.greenhouse.io/canonical/jobs/8456286",
+          "posted_at": "2026-12-18T13:07:35.000Z",
+          "date_kind": "published",
+          "is_new": false,
+          "live": true,
+          "verify_method": "greenhouse job 8456286 HTTP 200",
+          "source": "greenhouse",
+          "link_kind": "employer",
+          "salary_text": ""
+        },
+        {
+          "title": "Senior Backend Engineer (Go) (m/w/d)",
+          "company": "Recare Deutschland GmbH",
+          "location": "Remote job",
+          "remote": true,
+          "score": 76,
+          "apply_url": "https://www.arbeitnow.com/jobs/companies/recare-deutschland-gmbh/remote-senior-backend-engineer-go-berlin-339380",
+          "url": "https://www.arbeitnow.com/jobs/companies/recare-deutschland-gmbh/remote-senior-backend-engineer-go-berlin-339380",
+          "posted_at": "2026-12-23T03:31:45.000Z",
+          "date_kind": "published",
+          "is_new": true,
+          "live": true,
+          "verify_method": "arbeitnow page HTTP 200",
+          "source": "arbeitnow",
+          "link_kind": "aggregator",
+          "salary_text": ""
+        },
+        {
+          "title": "Full-Stack Developer",
+          "company": "Fluence International, Inc.",
+          "location": "Worldwide",
+          "remote": true,
+          "score": 72,
+          "apply_url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
+          "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
+          "posted_at": "2026-11-29T18:56:57.000Z",
+          "date_kind": "published",
+          "is_new": true,
+          "live": true,
+          "verify_method": "remotive page HTTP 200",
+          "source": "remotive",
+          "link_kind": "aggregator",
+          "salary_text": "$3.5k–$5k/month"
+        }
+      ]
+    },
+    "support": {
+      "label_ar": "خدمة ودعم العملاء",
+      "label_en": "Customer Support",
+      "profile": "profile.support.json",
+      "count": 4,
+      "matched_before_verify": 11,
+      "verified": 11,
+      "skipped_dead": 7,
+      "skipped_unverifiable": 0,
+      "jobs": [
+        {
+          "title": "Customer Care Advisor (Tamheer)",
+          "company": "Tamara",
+          "location": "Riyadh, Saudi Arabia",
+          "remote": false,
+          "score": 66,
+          "apply_url": "https://job-boards.eu.greenhouse.io/tamara/jobs/4939592101",
+          "url": "https://job-boards.eu.greenhouse.io/tamara/jobs/4939592101",
+          "posted_at": "2026-12-20T07:18:02.000Z",
+          "date_kind": "published",
+          "is_new": true,
+          "live": true,
+          "verify_method": "greenhouse job 4939592101 HTTP 200",
+          "source": "greenhouse",
+          "link_kind": "employer",
+          "salary_text": ""
+        },
+        {
+          "title": "UAE Customer Care Advisor (Non-voice)",
+          "company": "Tamara",
+          "location": "New Cairo, Egypt",
+          "remote": false,
+          "score": 62,
+          "apply_url": "https://job-boards.eu.greenhouse.io/tamara/jobs/4782968101",
+          "url": "https://job-boards.eu.greenhouse.io/tamara/jobs/4782968101",
+          "posted_at": "2026-10-08T19:12:25.000Z",
+          "date_kind": "published",
+          "is_new": true,
+          "live": true,
+          "verify_method": "greenhouse job 4782968101 HTTP 200",
+          "source": "greenhouse",
+          "link_kind": "employer",
+          "salary_text": ""
+        },
+        {
+          "title": "Head Of Customer Operations - Jumia (Full Time)",
+          "company": "Jumia",
+          "location": "Egypt",
+          "remote": false,
+          "score": 57,
+          "apply_url": "https://job-boards.eu.greenhouse.io/jumia/jobs/5047026101",
+          "url": "https://job-boards.eu.greenhouse.io/jumia/jobs/5047026101",
+          "posted_at": "2026-11-24T12:57:58.000Z",
+          "date_kind": "published",
+          "is_new": true,
+          "live": true,
+          "verify_method": "greenhouse job 5047026101 HTTP 200",
+          "source": "greenhouse",
+          "link_kind": "employer",
+          "salary_text": ""
+        },
+        {
+          "title": "Associate Director, Customer Success",
+          "company": "Spring Health",
+          "location": "Remote",
+          "remote": true,
+          "score": 41,
+          "apply_url": "https://www.arbeitnow.com/jobs/companies/spring-health/remote-associate-director-customer-success-109196",
+          "url": "https://www.arbeitnow.com/jobs/companies/spring-health/remote-associate-director-customer-success-109196",
+          "posted_at": "2026-12-23T00:40:12.000Z",
+          "date_kind": "published",
+          "is_new": true,
+          "live": true,
+          "verify_method": "arbeitnow page HTTP 200",
+          "source": "arbeitnow",
+          "link_kind": "aggregator",
+          "salary_text": ""
+        }
+      ]
+    },
+    "sales": {
+      "label_ar": "المبيعات",
+      "label_en": "Sales",
+      "profile": "profile.sales.json",
+      "count": 5,
+      "matched_before_verify": 43,
+      "verified": 16,
+      "skipped_dead": 2,
+      "skipped_unverifiable": 9,
+      "jobs": [
+        {
+          "title": "Senior Named Account Executive, Saudi Arabia",
+          "company": "Cloudflare",
+          "location": "Hybrid",
+          "remote": false,
+          "score": 89,
+          "apply_url": "https://boards.greenhouse.io/cloudflare/jobs/8258771?gh_jid=8258771",
+          "url": "https://boards.greenhouse.io/cloudflare/jobs/8258771?gh_jid=8258771",
+          "posted_at": "2026-10-23T11:26:50.000Z",
+          "date_kind": "published",
+          "is_new": false,
+          "live": true,
+          "verify_method": "greenhouse job 8258771 HTTP 200",
+          "source": "greenhouse",
+          "link_kind": "employer",
+          "salary_text": ""
+        },
+        {
+          "title": "Senior Territory Account Executive, North Africa",
+          "company": "Cloudflare",
+          "location": "Hybrid",
+          "remote": false,
+          "score": 89,
+          "apply_url": "https://boards.greenhouse.io/cloudflare/jobs/8258919?gh_jid=8258919",
+          "url": "https://boards.greenhouse.io/cloudflare/jobs/8258919?gh_jid=8258919",
+          "posted_at": "2026-10-09T11:00:12.000Z",
+          "date_kind": "published",
+          "is_new": false,
+          "live": true,
+          "verify_method": "greenhouse job 8258919 HTTP 200",
+          "source": "greenhouse",
+          "link_kind": "employer",
+          "salary_text": ""
+        },
+        {
+          "title": "Senior Account Executive (KSA National)",
+          "company": "Burson",
+          "location": "Riyadh, Riyadh, Saudi Arabia",
+          "remote": false,
+          "score": 69,
+          "apply_url": "https://www.bursonglobal.com/careers/jobs?gh_jid=5503640008",
+          "url": "https://www.bursonglobal.com/careers/jobs?gh_jid=5503640008",
+          "posted_at": "2026-12-07T07:26:31.000Z",
+          "date_kind": "published",
+          "is_new": false,
+          "live": true,
+          "verify_method": "greenhouse job 5503640008 HTTP 200",
+          "source": "greenhouse",
+          "link_kind": "employer",
+          "salary_text": ""
+        },
+        {
+          "title": "Sales Executive",
+          "company": "Careem",
+          "location": "Dubai, United Arab Emirates",
+          "remote": false,
+          "score": 69,
+          "apply_url": "https://boards.greenhouse.io/careem/jobs/8873980002?gh_jid=8873980002",
+          "url": "https://boards.greenhouse.io/careem/jobs/8873980002?gh_jid=8873980002",
+          "posted_at": "2026-10-09T11:47:19.000Z",
+          "date_kind": "published",
+          "is_new": false,
+          "live": true,
+          "verify_method": "greenhouse job 8873980002 HTTP 200",
+          "source": "greenhouse",
+          "link_kind": "employer",
+          "salary_text": ""
+        },
+        {
+          "title": "Freelance Senior Account Executive - Social Media",
+          "company": "Burson",
+          "location": "Cairo, Cairo, Egypt",
+          "remote": false,
+          "score": 67,
+          "apply_url": "https://www.bursonglobal.com/careers/jobs?gh_jid=5466199008",
+          "url": "https://www.bursonglobal.com/careers/jobs?gh_jid=5466199008",
+          "posted_at": "2026-10-28T17:42:09.000Z",
+          "date_kind": "published",
+          "is_new": false,
+          "live": true,
+          "verify_method": "greenhouse job 5466199008 HTTP 200",
+          "source": "greenhouse",
+          "link_kind": "employer",
+          "salary_text": ""
+        }
+      ]
+    },
+    "accounting": {
+      "label_ar": "المحاسبة والمالية",
+      "label_en": "Accounting / Finance",
+      "profile": "profile.accounting.json",
+      "count": 4,
+      "matched_before_verify": 8,
+      "verified": 6,
+      "skipped_dead": 0,
+      "skipped_unverifiable": 2,
+      "jobs": [
+        {
+          "title": "Senior Accountant",
+          "company": "Tamara",
+          "location": "Dubai, United Arab Emirates",
+          "remote": false,
+          "score": 88,
+          "apply_url": "https://job-boards.eu.greenhouse.io/tamara/jobs/4969403101",
+          "url": "https://job-boards.eu.greenhouse.io/tamara/jobs/4969403101",
+          "posted_at": "2026-09-09T08:48:17.000Z",
+          "date_kind": "published",
+          "is_new": true,
+          "live": true,
+          "verify_method": "greenhouse job 4969403101 HTTP 200",
+          "source": "greenhouse",
+          "link_kind": "employer",
+          "salary_text": ""
+        },
+        {
+          "title": "Finance Manager",
+          "company": "Tamara",
+          "location": "Dubai, United Arab Emirates",
+          "remote": false,
+          "score": 72,
+          "apply_url": "https://job-boards.eu.greenhouse.io/tamara/jobs/5077678101",
+          "url": "https://job-boards.eu.greenhouse.io/tamara/jobs/5077678101",
+          "posted_at": "2026-12-17T13:36:43.000Z",
+          "date_kind": "published",
+          "is_new": true,
+          "live": true,
+          "verify_method": "greenhouse job 5077678101 HTTP 200",
+          "source": "greenhouse",
+          "link_kind": "employer",
+          "salary_text": ""
+        },
+        {
+          "title": "Senior Accountant",
+          "company": "Homzmart",
+          "location": "Al Abageyah, Cairo Governorate, Egypt",
+          "remote": false,
+          "score": 59,
+          "apply_url": "https://jobs.smartrecruiters.com/Homzmart/744000160487229",
+          "url": "https://jobs.smartrecruiters.com/Homzmart/744000160487229",
+          "posted_at": "2026-11-08T14:07:40.335Z",
+          "date_kind": "published",
+          "is_new": true,
+          "live": true,
+          "verify_method": "smartrecruiters posting 744000160487229 HTTP 200",
+          "source": "smartrecruiters",
+          "link_kind": "employer",
+          "salary_text": ""
+        },
+        {
+          "title": "Junior FP&A",
+          "company": "Homzmart",
+          "location": "Al Abageyah, Cairo Governorate, Egypt",
+          "remote": false,
+          "score": 58,
+          "apply_url": "https://jobs.smartrecruiters.com/Homzmart/744000156298275",
+          "url": "https://jobs.smartrecruiters.com/Homzmart/744000156298275",
+          "posted_at": "2026-10-19T11:56:09.212Z",
+          "date_kind": "published",
+          "is_new": true,
+          "live": true,
+          "verify_method": "smartrecruiters posting 744000156298275 HTTP 200",
+          "source": "smartrecruiters",
+          "link_kind": "employer",
+          "salary_text": ""
+        }
+      ]
+    }
+  },
+  "jobs": [
+    {
+      "title": "Senior Performance Executive (Paid Media) - 1 Year Fixed Term Contract",
+      "company": "Burson",
+      "location": "Cairo, Cairo, Egypt",
+      "remote": false,
+      "score": 93,
+      "apply_url": "https://www.bursonglobal.com/careers/jobs?gh_jid=5507549008",
+      "url": "https://www.bursonglobal.com/careers/jobs?gh_jid=5507549008",
+      "posted_at": "2026-12-10T13:28:53.000Z",
+      "date_kind": "published",
+      "is_new": false,
+      "live": true,
+      "verify_method": "greenhouse job 5507549008 HTTP 200",
+      "source": "greenhouse",
+      "link_kind": "employer",
+      "salary_text": "",
+      "specialisation": "marketing",
+      "specialisation_ar": "التسويق الرقمي"
+    },
+    {
+      "title": "Senior Data Engineer (m/f/d)",
+      "company": "Recare Deutschland GmbH",
+      "location": "Remote job",
+      "remote": true,
+      "score": 91,
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/recare-deutschland-gmbh/remote-senior-data-engineer-berlin-482925",
+      "url": "https://www.arbeitnow.com/jobs/companies/recare-deutschland-gmbh/remote-senior-data-engineer-berlin-482925",
+      "posted_at": "2026-12-23T03:31:45.000Z",
+      "date_kind": "published",
+      "is_new": true,
+      "live": true,
+      "verify_method": "arbeitnow page HTTP 200",
+      "source": "arbeitnow",
+      "link_kind": "aggregator",
+      "salary_text": "",
+      "specialisation": "backend",
+      "specialisation_ar": "تطوير البرمجيات (باك إند)"
+    },
+    {
+      "title": "Customer Care Advisor (Tamheer)",
+      "company": "Tamara",
+      "location": "Riyadh, Saudi Arabia",
+      "remote": false,
+      "score": 66,
+      "apply_url": "https://job-boards.eu.greenhouse.io/tamara/jobs/4939592101",
+      "url": "https://job-boards.eu.greenhouse.io/tamara/jobs/4939592101",
+      "posted_at": "2026-12-20T07:18:02.000Z",
+      "date_kind": "published",
+      "is_new": true,
+      "live": true,
+      "verify_method": "greenhouse job 4939592101 HTTP 200",
+      "source": "greenhouse",
+      "link_kind": "employer",
+      "salary_text": "",
+      "specialisation": "support",
+      "specialisation_ar": "خدمة ودعم العملاء"
+    },
+    {
+      "title": "Senior Named Account Executive, Saudi Arabia",
+      "company": "Cloudflare",
+      "location": "Hybrid",
+      "remote": false,
+      "score": 89,
+      "apply_url": "https://boards.greenhouse.io/cloudflare/jobs/8258771?gh_jid=8258771",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8258771?gh_jid=8258771",
+      "posted_at": "2026-10-23T11:26:50.000Z",
+      "date_kind": "published",
+      "is_new": false,
+      "live": true,
+      "verify_method": "greenhouse job 8258771 HTTP 200",
+      "source": "greenhouse",
+      "link_kind": "employer",
+      "salary_text": "",
+      "specialisation": "sales",
+      "specialisation_ar": "المبيعات"
+    },
+    {
+      "title": "Senior Accountant",
+      "company": "Tamara",
+      "location": "Dubai, United Arab Emirates",
+      "remote": false,
+      "score": 88,
+      "apply_url": "https://job-boards.eu.greenhouse.io/tamara/jobs/4969403101",
+      "url": "https://job-boards.eu.greenhouse.io/tamara/jobs/4969403101",
+      "posted_at": "2026-09-09T08:48:17.000Z",
+      "date_kind": "published",
+      "is_new": true,
+      "live": true,
+      "verify_method": "greenhouse job 4969403101 HTTP 200",
+      "source": "greenhouse",
+      "link_kind": "employer",
+      "salary_text": "",
+      "specialisation": "accounting",
+      "specialisation_ar": "المحاسبة والمالية"
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشاريعنا | وظائف عن بُعد متوافقة معاك — عيّنة مجانية كل يوم</title>
+<meta name="description" content="كل صباح 5 وظائف عن بُعد متوافقة مع مهاراتك مجاناً على بوت تيليجرام @mashari3na_bot. بحث وفلترة وتقديم أسرع — من غير وعود مضللة.">
+<meta name="theme-color" content="#0b1220">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0f1a2e; --card:#ffffff; --ink:#122033; --muted:#5b6b82;
+  --brand:#0ea5a4; --brand2:#2563eb; --accent:#f59e0b; --line:#e2e8f0;
+  --soft:#eef6ff; --soft2:#ecfdf5; --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f6f8fb;color:var(--ink);line-height:1.75;font-size:16px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.topbar{background:rgba(11,18,32,.96);color:#fff;position:sticky;top:0;z-index:10}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.logo{font-weight:900;font-size:1.25rem;letter-spacing:-.02em}
+.logo span{color:#2dd4bf}
+.topbar a.btn{padding:9px 16px;font-size:.95rem}
+.btn{display:inline-block;text-decoration:none;font-weight:800;border-radius:999px;padding:14px 24px;border:2px solid transparent;text-align:center;transition:transform .15s ease,opacity .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 10px 24px rgba(14,165,164,.28)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-light{background:#fff;color:var(--ink);border-color:var(--line)}
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(45,212,191,.35),transparent 60%),radial-gradient(700px 420px at 10% 110%,rgba(37,99,235,.35),transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2));color:#fff;padding:56px 0 64px}
+.badge{display:inline-block;background:rgba(45,212,191,.16);color:#99f6e4;border:1px solid rgba(45,212,191,.45);border-radius:999px;padding:5px 14px;font-weight:700;font-size:.9rem}
+.hero h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.35;margin:18px 0 14px;font-weight:900;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:#2dd4bf}
+.hero p.lead{font-size:clamp(1.02rem,2.6vw,1.22rem);color:#cbd5e1;margin:0 0 26px;max-width:44em}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.hero-note{color:#94a3b8;font-size:.95rem;margin:0}
+.hero-note strong{color:#e2e8f0}
+section{padding:52px 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.4;margin:0 0 10px;font-weight:900;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 28px;max-width:46em}
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.grid-3{grid-template-columns:repeat(3,1fr)}.grid-2{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 4px 18px rgba(15,23,42,.05)}
+section.alt .card{background:#fbfdff}
+.step-num{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:1.15rem}
+.card p{margin:0;color:var(--muted)}
+/* sample */
+.sample-box{background:linear-gradient(180deg,#fff,var(--soft));border:1.5px dashed #93c5fd;border-radius:var(--radius);padding:22px}
+.sample-status{color:var(--muted);margin:0}
+.job{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.job-main{min-width:min(100%,320px)}
+.job-title{font-weight:800}
+.job-meta{color:var(--muted);font-size:.92rem}
+.score{background:var(--soft2);color:#047857;border:1px solid #a7f3d0;font-weight:900;border-radius:999px;padding:2px 12px;font-size:.9rem;white-space:nowrap}
+.job a{color:var(--brand2);font-weight:800;text-decoration:none;white-space:nowrap}
+/* pricing */
+@media(min-width:960px){.grid-4{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:640px) and (max-width:959px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+.price-card{position:relative;display:flex;flex-direction:column}
+.price-card.featured{border:2.5px solid var(--brand);box-shadow:0 16px 36px rgba(14,165,164,.18);background:linear-gradient(180deg,#f0fdfa,#fff)}
+.flag{position:absolute;top:-14px;inset-inline-start:18px;background:var(--accent);color:#451a03;font-weight:900;font-size:.85rem;border-radius:999px;padding:3px 14px}
+.plan{font-weight:900;font-size:1.1rem;margin:4px 0 2px}
+.price{font-size:2rem;font-weight:900;line-height:1.3}
+.price small{font-size:.95rem;color:var(--muted);font-weight:700}
+.price-card ul{margin:14px 0 20px;padding-inline-start:20px;color:var(--muted);flex:1}
+.price-card li{margin-bottom:7px}
+.price-card .btn{width:100%}
+/* faq */
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+summary{font-weight:800;cursor:pointer}
+details p{color:var(--muted);margin:10px 0 2px}
+.honest{background:#fffbeb;border:1.5px solid #fcd34d;border-radius:var(--radius);padding:22px;margin-bottom:26px}
+.honest h3{margin:0 0 8px}
+.honest p{margin:0;color:#57534e}
+.pay{background:var(--bg);color:#e2e8f0;border-radius:var(--radius);padding:28px}
+.pay h3{color:#fff;margin:0 0 10px;font-size:1.3rem}
+.pay p{margin:0 0 8px;color:#cbd5e1}
+.pay code{background:rgba(255,255,255,.12);border-radius:8px;padding:2px 10px;font-family:inherit;font-weight:800;color:#fde68a;direction:ltr;unicode-bidi:embed}
+.final{background:linear-gradient(160deg,var(--bg),var(--bg2));color:#fff;text-align:center;padding:60px 0}
+.final h2{color:#fff}
+.final p{color:#cbd5e1;margin:0 auto 26px;max-width:38em}
+footer{background:var(--bg);color:#94a3b8;padding:26px 0;font-size:.92rem;border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:#cbd5e1;font-weight:700;text-decoration:none}
+@media(max-width:520px){.hero{padding:40px 0 48px}.hero-ctas .btn{flex:1 1 100%}section{padding:40px 0}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="logo">مشاريع<span>نا</span> · وظائف</div>
+    <a class="btn btn-primary" href="https://t.me/mashari3na_bot" target="_blank" rel="noopener">ابدأ مجاناً على تيليجرام</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="badge">عيّنة مجانية كل صباح — من غير بطاقة ومن غير التزام</span>
+    <h1>5 وظائف عن بُعد متوافقة مع مهاراتك،<br><em>توصلك كل صباح</em> بدل ما تدوّر ساعات</h1>
+    <p class="lead">بنبحث في لوحات توظيف الشركات ومصادر الوظائف عن بُعد، نتأكد إن الإعلان لسه حي، ونقيّم توافق كل وظيفة مع ملفك من 0 لـ100 — وبنبعتلك الأقرب ليك مع رابط التقديم المباشر. إحنا بنبيعلك بحث وفلترة وتقديم <strong>أسرع</strong>، مش بنبيعلك وظيفة مضمونة.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://t.me/mashari3na_bot" target="_blank" rel="noopener">خد عيّنة النهارده المجانية</a>
+      <a class="btn btn-ghost" href="#pricing">شوف الباقات</a>
+    </div>
+    <p class="hero-note">على بوت تيليجرام <strong dir="ltr">@mashari3na_bot</strong> · إعداد ملفك بياخد دقايق · تقدر تلغي في أي وقت</p>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>إزاي بيشتغل؟</h2>
+    <p class="sub">ثلاث خطوات بس، وبعدها الشغل التقيل علينا كل يوم.</p>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>عرّفنا بمهاراتك</h3>
+        <p>افتح البوت وجاوب على أسئلة قصيرة عن مجالك وخبرتك والوظائف اللي بتدوّر عليها. ده ملفك اللي بنقارن بيه كل إعلان.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>بنجمع ونفلتر ونقيّم</h3>
+        <p>المحرك بيجمع الإعلانات من أنظمة توظيف الشركات (ATS) ومصادر الوظائف عن بُعد، بيتحقق إن الإعلان لسه متاح، ويدي كل وظيفة درجة توافق من 0 لـ100 مع سبب الدرجة.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>يوصلك تقرير جاهز للتقديم</h3>
+        <p>كل صباح يوصلك تقريرك على تيليجرام ومعاه ملف Excel: الوظيفة، درجة التوافق وسببها، ورابط التقديم المباشر. قدّم بنفسك في دقايق.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="sample">
+  <div class="wrap">
+    <h2>عيّنة النهارده المجانية</h2>
+    <p class="sub">دي فكرة عن شكل اللي بيوصلك. العيّنة الحقيقية بتاعتك بتتظبط على مهاراتك إنت — وبتوصلك على البوت كل صباح مجاناً.</p>
+    <div class="sample-box" id="sample-box">
+      <p class="sample-status" id="sample-status">عيّنة النهارده بتتجهّز على البوت — افتح البوت وعرّفنا بمهاراتك عشان توصلك 5 وظائف متوافقة معاك كل صباح مجاناً.</p>
+      <div id="sample-jobs"></div>
+    </div>
+    <p style="margin:20px 0 0"><a class="btn btn-primary" href="https://t.me/mashari3na_bot" target="_blank" rel="noopener">استلم عيّنتك المجانية على البوت</a></p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>الباقات</h2>
+    <p class="sub">ابدأ مجاناً، ولو العيّنة عجبتك كبّر على قد احتياجك. الأسعار بالجنيه المصري، والدفع يدوي بفودافون كاش (التفاصيل تحت).</p>
+    <div class="grid grid-4">
+
+      <div class="card price-card featured">
+        <span class="flag">ابدأ من هنا — مجاناً</span>
+        <div class="plan">العيّنة المجانية</div>
+        <div class="price">0 ج <small>/ للأبد</small></div>
+        <ul>
+          <li>5 وظائف متوافقة معاك كل صباح على البوت</li>
+          <li>درجة توافق لكل وظيفة</li>
+          <li>من غير بطاقة ومن غير التزام</li>
+        </ul>
+        <a class="btn btn-primary" href="https://t.me/mashari3na_bot" target="_blank" rel="noopener">ابدأ مجاناً</a>
+      </div>
+
+      <div class="card price-card">
+        <div class="plan">الأساسية</div>
+        <div class="price">149 ج <small>/ شهر</small></div>
+        <ul>
+          <li>تقرير يومي كامل: لحد 30 وظيفة جديدة متوافقة</li>
+          <li>روابط تقديم مباشرة</li>
+          <li>درجة التوافق + سببها لكل وظيفة</li>
+          <li>ملف Excel جاهز للفرز والمتابعة</li>
+        </ul>
+        <a class="btn btn-light" href="https://t.me/mashari3na_bot" target="_blank" rel="noopener">اشترك من البوت</a>
+      </div>
+
+      <div class="card price-card">
+        <div class="plan">الاحترافية</div>
+        <div class="price">299 ج <small>/ شهر</small></div>
+        <ul>
+          <li>كل مزايا الأساسية</li>
+          <li>تحليل سيرتك الذاتية (CV)</li>
+          <li>تظبيط الـCV لحد 10 وظائف تختارها كل شهر</li>
+          <li>تنبيه فوري للوظائف عالية التوافق (أعلى من 85)</li>
+        </ul>
+        <a class="btn btn-light" href="https://t.me/mashari3na_bot" target="_blank" rel="noopener">اشترك من البوت</a>
+      </div>
+
+      <div class="card price-card">
+        <div class="plan">ملف تقديم كامل</div>
+        <div class="price">499 ج <small>/ مرة واحدة</small></div>
+        <ul>
+          <li>100 وظيفة متوافقة معاك</li>
+          <li>CV مظبوط على مجالك</li>
+          <li>خطاب تقديم (Cover Letter)</li>
+          <li>التسليم خلال 48 ساعة</li>
+        </ul>
+        <a class="btn btn-light" href="https://t.me/mashari3na_bot" target="_blank" rel="noopener">اطلب من البوت</a>
+      </div>
+
+    </div>
+
+    <div class="pay" style="margin-top:28px">
+      <h3>الدفع والتفعيل</h3>
+      <p>الدفع يدوي وبسيط: حوّل قيمة الباقة على فودافون كاش على الرقم <code>01023329497</code> وبعدين ابعت كود المطالبة اللي هيظهرلك في البوت مع إثبات التحويل.</p>
+      <p>التفعيل خلال <strong>ساعتين</strong> من تأكيد التحويل. العيّنة المجانية مش محتاجة دفع أصلاً.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <h2>بصراحة، قبل ما تشترك</h2>
+    <p class="sub">إحنا بنفضّل نقولك الحقيقة من الأول بدل ما نبيعلك وهم.</p>
+
+    <div class="honest">
+      <h3>إحنا بنبيع وقتك، مش وظيفة مضمونة</h3>
+      <p>مفيش حد يقدر يضمنلك وظيفة أو مرتب — قرار التوظيف عند الشركة، وبيعتمد على مقابلتك وخبرتك. اللي بنضمنه هو شغلنا: بحث وفلترة وتقييم توافق كل يوم، عشان تقدّم على الفرص الصح بسرعة بدل ما تضيّع ساعات في التدوير.</p>
+    </div>
+
+    <details>
+      <summary>هل المرتب مكتوب في كل وظيفة؟</summary>
+      <p>لأ، وبصراحة: المرتب منشور في حوالي <strong>1.7%</strong> بس من الإعلانات اللي بنجمعها، لأن أغلب الشركات ما بتعلنش المرتب أصلاً. لو المرتب منشور بنعرضه زي ما هو، ولو مش منشور مش هنخترع رقم. عشان كده ما بنوعدش بأي مرتب.</p>
+    </details>
+    <details>
+      <summary>يعني إيه وظيفة «جديدة» عندكم؟</summary>
+      <p>تاريخ نشر الإعلان متاح في حوالي <strong>53%</strong> من الإعلانات. لما بنقول «جديد» فمعناها إننا شفناها لأول مرة النهارده في مصادرنا — مش بالضرورة إن الشركة نشرتها النهارده. وبنتحقق إن الإعلان لسه حي قبل ما يوصلك.</p>
+    </details>
+    <details>
+      <summary>درجة التوافق دي بتتحسب إزاي؟</summary>
+      <p>بنقارن متطلبات الإعلان بملفك (مجالك ومهاراتك وخبرتك) وندي درجة من 0 لـ100، وبنوضح سبب الدرجة في الباقات المدفوعة. الدرجة أداة فرز تساعدك ترتّب أولوياتك، مش حكم نهائي على فرصتك.</p>
+    </details>
+    <details>
+      <summary>الدفع إزاي، والتفعيل بياخد قد إيه؟</summary>
+      <p>حوّل على فودافون كاش (<code dir="ltr">01023329497</code>) وابعت كود المطالبة من البوت مع إثبات التحويل، والتفعيل خلال ساعتين من التأكيد. العيّنة المجانية اليومية شغالة من غير أي دفع.</p>
+    </details>
+    <details>
+      <summary>لو اشتركت ومش عايز أكمل؟</summary>
+      <p>تقدر توقّف أو ما تجددش في أي وقت — مفيش تجديد تلقائي ولا خصم من غير علمك، لأن الدفع يدوي أصلاً. ولو حصلت مشكلة في التفعيل أو الخدمة ما وصلتكش زي ما اتفقنا، كلّمنا على البوت وهنراجع معاك ونصلّح أو نرجّعلك حقك حسب الحالة. عشان كده بنقولك جرّب العيّنة المجانية الأول قبل ما تدفع جنيه.</p>
+    </details>
+    <details>
+      <summary>هل بتقدّموا على الوظائف بدالي؟</summary>
+      <p>لأ. إحنا بنوصّلك لحد رابط التقديم المباشر مع كل المعلومات اللي تحتاجها، والتقديم نفسه بيكون منك إنت — ده أصدق مع الشركات وأقوى لفرصتك. في الباقة الاحترافية بنساعدك تظبط الـCV للوظائف اللي تختارها.</p>
+    </details>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <h2>عيّنة بكره الصبح ممكن تكون بتاعتك</h2>
+    <p>5 وظائف متوافقة مع مهاراتك، مجاناً، كل صباح على تيليجرام. جرّب الأول، وقرّر بعدين.</p>
+    <a class="btn btn-primary" href="https://t.me/mashari3na_bot" target="_blank" rel="noopener">افتح البوت وابدأ مجاناً</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>مشاريعنا — خدمة مطابقة وظائف عن بُعد. بحث وفلترة أسرع، من غير ضمان توظيف أو مرتب.</div>
+    <div><a href="https://t.me/mashari3na_bot" target="_blank" rel="noopener" dir="ltr">@mashari3na_bot</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Optional daily sample: if sample-today.json sits next to this page, render up to 5 jobs.
+  // Expected shape: {"date":"2026-12-24","jobs":[{"title":"...","company":"...","score":87,"url":"https://..."}]}
+  // (a bare array of jobs also works). Any failure keeps the graceful fallback text.
+  var statusEl = document.getElementById('sample-status');
+  var jobsEl = document.getElementById('sample-jobs');
+  if(!statusEl || !jobsEl || !window.fetch) return;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  fetch('sample-today.json',{cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('no sample'); return r.json(); })
+    .then(function(data){
+      var jobs = Array.isArray(data) ? data : (data && data.jobs);
+      if(!jobs || !jobs.length) return;
+      jobs = jobs.slice(0,5);
+      var html = '';
+      jobs.forEach(function(j){
+        var title = esc(j.title || 'وظيفة عن بُعد');
+        var meta = [j.company, j.location, j.type].filter(Boolean).map(esc).join(' · ');
+        var score = (typeof j.score === 'number') ? '<span class="score">توافق ' + esc(Math.round(j.score)) + '%</span>' : '';
+        var link = (j.url && /^https?:\/\//i.test(j.url))
+          ? '<a href="' + esc(j.url) + '" target="_blank" rel="noopener">رابط التقديم ←</a>' : '';
+        html += '<div class="job"><div class="job-main"><div class="job-title">' + title + '</div>'
+              + (meta ? '<div class="job-meta">' + meta + '</div>' : '') + '</div>'
+              + score + link + '</div>';
+      });
+      jobsEl.innerHTML = html;
+      statusEl.textContent = 'دي عيّنة من وظائف النهارده — عيّنتك إنت بتتظبط على مهاراتك وبتوصلك على البوت كل صباح مجاناً:';
+    })
+    .catch(function(){ /* keep fallback text */ });
+})();
+</script>
+</body>
+</html>
