@@ -1,13 +1,13 @@
-إطلاقات جديدة — 2026-12-22
+إطلاقات جديدة — 2026-12-23
 
 المنتجات: 40 · في آخر 7 أيام: 40 · أقدم: 0 · مجموعهم 40.
 عليها بيانات تواصل: 0 · من غير اسم مؤسس: 0.
 المنصات: Hacker News 40.
 أحدث الإطلاقات:
-1) Spindle – A turntable wallpaper for macOS, written in Rust — Hacker News · lianstemp · نزل قبل مفيش يوم
-2) Looking back at 17 years of HN predictions — Hacker News · havemurci · نزل قبل مفيش يوم
-3) I checked 500 US brand websites for a way to reach a human — Hacker News · inoion · نزل قبل مفيش يوم
-4) Canvonce – one shared canvas where every stroke is recorded — Hacker News · canvonce · نزل قبل مفيش يوم
-الأكثر تفاعل: 600-1200x realtime TTS, 0.7 MB. Distilled KokoroTTS بـ99 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
+1) Starlink Bead Coverage — Hacker News · fhk · نزل قبل مفيش يوم
+2) Frugl a compiler that trains small LLMs on your laptop — Hacker News · ambujone11 · نزل قبل مفيش يوم
+3) Meetify.sh – I built a lower-cost Meetup alternative — Hacker News · kbrisso · نزل قبل مفيش يوم
+4) Xeno-codec – Fast AVX2 numeric compression with compressed queries — Hacker News · colt2822 · نزل قبل مفيش يوم
+الأكثر تفاعل: Self-hosted web scraping engine that bypasses any captcha and challenge بـ27 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
 راسل المؤسس في أول أسبوعين: بعدها بيبقى عنده مورّدين وأدوات واختياراته اتقفلت.
-المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-22 08:01 بتوقيت القاهرة
+المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-23 08:00 بتوقيت القاهرة

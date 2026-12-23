@@ -1,15 +1,15 @@
-الوظايف عن بعد — 2026-12-22
+الوظايف عن بعد — 2026-12-23
 
-الوظايف المرصودة: 99 · نزلت في آخر 2 يوم: 12 · 52 شركة · 24 تخصص.
-أكتر التخصصات طلباً: programming 27 · product 18 · devops 13 · sales 13 · exec 9.
-أكتر شركة بتنشر: Thomson Reuters بـ10 إعلان.
-منهم 11 معلنة راتب · متوسط أعلى راتب 171,375 دولار.
+الوظايف المرصودة: 100 · نزلت في آخر 2 يوم: 13 · 55 شركة · 25 تخصص.
+أكتر التخصصات طلباً: programming 24 · product 23 · devops 16 · sales 11 · exec 8.
+أكتر شركة بتنشر: CrowdStrike بـ10 إعلان.
+منهم 18 معلنة راتب · متوسط أعلى راتب 144,907 دولار.
 أحدث الوظايف:
-1) Sr. Automation QA Engineer — Thomson Reuters · product · ‪2026-12-21‬
-2) Cloud Incident Response Sr. Consultant (Remote) — CrowdStrike · devops · ‪2026-12-21‬
-3) Sales Product Specialist — Thomson Reuters · product · ‪2026-12-21‬
-4) Senior Cybersecurity Engineer, Incident Commander — NVIDIA · devops · ‪2026-12-21‬
-5) Account Manager, Healthcare - MedTech — NVIDIA · product · ‪2026-12-21‬
-6) Sr. Director, Technical Program Management - AI Systems (Remote) — CrowdStrike · devops · ‪2026-12-21‬
+1) Principal Product Manager, AI Systems (Remote) — CrowdStrike · product · ‪2026-12-22‬
+2) Sr. Data Scientist II, Applied AI/ML (Remote) — CrowdStrike · devops · ‪2026-12-22‬
+3) Senior Software Platform Safety Architect - Autonomous Vehicles — NVIDIA · programming · ‪2026-12-22‬
+4) Senior Product Manager, Ads Ranking — Reddit · product · ‪2026-12-22‬
+5) Trust & Safety Policy - Senior User Rights Policy Senior Specialist (IE) — Reddit · other · ‪2026-12-22‬
+6) Staff Software Engineer (Go), Security Platform: Secrets Manager — GitLab · devops · ‪2026-12-22‬
 الرواتب بالدولار زي ما الشركة كتبتها — مش كل إعلان بيعلن راتب، والمبلغ مش مضمون.
-المصدر: RemoteOK (وظايف عن بعد) — آخر تشغيل ‪2026-12-22 09:01 بتوقيت القاهرة‬
+المصدر: RemoteOK (وظايف عن بعد) — آخر تشغيل ‪2026-12-23 09:01 بتوقيت القاهرة‬
