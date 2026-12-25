@@ -1,13 +1,13 @@
-إطلاقات جديدة — 2026-12-24
+إطلاقات جديدة — 2026-12-25
 
 المنتجات: 40 · في آخر 7 أيام: 40 · أقدم: 0 · مجموعهم 40.
 عليها بيانات تواصل: 0 · من غير اسم مؤسس: 0.
 المنصات: Hacker News 40.
 أحدث الإطلاقات:
-1) Knotlog – persistent memory for coding agents in plain Markdown — Hacker News · MSelmanSonmez · نزل قبل مفيش يوم
-2) Nyria, turn TradingView or Discord alerts into orders at your broker — Hacker News · nyria_michael · نزل قبل مفيش يوم
-3) AIMath – AI math solver with step-by-step solutions and LaTeX editor — Hacker News · aimath_dev · نزل قبل مفيش يوم
-4) MediQuest – Zero-login visual symptom map to prep for doctor visits — Hacker News · jsw548 · نزل قبل مفيش يوم
-الأكثر تفاعل: Google Custom Search is ending. Here is a free index you can build on بـ5 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
+1) SpiralGalaxy – Native Debian ARM64 micro-servers on retired phones — Hacker News · develicit · نزل قبل مفيش يوم
+2) 9-language systems benchmark – PRPL uses 2 MB where others use 600 — Hacker News · thecharge · نزل قبل مفيش يوم
+3) I turned my personal site into a 5-floor concrete listening club — Hacker News · rawshn · نزل قبل مفيش يوم
+4) Quarry – an open-source native database client with an AI helper — Hacker News · dipendra18 · نزل قبل مفيش يوم
+الأكثر تفاعل: PatchProof, an open-source tool for verifying regression tests بـ5 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
 راسل المؤسس في أول أسبوعين: بعدها بيبقى عنده مورّدين وأدوات واختياراته اتقفلت.
-المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-24 08:00 بتوقيت القاهرة
+المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-25 08:00 بتوقيت القاهرة

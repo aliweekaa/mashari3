@@ -1,15 +1,15 @@
-الوظايف عن بعد — 2026-12-24
+الوظايف عن بعد — 2026-12-25
 
-الوظايف المرصودة: 100 · نزلت في آخر 2 يوم: 13 · 55 شركة · 24 تخصص.
-أكتر التخصصات طلباً: programming 26 · product 20 · devops 18 · sales 9 · exec 8.
-أكتر شركة بتنشر: NVIDIA بـ9 إعلان.
-منهم 23 معلنة راتب · متوسط أعلى راتب 146,613 دولار.
+الوظايف المرصودة: 100 · نزلت في آخر 2 يوم: 16 · 58 شركة · 25 تخصص.
+أكتر التخصصات طلباً: programming 21 · devops 20 · product 12 · sales 12 · other 8.
+أكتر شركة بتنشر: NVIDIA بـ6 إعلان.
+منهم 27 معلنة راتب · متوسط أعلى راتب 138,268 دولار.
 أحدث الوظايف:
-1) System Software Integration and CI Engineer — NVIDIA · devops · ‪2026-12-23‬
-2) Senior Contract Lifecycle Management Administrator — NVIDIA · devops · ‪2026-12-23‬
-3) VP, AI Safety — CrowdStrike · devops · ‪2026-12-23‬
-4) Implementation Engineer - Identity Threat Detection & Response (Remote, IND) — CrowdStrike · devops · ‪2026-12-23‬
-5) Senior Forward Deployed Engineer — Vultr · programming · ‪2026-12-23‬
-6) Principal Software Engineer Cloud Networking — Vultr · programming · ‪2026-12-23‬
+1) CUDA Python Technical Product Manager — NVIDIA · product · ‪2026-12-24‬
+2) Senior Incident Response Technical Program Manager — NVIDIA · devops · ‪2026-12-24‬
+3) Associate General Counsel, Global Trade — NVIDIA · other · ‪2026-12-24‬
+4) Security Advisor II, Falcon Complete (Remote) — CrowdStrike · devops · ‪2026-12-24‬
+5) Sr. Intel Public Relations Specialist (Remote) — CrowdStrike · devops · ‪2026-12-24‬
+6) Order Operations Analyst — Juniper Square · other · ‪2026-12-24‬
 الرواتب بالدولار زي ما الشركة كتبتها — مش كل إعلان بيعلن راتب، والمبلغ مش مضمون.
-المصدر: RemoteOK (وظايف عن بعد) — آخر تشغيل ‪2026-12-24 09:01 بتوقيت القاهرة‬
+المصدر: RemoteOK (وظايف عن بعد) — آخر تشغيل ‪2026-12-25 09:01 بتوقيت القاهرة‬
