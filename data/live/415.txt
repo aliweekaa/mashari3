@@ -1,13 +1,13 @@
-إطلاقات جديدة — 2026-12-25
+إطلاقات جديدة — 2026-12-26
 
 المنتجات: 40 · في آخر 7 أيام: 40 · أقدم: 0 · مجموعهم 40.
 عليها بيانات تواصل: 0 · من غير اسم مؤسس: 0.
 المنصات: Hacker News 40.
 أحدث الإطلاقات:
-1) SpiralGalaxy – Native Debian ARM64 micro-servers on retired phones — Hacker News · develicit · نزل قبل مفيش يوم
-2) 9-language systems benchmark – PRPL uses 2 MB where others use 600 — Hacker News · thecharge · نزل قبل مفيش يوم
-3) I turned my personal site into a 5-floor concrete listening club — Hacker News · rawshn · نزل قبل مفيش يوم
-4) Quarry – an open-source native database client with an AI helper — Hacker News · dipendra18 · نزل قبل مفيش يوم
-الأكثر تفاعل: PatchProof, an open-source tool for verifying regression tests بـ5 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
+1) Paron – A cross-platform, Xcode-compatible build tool — Hacker News · matinzd · نزل قبل مفيش يوم
+2) Scuro – A lightweight, security-focused MicroVM engine for Linux — Hacker News · frizzx · نزل قبل مفيش يوم
+3) RetroHub – an open-source libretro front end for macOS and Windows — Hacker News · dipendra18 · نزل قبل مفيش يوم
+4) Sparkish – a Mac-native control plane for DGX Sparks — Hacker News · hestefisk · نزل قبل مفيش يوم
+الأكثر تفاعل: Zr – Ruby compiler written in Ruby بـ18 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
 راسل المؤسس في أول أسبوعين: بعدها بيبقى عنده مورّدين وأدوات واختياراته اتقفلت.
-المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-25 08:00 بتوقيت القاهرة
+المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-26 08:00 بتوقيت القاهرة
