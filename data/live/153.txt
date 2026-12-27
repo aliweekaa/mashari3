@@ -1,10 +1,10 @@
-بنك الأفكار والخطافات — أسبوع 2026-12-20
+بنك الأفكار والخطافات — أسبوع 2026-12-27
 
-راجعت 44 بوست من 1 مجتمعات، أعلى 10 فيهم جايبين 23,661 صوت.
+راجعت 43 بوست من 1 مجتمعات، أعلى 10 فيهم جايبين 17,854 صوت.
 طلعت 20 فكرة سكريبت. أقواهم تلاتة:
-1) «The end of Anna's Archive» — حوّلها لحكاية من شغلك، مش نصيحة عامة
-2) «Internet Friends» — حوّلها لحكاية من شغلك، مش نصيحة عامة
-3) «Researcher releases iOS zero-day after no response from Apple» — حوّلها لحكاية من شغلك، مش نصيحة عامة
+1) «“I can't give you that tokenizer”» — حوّلها لحكاية من شغلك، مش نصيحة عامة
+2) «Open-source AI backers are organizing for a Washington fight» — حوّلها لحكاية من شغلك، مش نصيحة عامة
+3) «Goodbye, Anthropic» — حوّلها لحكاية من شغلك، مش نصيحة عامة
 النمط اللي بيكسب الأسبوع ده: تجربة شخصية — 10 من أعلى 10 بوستات.
-أعلى نقاش: r/Hacker News — 1,701 صوت و1,478 تعليق.
-المصدر: Hacker News top.json (t=week) لـ r/Entrepreneur وr/marketing وr/smallbusiness — آخر تشغيل 2026-12-20 07:45 بتوقيت القاهرة
+أعلى نقاش: r/Hacker News — 1,708 صوت و1,073 تعليق.
+المصدر: Hacker News top.json (t=week) لـ r/Entrepreneur وr/marketing وr/smallbusiness — آخر تشغيل 2026-12-27 07:45 بتوقيت القاهرة

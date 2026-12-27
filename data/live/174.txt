@@ -1,10 +1,10 @@
-نشرة المطورين — 2026-12-20
+نشرة المطورين — 2026-12-27
 
-30 مقالات الأسبوع ده بـ 2,650 تفاعل، و0 إصدارات مكتبة.
-أكتر التاجات: discuss 15 · ai 10 · community 10.
+30 مقالات الأسبوع ده بـ 2,381 تفاعل، و0 إصدارات مكتبة.
+أكتر التاجات: discuss 13 · ai 12 · opensource 7.
 أقوى المقالات:
-1) Nobody Talks About the Boring Parts of Being a Developer — 213 تفاعل و146 تعليق
-2) Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀) — 169 تفاعل و165 تعليق
-3) 📚 Year-End Book Exchange: Share the Books You Love! — 137 تفاعل و90 تعليق
+1) I'm going on parental leave — 206 تفاعل و46 تعليق
+2) What's Your Chinese Zodiac Animal? Join The Third Cup's New Year Postcard Event — 177 تفاعل و165 تعليق
+3) The worst advice juniors get is "just build something" — 166 تفاعل و186 تعليق
 مفيش إصدار فيه تغيير بيكسر الكود الأسبوع ده، فابدأ بالمقالات.
-المصدر: dev.to API + GitHub releases — آخر تشغيل 2026-12-20 08:00 بتوقيت القاهرة
+المصدر: dev.to API + GitHub releases — آخر تشغيل 2026-12-27 08:00 بتوقيت القاهرة

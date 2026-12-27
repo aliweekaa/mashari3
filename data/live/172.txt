@@ -1,12 +1,12 @@
-أدوات مجانية — 2026-12-20
+أدوات مجانية — 2026-12-27
 
 في التصدير 30 أدوات جديدة، 30 منها برخصة حرة.
-مجموع نجوم الأدوات الحرة 157,115 نجمة.
+مجموع نجوم الأدوات الحرة 174,508 نجمة.
 أقوى خمسة:
-1) walidboulanouar/freefall — 34,299 نجمة · MIT · The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voi
-2) gary23w/f-ck_data_brokers — 10,894 نجمة · MIT · f*ck_data_brokers.py is a free, open-source Python script that sends o
-3) nvdriver/nvdriver — 9,623 نجمة · MIT · Clean-room Rust Linux kernel driver for NVIDIA GPUs (Maxwell through B
-4) HKUDS/Game-Anything — 8,583 نجمة · MIT · Game-Anything: Play Games. Learn Anything
-5) 51bodila/all-uncensored-ai — 8,162 نجمة · MIT · Your own uncensored AI on your computer or phone. One command checks y
+1) walidboulanouar/freefall — 44,750 نجمة · MIT · The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voi
+2) anomalyco/blood — 14,147 نجمة · MIT · A stupidly fast language for building anything.
+3) HKUDS/Game-Anything — 9,571 نجمة · MIT · Game-Anything: Play Games. Learn Anything
+4) saadkamal/opensky — 8,940 نجمة · MIT · The best open-source alternative to OpenAI Skydive for macOS, Windows 
+5) 51bodila/all-uncensored-ai — 8,804 نجمة · MIT · Your own uncensored AI on your computer or phone. One command checks y
 اختار واحدة وجربها بنفسك قبل ما تنشر، والرخصة الحرة مش معناها إنها مجانية في الاستضافة.
-المصدر: GitHub search API (created:>30d, license:mit) — آخر تشغيل 2026-12-20 07:45 بتوقيت القاهرة
+المصدر: GitHub search API (created:>30d, license:mit) — آخر تشغيل 2026-12-27 07:45 بتوقيت القاهرة

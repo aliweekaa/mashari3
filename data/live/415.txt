@@ -1,13 +1,13 @@
-إطلاقات جديدة — 2026-12-26
+إطلاقات جديدة — 2026-12-27
 
 المنتجات: 40 · في آخر 7 أيام: 40 · أقدم: 0 · مجموعهم 40.
 عليها بيانات تواصل: 0 · من غير اسم مؤسس: 0.
 المنصات: Hacker News 40.
 أحدث الإطلاقات:
-1) Paron – A cross-platform, Xcode-compatible build tool — Hacker News · matinzd · نزل قبل مفيش يوم
-2) Scuro – A lightweight, security-focused MicroVM engine for Linux — Hacker News · frizzx · نزل قبل مفيش يوم
-3) RetroHub – an open-source libretro front end for macOS and Windows — Hacker News · dipendra18 · نزل قبل مفيش يوم
-4) Sparkish – a Mac-native control plane for DGX Sparks — Hacker News · hestefisk · نزل قبل مفيش يوم
-الأكثر تفاعل: Zr – Ruby compiler written in Ruby بـ18 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
+1) Axiomlet – Deterministic policy checks for Git patches — Hacker News · jaiswal8 · نزل قبل مفيش يوم
+2) PRBurn – Client-side auditor for AI-PR slop, thrash, and CI burn — Hacker News · Integrityo · نزل قبل مفيش يوم
+3) Coevon – Zero-LLM repo map and scope guard for AI coding agents — Hacker News · carsonwhite060 · نزل قبل مفيش يوم
+4) Thava, a compiler that emits Windows and Linux executables directly — Hacker News · v2pro1990 · نزل قبل مفيش يوم
+الأكثر تفاعل: An ESP32 Car Gauge بـ39 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
 راسل المؤسس في أول أسبوعين: بعدها بيبقى عنده مورّدين وأدوات واختياراته اتقفلت.
-المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-26 08:00 بتوقيت القاهرة
+المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-27 08:00 بتوقيت القاهرة
