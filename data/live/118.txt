@@ -1,15 +1,10 @@
-الوظايف عن بعد — 2026-12-27
+الوظايف عن بعد — 2026-12-28
 
-الوظايف المرصودة: 100 · نزلت في آخر 2 يوم: 6 · 51 شركة · 26 تخصص.
-أكتر التخصصات طلباً: devops 24 · programming 20 · product 12 · sales 10 · marketing 10.
+الوظايف المرصودة: 100 · نزلت في آخر 2 يوم: 1 · 51 شركة · 23 تخصص.
+أكتر التخصصات طلباً: devops 24 · programming 20 · product 12 · marketing 11 · sales 10.
 أكتر شركة بتنشر: CrowdStrike بـ11 إعلان.
-منهم 15 معلنة راتب · متوسط أعلى راتب 123,709 دولار.
+منهم 16 معلنة راتب · متوسط أعلى راتب 117,477 دولار.
 أحدث الوظايف:
-1) Director, Federal PPS & Partner Delivery (Remote) — CrowdStrike · devops · ‪2026-12-26‬
-2) Professional Services Associate Project Manager (Remote) — CrowdStrike · devops · ‪2026-12-26‬
-3) Professional Services Technical Operations Engineer- Agentic AI (Remote) — CrowdStrike · devops · ‪2026-12-26‬
-4) Senior Marketing Orchestration Manager — Ping Identity · devops · ‪2026-12-26‬
-5) Staff Machine Learning Scientist (R14406) — Oportun · product · ‪2026-12-26‬
-6) Full Stack Software Engineer — SkyCell AG · full stack / dev / design / react · ‪2026-12-26‬
+1) Content Orchestrator — Mission Inbox · design / saas / customer support / marketing · ‪2026-12-27‬
 الرواتب بالدولار زي ما الشركة كتبتها — مش كل إعلان بيعلن راتب، والمبلغ مش مضمون.
-المصدر: RemoteOK (وظايف عن بعد) — آخر تشغيل ‪2026-12-27 09:01 بتوقيت القاهرة‬
+المصدر: RemoteOK (وظايف عن بعد) — آخر تشغيل ‪2026-12-28 09:01 بتوقيت القاهرة‬
