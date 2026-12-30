@@ -1,13 +1,13 @@
-إطلاقات جديدة — 2026-12-29
+إطلاقات جديدة — 2026-12-30
 
 المنتجات: 40 · في آخر 7 أيام: 40 · أقدم: 0 · مجموعهم 40.
 عليها بيانات تواصل: 0 · من غير اسم مؤسس: 0.
 المنصات: Hacker News 40.
 أحدث الإطلاقات:
-1) Job-outreach: agent skill that checks if a remote job is open to you — Hacker News · sanoy24 · نزل قبل مفيش يوم
-2) Ginertia – Inertia.js v3 adapter for Go Gin — Hacker News · java1001 · نزل قبل مفيش يوم
-3) The Climb, a benchmark for autonomous AI research — Hacker News · lynn_xx · نزل قبل مفيش يوم
-4) Leaklah.sg – Open-source tracker of confirmed Singapore data breaches — Hacker News · ramanan · نزل قبل مفيش يوم
-الأكثر تفاعل: Uncraq: Put Humpty Dumpty back together with AI in the browser بـ9 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
+1) ActualRemote – Direct-ATS remote job search with ghost-job filtering — Hacker News · Qingchen · نزل قبل مفيش يوم
+2) Everything-like disk file searcher, even unplugged, and cross platform — Hacker News · lushibi · نزل قبل مفيش يوم
+3) Godot 4.8 game template with Gemini (Planner) & Antigravity (Builder) — Hacker News · sanjsanj · نزل قبل مفيش يوم
+4) Earn cash for seeding our AI music — Hacker News · Panoramic3610 · نزل قبل مفيش يوم
+الأكثر تفاعل: VG – A heterogeneous parallel language for CPUs and GPUs بـ10 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
 راسل المؤسس في أول أسبوعين: بعدها بيبقى عنده مورّدين وأدوات واختياراته اتقفلت.
-المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-29 08:45 بتوقيت القاهرة
+المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-30 08:45 بتوقيت القاهرة
