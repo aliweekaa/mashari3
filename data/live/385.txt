@@ -1,12 +1,12 @@
-قراءات الخبراء — 2026-12-24
+قراءات الخبراء — 2026-12-31
 
-المواد: 40 · مفتوحة: 40 · مدفوعة: 0 · مجموعهم 40 · وقت القراءة الكلي 221 دقيقة.
-التقسيم: ai 11 · discuss 7 · community 3 · devengers 2.
+المواد: 40 · مفتوحة: 40 · مدفوعة: 0 · مجموعهم 40 · وقت القراءة الكلي 242 دقيقة.
+التقسيم: ai 9 · discuss 7 · productivity 3 · gemma 3.
 أحدث المواد:
-1) A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts — Earl Grey · ai · 10 دقايق قراءة · نزل قبل مفيش يوم
-2) Three Years of Trust in an Imperfect Human–AI Working Relationship — Peter Vivo · discuss · 8 دقايق قراءة · نزل قبل مفيش يوم
-3) is-kit Reached 300 Stars ⭐🎉 100+ Stars in Just One Month?! — nyaomaru · typescript · 7 دقايق قراءة · نزل قبل يوم واحد
-4) I Built an Agentic Video Editor Without Reading the Code — Nick Taylor · openclawchallenge · 5 دقايق قراءة · نزل قبل يوم واحد
-في 4 مواد أطول من 12 دقيقة — دي اللي تستاهل وقت مخصص، مش قراءة على الماشي.
+1) changelog-bot v1.0.0 Is Here!! 🎉🤖 — nyaomaru · opensource · 6 دقايق قراءة · نزل قبل يوم واحد
+2) Who’s at Your Table? Come Sit for a While at The Third Cup — xulingfeng · discuss · 3 دقايق قراءة · نزل قبل يوم واحد
+3) A Rust GPU Driver Against NVIDIA's Own: Gemma 4 on an RTX 3050, Side by Side — xbill · gemma · 9 دقايق قراءة · نزل قبل يوم واحد
+4) Embracing the Delulu in 2027 — Jen Looper · career · 5 دقايق قراءة · نزل قبل يوم واحد
+في 3 مواد أطول من 12 دقيقة — دي اللي تستاهل وقت مخصص، مش قراءة على الماشي.
 اختار مصدرين تتابعهم بجد بدل عشرة بتقرأ عناوينهم: الأفكار اللي بتتكسب من الفلتر مش من الكم.
-المصدر: dev.to API (top=7) — آخر تشغيل 2026-12-24 10:00 بتوقيت القاهرة
+المصدر: dev.to API (top=7) — آخر تشغيل 2026-12-31 10:00 بتوقيت القاهرة

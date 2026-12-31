@@ -1,13 +1,13 @@
-إطلاقات جديدة — 2026-12-30
+إطلاقات جديدة — 2026-12-31
 
 المنتجات: 40 · في آخر 7 أيام: 40 · أقدم: 0 · مجموعهم 40.
 عليها بيانات تواصل: 0 · من غير اسم مؤسس: 0.
 المنصات: Hacker News 40.
 أحدث الإطلاقات:
-1) ActualRemote – Direct-ATS remote job search with ghost-job filtering — Hacker News · Qingchen · نزل قبل مفيش يوم
-2) Everything-like disk file searcher, even unplugged, and cross platform — Hacker News · lushibi · نزل قبل مفيش يوم
-3) Godot 4.8 game template with Gemini (Planner) & Antigravity (Builder) — Hacker News · sanjsanj · نزل قبل مفيش يوم
-4) Earn cash for seeding our AI music — Hacker News · Panoramic3610 · نزل قبل مفيش يوم
-الأكثر تفاعل: VG – A heterogeneous parallel language for CPUs and GPUs بـ10 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
+1) Instrumental Maker – Local in-browser vocal remover via ONNX/WASM — Hacker News · ylgjob · نزل قبل مفيش يوم
+2) Me Hungry! a little physics merge game — Hacker News · Lokalpod · نزل قبل مفيش يوم
+3) gpusc – GPU-Based Shader Compiler — Hacker News · kevmo314 · نزل قبل مفيش يوم
+4) Tellawynn – A living 3D planet with a 5084M New Year's Eve lantern peak — Hacker News · zpwsmile · نزل قبل مفيش يوم
+الأكثر تفاعل: A colorful QR-like code w/ 10x text capacity and high distortion resist بـ10 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
 راسل المؤسس في أول أسبوعين: بعدها بيبقى عنده مورّدين وأدوات واختياراته اتقفلت.
-المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-30 08:45 بتوقيت القاهرة
+المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-31 08:45 بتوقيت القاهرة
