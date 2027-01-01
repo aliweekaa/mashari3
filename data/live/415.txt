@@ -1,13 +1,13 @@
-إطلاقات جديدة — 2026-12-31
+إطلاقات جديدة — 2027-01-01
 
 المنتجات: 40 · في آخر 7 أيام: 40 · أقدم: 0 · مجموعهم 40.
 عليها بيانات تواصل: 0 · من غير اسم مؤسس: 0.
 المنصات: Hacker News 40.
 أحدث الإطلاقات:
-1) Instrumental Maker – Local in-browser vocal remover via ONNX/WASM — Hacker News · ylgjob · نزل قبل مفيش يوم
-2) Me Hungry! a little physics merge game — Hacker News · Lokalpod · نزل قبل مفيش يوم
-3) gpusc – GPU-Based Shader Compiler — Hacker News · kevmo314 · نزل قبل مفيش يوم
-4) Tellawynn – A living 3D planet with a 5084M New Year's Eve lantern peak — Hacker News · zpwsmile · نزل قبل مفيش يوم
-الأكثر تفاعل: A colorful QR-like code w/ 10x text capacity and high distortion resist بـ10 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
+1) ThunderOS, x86-64 Operating System to Run Windows/Linux Apps — Hacker News · adrianbyte · نزل قبل مفيش يوم
+2) Drive Pune's metro trains in the browser with Opus 5.6 and Three.js — Hacker News · upg1979 · نزل قبل مفيش يوم
+3) AgentHire – 119 skills your AI agent can buy per call with USDC (x402) — Hacker News · gaurav281290 · نزل قبل مفيش يوم
+4) A ~1400 ELO chess engine in a single HTML/CSS file. No JavaScript/WASM — Hacker News · mitchellazj · نزل قبل مفيش يوم
+الأكثر تفاعل: Convert raster images to editable SVGs in the browser – VectorRabbit بـ12 صوت — التفاعل العالي معناه المؤسس بيدفع على النمو، وده عميل بيفهم قيمة الخدمة.
 راسل المؤسس في أول أسبوعين: بعدها بيبقى عنده مورّدين وأدوات واختياراته اتقفلت.
-المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2026-12-31 08:45 بتوقيت القاهرة
+المصدر: Hacker News — Show HN (إطلاقات جديدة) — آخر تشغيل 2027-01-01 08:00 بتوقيت القاهرة

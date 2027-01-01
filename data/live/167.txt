@@ -1,11 +1,11 @@
-رادار الأمن السيبراني — 2026-12-31
+رادار الأمن السيبراني — 2027-01-01
 
-قاعدة CISA فيها 1,882 ثغرات مستغلة فعلاً، آخر واحدة اتضافت 2026-12-30.
-أكتر الجهات المتأثرة: Mitel 13 · Microsoft 6 · Cisco 5 · PaperCut 4.
+قاعدة CISA فيها 1,883 ثغرات مستغلة فعلاً، آخر واحدة اتضافت 2026-12-31.
+أكتر الجهات المتأثرة: Mitel 13 · Microsoft 6 · PaperCut 4 · Apple 4.
 ثغرتين بيستخدمها فيروسات الفدية، ودي اللي لازم تتحدّث عنها في العدد.
 أحدث التلاتة:
-1) Trellix Trellix HX Console — CVE-2026-107105 · اتضافت 2026-12-30
-2) Broadcom VMware vCenter — CVE-2026-149566 · اتضافت 2026-12-30
-3) Trellix Trellix HX Console — CVE-2026-13403 · اتضافت 2026-12-30
+1) Halo Service Solutions HaloPSA — CVE-2026-160777 · اتضافت 2026-12-31
+2) Trellix Trellix HX Console — CVE-2026-107105 · اتضافت 2026-12-30
+3) Broadcom VMware vCenter — CVE-2026-149566 · اتضافت 2026-12-30
 اكتبها بلغة بسيطة: حدّث البرنامج، ومتفتحش لينك من حد مش عارفه.
-المصدر: CISA Known Exploited Vulnerabilities — آخر تشغيل 2026-12-31 08:15 بتوقيت القاهرة
+المصدر: CISA Known Exploited Vulnerabilities — آخر تشغيل 2027-01-01 08:15 بتوقيت القاهرة
